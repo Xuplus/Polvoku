@@ -164,8 +164,24 @@ dominio). En Ajustes puedes exportar/importar el progreso como JSON.
 ### GitHub Pages (ahora)
 
 1. En el repo: *Settings → Pages → Build and deployment → Source: GitHub Actions*.
-2. Haz push a `main`. El workflow `.github/workflows/deploy.yml` instala, pasa tests, construye y publica.
-3. Queda en `https://<usuario>.github.io/Polvoku/`.
+   (En un repo **privado**, Pages necesita un plan de pago; si no, hazlo público.)
+2. Crea la rama `main` (o fusiona en ella) y haz push. El workflow `.github/workflows/deploy.yml`
+   instala, pasa typecheck + tests + `validate`, construye y publica. También se puede lanzar a mano
+   desde *Actions → Deploy a GitHub Pages → Run workflow*.
+3. Queda en `https://<usuario>.github.io/<repo>/`.
+
+Otros workflows:
+- `ci.yml`: tests y build en cualquier otra rama y en PRs.
+- `regenerate.yml`: *Actions → Regenerar casos → Run workflow*. Rehace los casos que hayan quedado
+  inválidos tras editar `theme/` y hace commit en la misma rama. Útil si editas desde el móvil.
+
+### Service worker y offline
+
+`npm run build` genera `dist/sw.js` con la lista de **todos** los ficheros del build (plugin en
+`scripts/sw-plugin.ts`, plantilla en `scripts/sw-template.js`). Al instalarse lo precachea todo, así
+que tras la primera visita se juega sin conexión. Cada build cambia la versión de la caché; cuando hay
+versión nueva la app muestra el aviso «Hay una versión nueva. Toca para actualizar.». En `npm run dev` no se
+registra.
 
 ### Mover a otro host o sub-ruta (p. ej. `elnuevos.es/polvoku/`)
 

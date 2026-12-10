@@ -1,5 +1,6 @@
 import { render } from 'preact';
 import { App } from './app/App';
+import { registerServiceWorker } from './app/sw';
 import { setLang } from './i18n';
 import { loadSettings } from './storage/progress';
 import { migrateStorage } from './storage/storage';
@@ -11,3 +12,5 @@ setLang(settings.lang);
 document.documentElement.lang = settings.lang;
 
 render(<App />, document.getElementById('app')!);
+
+registerServiceWorker();

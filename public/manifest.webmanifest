@@ -1,0 +1,25 @@
+{
+  "name": "Polvoku",
+  "short_name": "Polvoku",
+  "description": "Alguien del grupo se lio anoche. Descubre quién y dónde. Puzzle de lógica offline.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#120f1c",
+  "theme_color": "#120f1c",
+  "lang": "es",
+  "dir": "ltr",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Fichas", "url": "./#/fichas", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Editor", "url": "./#/editor", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

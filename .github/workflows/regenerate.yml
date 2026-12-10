@@ -1,0 +1,40 @@
+name: Regenerar casos
+
+# Lánzalo a mano (pestaña Actions → "Regenerar casos" → Run workflow) después de
+# cambiar theme/*.json desde el móvil. Rehace solo los casos que ya no son válidos
+# y sube el resultado a la misma rama.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Qué regenerar'
+        type: choice
+        default: only-invalid
+        options: [only-invalid, all]
+
+permissions:
+  contents: write
+
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Generar
+        run: |
+          if [ "${{ inputs.mode }}" = "all" ]; then npm run generate; else npm run generate -- --only-invalid; fi
+      - run: npm run validate
+      - run: npm test
+      - name: Commit
+        run: |
+          if git diff --quiet -- puzzles; then echo "Nada que regenerar."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add puzzles
+          git commit -m "Regenerar casos tras cambios en theme/"
+          git push

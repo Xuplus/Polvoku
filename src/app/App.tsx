@@ -12,6 +12,7 @@ import { saveSettings, loadSettings, type Settings as SettingsT } from '../stora
 import { AppContext } from './context';
 import { loadPuzzle } from './data';
 import { useRoute } from './router';
+import { onUpdateAvailable } from './sw';
 import { Achievements } from './screens/Achievements';
 import { Fichas } from './screens/Fichas';
 import { Home } from './screens/Home';
@@ -72,6 +73,8 @@ export function App() {
     return () => clearTimeout(id);
   }, [toastMsg]);
   useEffect(() => window.scrollTo(0, 0), [route[0], route[1]]);
+  const [applyUpdate, setApplyUpdate] = useState<(() => void) | null>(null);
+  useEffect(() => onUpdateAvailable((apply) => setApplyUpdate(() => apply)), []);
 
   let screen;
   switch (route[0]) {
@@ -103,6 +106,11 @@ export function App() {
     <AppContext.Provider value={{ settings, setSettings, toast: setToastMsg }}>
       {screen}
       {toastMsg && <div class="toast" role="status">{toastMsg}</div>}
+      {applyUpdate && (
+        <button class="update-banner" onClick={() => applyUpdate()}>
+          ✨ {t('settings.update')}
+        </button>
+      )}
     </AppContext.Provider>
   );
 }
