@@ -1,0 +1,177 @@
+{
+  "id": "p26",
+  "schema": 1,
+  "title": {
+    "es": "Hoy me voy pronto"
+  },
+  "intro": {
+    "es": "Otro viernes en {loc:pams}. «Hoy me voy pronto», dijo todo el mundo. A las cuatro seguíamos allí y alguien se había liado con {victim}. Clásico. 🍺"
+  },
+  "difficulty": "hard",
+  "timeOfDay": "noche",
+  "occasion": "Viernes en Pam's",
+  "scale": "venue",
+  "locations": [
+    "pams"
+  ],
+  "size": 7,
+  "regions": [
+    {
+      "id": "a",
+      "location": "pams",
+      "zone": "barra"
+    },
+    {
+      "id": "b",
+      "location": "pams",
+      "zone": "mesas"
+    },
+    {
+      "id": "c",
+      "location": "pams",
+      "zone": "bano"
+    },
+    {
+      "id": "d",
+      "location": "pams",
+      "zone": "puerta"
+    }
+  ],
+  "regionGrid": [
+    "aaaaaaa",
+    "aaaaaaa",
+    "ddccccc",
+    "dddcccc",
+    "ddccccc",
+    "ddbbbbb",
+    "dddbbbb"
+  ],
+  "objects": [
+    {
+      "type": "tragaperras",
+      "cells": [[0, 1]]
+    },
+    {
+      "type": "tv",
+      "cells": [[1, 5]]
+    },
+    {
+      "type": "taburete",
+      "cells": [[0, 6]]
+    },
+    {
+      "type": "tv",
+      "cells": [[5, 6]]
+    },
+    {
+      "type": "silla",
+      "cells": [[6, 4]]
+    },
+    {
+      "type": "lavabo",
+      "cells": [[2, 4]]
+    },
+    {
+      "type": "vater",
+      "cells": [[3, 5]]
+    },
+    {
+      "type": "lavabo",
+      "cells": [[4, 4]]
+    },
+    {
+      "type": "farola",
+      "cells": [[6, 0]]
+    },
+    {
+      "type": "banco",
+      "cells": [[3, 1], [3, 2]]
+    },
+    {
+      "type": "planta",
+      "cells": [[4, 1]]
+    }
+  ],
+  "companions": [],
+  "victim": "cuca",
+  "friends": [
+    "carmen",
+    "denis",
+    "eljavier",
+    "jayc",
+    "disi",
+    "lucia"
+  ],
+  "clues": [
+    {
+      "type": "beside",
+      "person": "disi",
+      "object": "taburete"
+    },
+    {
+      "type": "direction",
+      "a": "lucia",
+      "b": "eljavier",
+      "dir": "N"
+    },
+    {
+      "type": "beside",
+      "person": "denis",
+      "object": "banco"
+    },
+    {
+      "type": "regionCount",
+      "region": "b",
+      "count": 1
+    },
+    {
+      "type": "sameRegion",
+      "a": "eljavier",
+      "b": "lucia"
+    },
+    {
+      "type": "direction",
+      "a": "disi",
+      "b": "cuca",
+      "dir": "W"
+    },
+    {
+      "type": "notBeside",
+      "person": "eljavier",
+      "object": "lavabo"
+    },
+    {
+      "type": "sameRegion",
+      "a": "denis",
+      "b": "jayc"
+    },
+    {
+      "type": "direction",
+      "a": "carmen",
+      "b": "eljavier",
+      "dir": "S",
+      "distance": 1
+    },
+    {
+      "type": "direction",
+      "a": "jayc",
+      "b": "carmen",
+      "dir": "S"
+    }
+  ],
+  "solution": {
+    "cuca": [1, 6],
+    "carmen": [5, 4],
+    "denis": [3, 0],
+    "eljavier": [4, 2],
+    "jayc": [6, 1],
+    "disi": [0, 5],
+    "lucia": [2, 3]
+  },
+  "culprit": "disi",
+  "rating": {
+    "tier": 4,
+    "steps": 35,
+    "score": 207
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "id": "p27",
+  "schema": 1,
+  "title": {
+    "es": "Se busca leyenda"
+  },
+  "intro": {
+    "es": "Ruta del vermú por el pueblo. Corre la voz: {name:alberto} anda por aquí 🦄. Mientras medio grupo buscaba a la leyenda, alguien se lio con {victim}."
+  },
+  "difficulty": "hard",
+  "timeOfDay": "dia",
+  "occasion": "Ruta del vermú",
+  "scale": "town",
+  "locations": [
+    "plazamayor",
+    "restaurante",
+    "gym",
+    "callemayor",
+    "parque"
+  ],
+  "size": 7,
+  "regions": [
+    {
+      "id": "a",
+      "location": "plazamayor"
+    },
+    {
+      "id": "b",
+      "location": "restaurante"
+    },
+    {
+      "id": "c",
+      "location": "gym"
+    },
+    {
+      "id": "d",
+      "location": "callemayor"
+    },
+    {
+      "id": "e",
+      "location": "parque"
+    }
+  ],
+  "regionGrid": [
+    "cccaaaa",
+    "cccaaaa",
+    "cceeeaa",
+    "bbeeeee",
+    "bbbbeed",
+    "bbddddd",
+    "bbddddd"
+  ],
+  "objects": [
+    {
+      "type": "estatua",
+      "cells": [[0, 3]]
+    },
+    {
+      "type": "mesa",
+      "cells": [[0, 4]]
+    },
+    {
+      "type": "silla",
+      "cells": [[3, 0]]
+    },
+    {
+      "type": "sombrilla",
+      "cells": [[4, 3]]
+    },
+    {
+      "type": "maquina",
+      "cells": [[1, 0], [2, 0]]
+    },
+    {
+      "type": "farola",
+      "cells": [[5, 5]]
+    },
+    {
+      "type": "coche",
+      "cells": [[6, 4], [6, 5]]
+    },
+    {
+      "type": "arbol",
+      "cells": [[3, 5]]
+    },
+    {
+      "type": "fuente",
+      "cells": [[2, 4]]
+    }
+  ],
+  "companions": [
+    {
+      "id": "tokyo",
+      "cell": [2, 2]
+    }
+  ],
+  "victim": "xoxa",
+  "friends": [
+    "alberto",
+    "daero",
+    "morci",
+    "chechu",
+    "frank",
+    "jotabelmon"
+  ],
+  "clues": [
+    {
+      "type": "notBeside",
+      "person": "daero",
+      "object": "maquina"
+    },
+    {
+      "type": "direction",
+      "a": "daero",
+      "b": "alberto",
+      "dir": "N",
+      "distance": 2
+    },
+    {
+      "type": "notOn",
+      "person": "alberto",
+      "object": "silla"
+    },
+    {
+      "type": "sameRegion",
+      "a": "daero",
+      "b": "frank"
+    },
+    {
+      "type": "alone",
+      "person": "alberto"
+    },
+    {
+      "type": "direction",
+      "a": "xoxa",
+      "b": "chechu",
+      "dir": "E"
+    },
+    {
+      "type": "beside",
+      "person": "morci",
+      "object": "fuente"
+    }
+  ],
+  "solution": {
+    "xoxa": [6, 6],
+    "alberto": [3, 1],
+    "daero": [1, 2],
+    "morci": [2, 3],
+    "chechu": [4, 5],
+    "frank": [0, 0],
+    "jotabelmon": [5, 4]
+  },
+  "culprit": "jotabelmon",
+  "rating": {
+    "tier": 4,
+    "steps": 27,
+    "score": 141
+  }
+}

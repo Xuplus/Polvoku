@@ -1,0 +1,142 @@
+{
+  "id": "p17",
+  "schema": 1,
+  "title": {
+    "es": "Fuera de juego"
+  },
+  "intro": {
+    "es": "Partido en la tele de {loc:pams}. Gritos, cañas y, en el descanso, alguien que se lio con {victim}. El resultado no lo recuerda nadie. ⚽"
+  },
+  "difficulty": "medium",
+  "timeOfDay": "dia",
+  "occasion": "Partido en la tele",
+  "scale": "venue",
+  "locations": [
+    "pams"
+  ],
+  "size": 6,
+  "regions": [
+    {
+      "id": "a",
+      "location": "pams",
+      "zone": "barra"
+    },
+    {
+      "id": "b",
+      "location": "pams",
+      "zone": "mesas"
+    },
+    {
+      "id": "c",
+      "location": "pams",
+      "zone": "bano"
+    },
+    {
+      "id": "d",
+      "location": "pams",
+      "zone": "puerta"
+    }
+  ],
+  "regionGrid": [
+    "bbbaaa",
+    "bbbaca",
+    "bbcaca",
+    "cccccd",
+    "cccccd",
+    "cccccd"
+  ],
+  "objects": [
+    {
+      "type": "tv",
+      "cells": [[0, 4], [0, 5]]
+    },
+    {
+      "type": "barra",
+      "cells": [[1, 3], [2, 3]]
+    },
+    {
+      "type": "dardos",
+      "cells": [[2, 1]]
+    },
+    {
+      "type": "silla",
+      "cells": [[1, 2]]
+    },
+    {
+      "type": "lavabo",
+      "cells": [[2, 4]]
+    },
+    {
+      "type": "vater",
+      "cells": [[4, 2]]
+    },
+    {
+      "type": "lavabo",
+      "cells": [[3, 4]]
+    },
+    {
+      "type": "planta",
+      "cells": [[3, 5]]
+    }
+  ],
+  "companions": [],
+  "victim": "wifi",
+  "friends": [
+    "pinchi",
+    "morci",
+    "disi",
+    "frank",
+    "carmen"
+  ],
+  "clues": [
+    {
+      "type": "notInRegion",
+      "person": "wifi",
+      "region": "b"
+    },
+    {
+      "type": "notBeside",
+      "person": "frank",
+      "object": "dardos"
+    },
+    {
+      "type": "direction",
+      "a": "morci",
+      "b": "carmen",
+      "dir": "E"
+    },
+    {
+      "type": "direction",
+      "a": "morci",
+      "b": "wifi",
+      "dir": "E",
+      "distance": 2
+    },
+    {
+      "type": "direction",
+      "a": "pinchi",
+      "b": "morci",
+      "dir": "N",
+      "distance": 4
+    },
+    {
+      "type": "beside",
+      "person": "carmen",
+      "object": "tv"
+    }
+  ],
+  "solution": {
+    "wifi": [3, 2],
+    "pinchi": [1, 1],
+    "morci": [5, 4],
+    "disi": [2, 0],
+    "frank": [4, 5],
+    "carmen": [0, 3]
+  },
+  "culprit": "morci",
+  "rating": {
+    "tier": 3,
+    "steps": 25,
+    "score": 123
+  }
+}

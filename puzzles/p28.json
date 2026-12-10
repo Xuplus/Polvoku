@@ -1,0 +1,175 @@
+{
+  "id": "p28",
+  "schema": 1,
+  "title": {
+    "es": "Las 00:01"
+  },
+  "intro": {
+    "es": "Nochevieja en {loc:zooco}. Matasuegras, confeti y, a las 00:01, alguien liándose con {victim}. Año nuevo, mismas costumbres. 🎆"
+  },
+  "difficulty": "hard",
+  "timeOfDay": "noche",
+  "occasion": "Nochevieja",
+  "scale": "venue",
+  "locations": [
+    "zooco"
+  ],
+  "size": 8,
+  "regions": [
+    {
+      "id": "a",
+      "location": "zooco",
+      "zone": "pista"
+    },
+    {
+      "id": "b",
+      "location": "zooco",
+      "zone": "barra"
+    },
+    {
+      "id": "c",
+      "location": "zooco",
+      "zone": "banos"
+    },
+    {
+      "id": "d",
+      "location": "zooco",
+      "zone": "reservado"
+    },
+    {
+      "id": "e",
+      "location": "zooco",
+      "zone": "photocall"
+    },
+    {
+      "id": "f",
+      "location": "zooco",
+      "zone": "terraza"
+    }
+  ],
+  "regionGrid": [
+    "ceeeeeee",
+    "cffdaaae",
+    "cfddaaaa",
+    "cffdaaaa",
+    "cffdaaaa",
+    "ccbaaaaa",
+    "cbbbbbbb",
+    "cbbbbbbb"
+  ],
+  "objects": [
+    {
+      "type": "bola_disco",
+      "cells": [[1, 4]]
+    },
+    {
+      "type": "cabina_dj",
+      "cells": [[5, 7]]
+    },
+    {
+      "type": "altavoz",
+      "cells": [[2, 4]]
+    },
+    {
+      "type": "taburete",
+      "cells": [[6, 2]]
+    },
+    {
+      "type": "barra",
+      "cells": [[6, 7], [7, 7]]
+    },
+    {
+      "type": "nevera",
+      "cells": [[7, 5]]
+    },
+    {
+      "type": "lavabo",
+      "cells": [[4, 0]]
+    },
+    {
+      "type": "vater",
+      "cells": [[7, 0]]
+    },
+    {
+      "type": "sofa",
+      "cells": [[2, 2], [2, 3]]
+    },
+    {
+      "type": "photocall",
+      "cells": [[0, 6], [0, 7]]
+    },
+    {
+      "type": "banco",
+      "cells": [[3, 1]]
+    }
+  ],
+  "companions": [],
+  "victim": "granjera",
+  "friends": [
+    "pinchi",
+    "morci",
+    "carmen",
+    "eljavier",
+    "disi",
+    "anton",
+    "angela"
+  ],
+  "clues": [
+    {
+      "type": "direction",
+      "a": "morci",
+      "b": "pinchi",
+      "dir": "E",
+      "distance": 1
+    },
+    {
+      "type": "sameRegion",
+      "a": "carmen",
+      "b": "angela"
+    },
+    {
+      "type": "beside",
+      "person": "disi",
+      "object": "taburete"
+    },
+    {
+      "type": "direction",
+      "a": "carmen",
+      "b": "morci",
+      "dir": "W",
+      "distance": 3
+    },
+    {
+      "type": "sameRegion",
+      "a": "morci",
+      "b": "disi"
+    },
+    {
+      "type": "beside",
+      "person": "granjera",
+      "category": "agua"
+    },
+    {
+      "type": "direction",
+      "a": "pinchi",
+      "b": "granjera",
+      "dir": "N"
+    }
+  ],
+  "solution": {
+    "granjera": [3, 0],
+    "pinchi": [2, 5],
+    "morci": [6, 6],
+    "carmen": [0, 3],
+    "eljavier": [5, 1],
+    "disi": [7, 2],
+    "anton": [4, 4],
+    "angela": [1, 7]
+  },
+  "culprit": "eljavier",
+  "rating": {
+    "tier": 4,
+    "steps": 33,
+    "score": 193
+  }
+}

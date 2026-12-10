@@ -100,6 +100,7 @@ const ui: Record<string, string | string[]> = {
   'fichas.unknownHelp': 'Dicen que existe. Nadie lo ha visto últimamente.',
   'fichas.legendary': 'LEGENDARIO',
   'fichas.sightings': 'Avistado {n} veces',
+  'fichas.sightings1': 'Avistado 1 vez',
   'fichas.caught': 'Pillado en {n} casos',
   'fichas.appeared': 'Sale en {n} casos resueltos',
   'fichas.new': 'nuevo',

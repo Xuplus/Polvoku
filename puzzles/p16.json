@@ -1,0 +1,182 @@
+{
+  "id": "p16",
+  "schema": 1,
+  "title": {
+    "es": "La sorpresa era otra"
+  },
+  "intro": {
+    "es": "Cumpleaños sorpresa en {loc:vibra}. La sorpresa fue otra: alguien acabó liándose con {victim}. ¿En la pista? ¿En el reservado? Para eso estás tú. 🎉"
+  },
+  "difficulty": "medium",
+  "timeOfDay": "noche",
+  "occasion": "Cumpleaños sorpresa",
+  "scale": "venue",
+  "locations": [
+    "vibra"
+  ],
+  "size": 7,
+  "regions": [
+    {
+      "id": "a",
+      "location": "vibra",
+      "zone": "pista"
+    },
+    {
+      "id": "b",
+      "location": "vibra",
+      "zone": "barra"
+    },
+    {
+      "id": "c",
+      "location": "vibra",
+      "zone": "banos"
+    },
+    {
+      "id": "d",
+      "location": "vibra",
+      "zone": "reservado"
+    },
+    {
+      "id": "e",
+      "location": "vibra",
+      "zone": "photocall"
+    },
+    {
+      "id": "f",
+      "location": "vibra",
+      "zone": "terraza"
+    }
+  ],
+  "regionGrid": [
+    "bbbbbbf",
+    "bbccbbf",
+    "eeccccf",
+    "eeaaacf",
+    "eeaaadf",
+    "eeeaadf",
+    "eeaaadf"
+  ],
+  "objects": [
+    {
+      "type": "bola_disco",
+      "cells": [[3, 2]]
+    },
+    {
+      "type": "cabina_dj",
+      "cells": [[3, 4], [4, 4]]
+    },
+    {
+      "type": "barra",
+      "cells": [[0, 0], [0, 1], [0, 2]]
+    },
+    {
+      "type": "taburete",
+      "cells": [[1, 4]]
+    },
+    {
+      "type": "vater",
+      "cells": [[2, 3]]
+    },
+    {
+      "type": "bola_disco",
+      "cells": [[6, 5]]
+    },
+    {
+      "type": "altavoz",
+      "cells": [[3, 0]]
+    },
+    {
+      "type": "photocall",
+      "cells": [[3, 1]]
+    },
+    {
+      "type": "altavoz",
+      "cells": [[2, 1]]
+    },
+    {
+      "type": "mesa",
+      "cells": [[0, 6]]
+    },
+    {
+      "type": "banco",
+      "cells": [[6, 6]]
+    }
+  ],
+  "companions": [],
+  "victim": "granjera",
+  "friends": [
+    "jotabelmon",
+    "denis",
+    "daero",
+    "david",
+    "angela",
+    "jayc"
+  ],
+  "clues": [
+    {
+      "type": "inRegion",
+      "person": "jayc",
+      "region": "c"
+    },
+    {
+      "type": "alone",
+      "person": "david"
+    },
+    {
+      "type": "direction",
+      "a": "david",
+      "b": "angela",
+      "dir": "S",
+      "distance": 1
+    },
+    {
+      "type": "notOn",
+      "person": "angela",
+      "object": "photocall"
+    },
+    {
+      "type": "direction",
+      "a": "jotabelmon",
+      "b": "denis",
+      "dir": "W",
+      "distance": 6
+    },
+    {
+      "type": "regionCount",
+      "region": "c",
+      "count": 1
+    },
+    {
+      "type": "direction",
+      "a": "jotabelmon",
+      "b": "granjera",
+      "dir": "S",
+      "distance": 4
+    },
+    {
+      "type": "notBeside",
+      "person": "daero",
+      "object": "taburete"
+    },
+    {
+      "type": "on",
+      "person": "denis",
+      "category": "asiento"
+    }
+  ],
+  "solution": {
+    "granjera": [1, 1],
+    "jotabelmon": [5, 0],
+    "denis": [6, 6],
+    "daero": [0, 3],
+    "david": [4, 5],
+    "angela": [3, 2],
+    "jayc": [2, 4]
+  },
+  "culprit": "daero",
+  "rating": {
+    "tier": 3,
+    "steps": 34,
+    "score": 183
+  }
+}

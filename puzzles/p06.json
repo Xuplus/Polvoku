@@ -1,0 +1,127 @@
+{
+  "id": "p06",
+  "schema": 1,
+  "title": {
+    "es": "Verbena y disimulo"
+  },
+  "intro": {
+    "es": "Fiestas en {loc:plazamayor}: orquesta, verbena y una cola enorme en los soportales. Alguien del grupo triunfó con {victim} y aquí nadie ha visto nada. Ya. 🎺"
+  },
+  "difficulty": "easy",
+  "timeOfDay": "noche",
+  "occasion": "Fiestas del pueblo",
+  "scale": "venue",
+  "locations": [
+    "plazamayor"
+  ],
+  "size": 5,
+  "regions": [
+    {
+      "id": "a",
+      "location": "plazamayor",
+      "zone": "centro"
+    },
+    {
+      "id": "b",
+      "location": "plazamayor",
+      "zone": "soportales"
+    },
+    {
+      "id": "c",
+      "location": "plazamayor",
+      "zone": "terraza"
+    },
+    {
+      "id": "d",
+      "location": "plazamayor",
+      "zone": "fuente"
+    }
+  ],
+  "regionGrid": [
+    "cccbb",
+    "ccbbb",
+    "accbb",
+    "aaabb",
+    "dddbb"
+  ],
+  "objects": [
+    {
+      "type": "estatua",
+      "cells": [[3, 0]]
+    },
+    {
+      "type": "banco",
+      "cells": [[1, 4]]
+    },
+    {
+      "type": "farola",
+      "cells": [[2, 4]]
+    },
+    {
+      "type": "cajero",
+      "cells": [[1, 2]]
+    },
+    {
+      "type": "mesa",
+      "cells": [[0, 1]]
+    },
+    {
+      "type": "fuente",
+      "cells": [[4, 1]]
+    }
+  ],
+  "companions": [],
+  "victim": "cuca",
+  "friends": [
+    "morci",
+    "primo",
+    "angela",
+    "pinchi"
+  ],
+  "clues": [
+    {
+      "type": "col",
+      "person": "primo",
+      "index": 2
+    },
+    {
+      "type": "inRegion",
+      "person": "primo",
+      "region": "a"
+    },
+    {
+      "type": "row",
+      "person": "cuca",
+      "index": 0
+    },
+    {
+      "type": "sameRegion",
+      "a": "primo",
+      "b": "pinchi"
+    },
+    {
+      "type": "col",
+      "person": "angela",
+      "index": 4
+    },
+    {
+      "type": "row",
+      "person": "angela",
+      "index": 4
+    }
+  ],
+  "solution": {
+    "cuca": [0, 3],
+    "morci": [1, 1],
+    "primo": [3, 2],
+    "angela": [4, 4],
+    "pinchi": [2, 0]
+  },
+  "culprit": "angela",
+  "introduces": "sameRegion",
+  "rating": {
+    "tier": 2,
+    "steps": 12,
+    "score": 18
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "id": "p18",
+  "schema": 1,
+  "title": {
+    "es": "Vida sana (más o menos)"
+  },
+  "intro": {
+    "es": "Domingo saludable: {loc:gym} por la mañana, vermú en {loc:plazamayor} y comida en {loc:restaurante}. Tanta vida sana y alguien terminó liándose con {victim}. Algo falla. 🏃"
+  },
+  "difficulty": "medium",
+  "timeOfDay": "dia",
+  "occasion": "Domingo saludable",
+  "scale": "town",
+  "locations": [
+    "gym",
+    "plazamayor",
+    "restaurante",
+    "calleancha",
+    "parque"
+  ],
+  "size": 7,
+  "regions": [
+    {
+      "id": "a",
+      "location": "gym"
+    },
+    {
+      "id": "b",
+      "location": "plazamayor"
+    },
+    {
+      "id": "c",
+      "location": "restaurante"
+    },
+    {
+      "id": "d",
+      "location": "calleancha"
+    },
+    {
+      "id": "e",
+      "location": "parque"
+    }
+  ],
+  "regionGrid": [
+    "ddaaaaa",
+    "dddaaae",
+    "dddeeee",
+    "ddcccee",
+    "ddccbbe",
+    "ccccbbb",
+    "cccbbbb"
+  ],
+  "objects": [
+    {
+      "type": "tv",
+      "cells": [[1, 5]]
+    },
+    {
+      "type": "banco_pesas",
+      "cells": [[0, 5]]
+    },
+    {
+      "type": "estatua",
+      "cells": [[6, 4]]
+    },
+    {
+      "type": "planta",
+      "cells": [[3, 2]]
+    },
+    {
+      "type": "tv",
+      "cells": [[4, 2]]
+    },
+    {
+      "type": "farola",
+      "cells": [[3, 1]]
+    },
+    {
+      "type": "contenedor",
+      "cells": [[1, 0]]
+    },
+    {
+      "type": "arbol",
+      "cells": [[3, 5]]
+    }
+  ],
+  "companions": [],
+  "victim": "cuca",
+  "friends": [
+    "carmen",
+    "eljavier",
+    "daero",
+    "xoxe",
+    "frank",
+    "lucia"
+  ],
+  "clues": [
+    {
+      "type": "direction",
+      "a": "frank",
+      "b": "daero",
+      "dir": "E",
+      "distance": 1
+    },
+    {
+      "type": "notInRegion",
+      "person": "carmen",
+      "region": "b"
+    },
+    {
+      "type": "direction",
+      "a": "eljavier",
+      "b": "frank",
+      "dir": "W",
+      "distance": 3
+    },
+    {
+      "type": "regionCount",
+      "region": "b",
+      "count": 2
+    },
+    {
+      "type": "on",
+      "person": "xoxe",
+      "object": "banco_pesas"
+    },
+    {
+      "type": "notBeside",
+      "person": "carmen",
+      "object": "farola"
+    },
+    {
+      "type": "direction",
+      "a": "eljavier",
+      "b": "lucia",
+      "dir": "S",
+      "distance": 3
+    }
+  ],
+  "solution": {
+    "cuca": [5, 6],
+    "carmen": [2, 2],
+    "eljavier": [6, 1],
+    "daero": [1, 3],
+    "xoxe": [0, 5],
+    "frank": [4, 4],
+    "lucia": [3, 0]
+  },
+  "culprit": "frank",
+  "rating": {
+    "tier": 3,
+    "steps": 24,
+    "score": 88
+  }
+}

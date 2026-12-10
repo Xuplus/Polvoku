@@ -1,0 +1,144 @@
+{
+  "id": "p12",
+  "schema": 1,
+  "title": {
+    "es": "Puente largo"
+  },
+  "intro": {
+    "es": "Puente de mayo, el pueblo medio vacío y nosotros dando vueltas entre {loc:plazacastelar} y {loc:pams}. Alguien echó un kiki con {victim}. Tres días de puente dan para mucho. 🌼"
+  },
+  "difficulty": "medium",
+  "timeOfDay": "dia",
+  "occasion": "Puente de mayo",
+  "scale": "town",
+  "locations": [
+    "plazacastelar",
+    "pams",
+    "callejon",
+    "aparcamiento"
+  ],
+  "size": 6,
+  "regions": [
+    {
+      "id": "a",
+      "location": "plazacastelar"
+    },
+    {
+      "id": "b",
+      "location": "pams"
+    },
+    {
+      "id": "c",
+      "location": "callejon"
+    },
+    {
+      "id": "d",
+      "location": "aparcamiento"
+    }
+  ],
+  "regionGrid": [
+    "dddaaa",
+    "dddaaa",
+    "dddaac",
+    "bbdacc",
+    "bbbccc",
+    "bbbbcc"
+  ],
+  "objects": [
+    {
+      "type": "farola",
+      "cells": [[0, 3]]
+    },
+    {
+      "type": "taburete",
+      "cells": [[5, 1]]
+    },
+    {
+      "type": "tragaperras",
+      "cells": [[5, 2]]
+    },
+    {
+      "type": "contenedor",
+      "cells": [[4, 3]]
+    },
+    {
+      "type": "moto",
+      "cells": [[1, 0]]
+    },
+    {
+      "type": "farola",
+      "cells": [[3, 2]]
+    }
+  ],
+  "companions": [
+    {
+      "id": "tokyo",
+      "cell": [1, 1]
+    }
+  ],
+  "victim": "granjera",
+  "friends": [
+    "eljavier",
+    "primo",
+    "chechu",
+    "angela",
+    "anton"
+  ],
+  "clues": [
+    {
+      "type": "direction",
+      "a": "eljavier",
+      "b": "anton",
+      "dir": "E",
+      "distance": 4
+    },
+    {
+      "type": "beside",
+      "person": "anton",
+      "category": "asiento"
+    },
+    {
+      "type": "notInRegion",
+      "person": "granjera",
+      "region": "a"
+    },
+    {
+      "type": "notBeside",
+      "person": "chechu",
+      "object": "farola"
+    },
+    {
+      "type": "alone",
+      "person": "anton"
+    },
+    {
+      "type": "direction",
+      "a": "chechu",
+      "b": "anton",
+      "dir": "N",
+      "distance": 2
+    },
+    {
+      "type": "direction",
+      "a": "granjera",
+      "b": "angela",
+      "dir": "S",
+      "distance": 3
+    }
+  ],
+  "solution": {
+    "granjera": [3, 4],
+    "eljavier": [5, 5],
+    "primo": [1, 3],
+    "chechu": [2, 0],
+    "angela": [0, 2],
+    "anton": [4, 1]
+  },
+  "culprit": "eljavier",
+  "introduces": "alone",
+  "rating": {
+    "tier": 3,
+    "steps": 19,
+    "score": 53
+  }
+}

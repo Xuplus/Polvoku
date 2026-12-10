@@ -1,0 +1,173 @@
+{
+  "id": "p20",
+  "schema": 1,
+  "title": {
+    "es": "Deseo concedido"
+  },
+  "intro": {
+    "es": "San Juan: hoguera, deseos y saltos. Ronda por {loc:plazacastelar} y {loc:pams}, y cierre en {loc:zooco}. Alguien pidió un deseo y se le cumplió con {victim}. 🔥"
+  },
+  "difficulty": "medium",
+  "timeOfDay": "noche",
+  "occasion": "San Juan",
+  "scale": "town",
+  "locations": [
+    "pams",
+    "plazacastelar",
+    "callejon",
+    "zooco"
+  ],
+  "size": 7,
+  "regions": [
+    {
+      "id": "a",
+      "location": "pams"
+    },
+    {
+      "id": "b",
+      "location": "plazacastelar"
+    },
+    {
+      "id": "c",
+      "location": "callejon"
+    },
+    {
+      "id": "d",
+      "location": "zooco"
+    }
+  ],
+  "regionGrid": [
+    "bddddaa",
+    "bddddaa",
+    "bbdddaa",
+    "bbbddaa",
+    "bbbddaa",
+    "bbbcccc",
+    "bbccccc"
+  ],
+  "objects": [
+    {
+      "type": "taburete",
+      "cells": [[4, 5]]
+    },
+    {
+      "type": "barra",
+      "cells": [[2, 6], [3, 6]]
+    },
+    {
+      "type": "tragaperras",
+      "cells": [[1, 5]]
+    },
+    {
+      "type": "banco",
+      "cells": [[5, 0], [5, 1]]
+    },
+    {
+      "type": "arbol",
+      "cells": [[4, 1]]
+    },
+    {
+      "type": "moto",
+      "cells": [[4, 2]]
+    },
+    {
+      "type": "contenedor",
+      "cells": [[5, 5], [5, 6]]
+    },
+    {
+      "type": "farola",
+      "cells": [[5, 4]]
+    },
+    {
+      "type": "cabina_dj",
+      "cells": [[2, 2]]
+    },
+    {
+      "type": "altavoz",
+      "cells": [[2, 3]]
+    },
+    {
+      "type": "photocall",
+      "cells": [[2, 4]]
+    },
+    {
+      "type": "bola_disco",
+      "cells": [[1, 3]]
+    }
+  ],
+  "companions": [],
+  "victim": "granjera",
+  "friends": [
+    "angela",
+    "jotabelmon",
+    "carmen",
+    "disi",
+    "lucia",
+    "daero"
+  ],
+  "clues": [
+    {
+      "type": "direction",
+      "a": "lucia",
+      "b": "daero",
+      "dir": "S",
+      "distance": 2
+    },
+    {
+      "type": "alone",
+      "person": "angela"
+    },
+    {
+      "type": "direction",
+      "a": "jotabelmon",
+      "b": "granjera",
+      "dir": "W",
+      "distance": 2
+    },
+    {
+      "type": "notOn",
+      "person": "jotabelmon",
+      "object": "bola_disco"
+    },
+    {
+      "type": "on",
+      "person": "granjera",
+      "category": "asiento"
+    },
+    {
+      "type": "beside",
+      "person": "jotabelmon",
+      "object": "altavoz"
+    },
+    {
+      "type": "notBeside",
+      "person": "angela",
+      "object": "farola"
+    },
+    {
+      "type": "notBeside",
+      "person": "disi",
+      "category": "planta"
+    },
+    {
+      "type": "sameRegion",
+      "a": "disi",
+      "b": "lucia"
+    }
+  ],
+  "solution": {
+    "granjera": [4, 5],
+    "angela": [6, 2],
+    "jotabelmon": [3, 3],
+    "carmen": [1, 6],
+    "disi": [5, 0],
+    "lucia": [2, 1],
+    "daero": [0, 4]
+  },
+  "culprit": "carmen",
+  "rating": {
+    "tier": 3,
+    "steps": 28,
+    "score": 123
+  }
+}

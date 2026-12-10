@@ -1,0 +1,149 @@
+{
+  "id": "p21",
+  "schema": 1,
+  "title": {
+    "es": "Que vivan los novios"
+  },
+  "intro": {
+    "es": "Boda de unos conocidos en {loc:restaurante}. Barra libre, primos lejanos y alguien del grupo liándose con {victim} durante el baile. Los novios ni se enteraron. 💍"
+  },
+  "difficulty": "medium",
+  "timeOfDay": "dia",
+  "occasion": "Boda",
+  "scale": "venue",
+  "locations": [
+    "restaurante"
+  ],
+  "size": 6,
+  "regions": [
+    {
+      "id": "a",
+      "location": "restaurante",
+      "zone": "comedor"
+    },
+    {
+      "id": "b",
+      "location": "restaurante",
+      "zone": "cocina"
+    },
+    {
+      "id": "c",
+      "location": "restaurante",
+      "zone": "terraza"
+    },
+    {
+      "id": "d",
+      "location": "restaurante",
+      "zone": "banos"
+    },
+    {
+      "id": "e",
+      "location": "restaurante",
+      "zone": "barra"
+    }
+  ],
+  "regionGrid": [
+    "bbbbbb",
+    "ddeeaa",
+    "ddeeea",
+    "ddeeaa",
+    "dcccac",
+    "ddcccc"
+  ],
+  "objects": [
+    {
+      "type": "silla",
+      "cells": [[2, 5]]
+    },
+    {
+      "type": "mesa",
+      "cells": [[0, 5]]
+    },
+    {
+      "type": "fogon",
+      "cells": [[0, 1]]
+    },
+    {
+      "type": "silla",
+      "cells": [[5, 5]]
+    },
+    {
+      "type": "lavabo",
+      "cells": [[3, 0]]
+    },
+    {
+      "type": "vater",
+      "cells": [[2, 1]]
+    },
+    {
+      "type": "barra",
+      "cells": [[2, 3], [2, 4]]
+    }
+  ],
+  "companions": [
+    {
+      "id": "tokyo",
+      "cell": [1, 0]
+    }
+  ],
+  "victim": "wifi",
+  "friends": [
+    "eljavier",
+    "pinchi",
+    "chechu",
+    "david",
+    "lucia"
+  ],
+  "clues": [
+    {
+      "type": "direction",
+      "a": "lucia",
+      "b": "eljavier",
+      "dir": "S",
+      "distance": 4
+    },
+    {
+      "type": "beside",
+      "person": "pinchi",
+      "object": "vater"
+    },
+    {
+      "type": "inRegion",
+      "person": "david",
+      "region": "a"
+    },
+    {
+      "type": "notBeside",
+      "person": "eljavier",
+      "object": "fogon"
+    },
+    {
+      "type": "direction",
+      "a": "pinchi",
+      "b": "eljavier",
+      "dir": "S",
+      "distance": 3
+    },
+    {
+      "type": "direction",
+      "a": "chechu",
+      "b": "wifi",
+      "dir": "W",
+      "distance": 3
+    }
+  ],
+  "solution": {
+    "wifi": [5, 3],
+    "eljavier": [0, 4],
+    "pinchi": [3, 1],
+    "chechu": [2, 0],
+    "david": [1, 5],
+    "lucia": [4, 2]
+  },
+  "culprit": "lucia",
+  "rating": {
+    "tier": 3,
+    "steps": 20,
+    "score": 65
+  }
+}

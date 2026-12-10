@@ -1,0 +1,223 @@
+{
+  "id": "p40",
+  "schema": 1,
+  "title": {
+    "es": "Final de temporada"
+  },
+  "intro": {
+    "es": "Último día de temporada: gimnasio, comida, plaza, parque y {loc:elnuevos} para cerrar. Cuarenta casos después seguimos igual: alguien se lio con {victim}. 🏁"
+  },
+  "difficulty": "expert",
+  "timeOfDay": "dia",
+  "occasion": "Final de temporada",
+  "scale": "town",
+  "locations": [
+    "gym",
+    "elnuevos",
+    "restaurante",
+    "plazamayor",
+    "calleancha",
+    "parque"
+  ],
+  "size": 9,
+  "regions": [
+    {
+      "id": "a",
+      "location": "gym"
+    },
+    {
+      "id": "b",
+      "location": "elnuevos"
+    },
+    {
+      "id": "c",
+      "location": "restaurante"
+    },
+    {
+      "id": "d",
+      "location": "plazamayor"
+    },
+    {
+      "id": "e",
+      "location": "calleancha"
+    },
+    {
+      "id": "f",
+      "location": "parque"
+    }
+  ],
+  "regionGrid": [
+    "ffccccccc",
+    "fffcccccc",
+    "ffaaccbcb",
+    "fffabbbbb",
+    "ffaababbb",
+    "ffaaaabbb",
+    "ffaaaaddb",
+    "eeaaeeddd",
+    "eeeeedddd"
+  ],
+  "objects": [
+    {
+      "type": "ordenador",
+      "cells": [[6, 5]]
+    },
+    {
+      "type": "mostrador",
+      "cells": [[2, 3]]
+    },
+    {
+      "type": "cinta",
+      "cells": [[6, 2]]
+    },
+    {
+      "type": "tv",
+      "cells": [[5, 6]]
+    },
+    {
+      "type": "sofa",
+      "cells": [[5, 7]]
+    },
+    {
+      "type": "altavoz",
+      "cells": [[3, 5]]
+    },
+    {
+      "type": "silla",
+      "cells": [[2, 7]]
+    },
+    {
+      "type": "planta",
+      "cells": [[1, 8]]
+    },
+    {
+      "type": "mesa",
+      "cells": [[0, 8]]
+    },
+    {
+      "type": "sombrilla",
+      "cells": [[1, 5]]
+    },
+    {
+      "type": "banco",
+      "cells": [[7, 8], [8, 8]]
+    },
+    {
+      "type": "farola",
+      "cells": [[7, 6]]
+    },
+    {
+      "type": "contenedor",
+      "cells": [[8, 3]]
+    },
+    {
+      "type": "tobogan",
+      "cells": [[6, 0]]
+    },
+    {
+      "type": "farola",
+      "cells": [[5, 0]]
+    },
+    {
+      "type": "fuente",
+      "cells": [[1, 1]]
+    },
+    {
+      "type": "banco",
+      "cells": [[2, 0]]
+    }
+  ],
+  "companions": [
+    {
+      "id": "tokyo",
+      "cell": [4, 6]
+    }
+  ],
+  "victim": "granjera",
+  "friends": [
+    "morci",
+    "daero",
+    "jayc",
+    "frank",
+    "chechu",
+    "pinchi",
+    "david",
+    "disi"
+  ],
+  "clues": [
+    {
+      "type": "direction",
+      "a": "daero",
+      "b": "pinchi",
+      "dir": "S"
+    },
+    {
+      "type": "on",
+      "person": "morci",
+      "category": "asiento"
+    },
+    {
+      "type": "beside",
+      "person": "jayc",
+      "object": "silla"
+    },
+    {
+      "type": "sameRegion",
+      "a": "chechu",
+      "b": "david"
+    },
+    {
+      "type": "notOn",
+      "person": "daero",
+      "object": "cinta"
+    },
+    {
+      "type": "notBeside",
+      "person": "chechu",
+      "companion": "tokyo"
+    },
+    {
+      "type": "regionCount",
+      "region": "f",
+      "count": 1
+    },
+    {
+      "type": "notBeside",
+      "person": "daero",
+      "object": "cinta"
+    },
+    {
+      "type": "direction",
+      "a": "disi",
+      "b": "pinchi",
+      "dir": "E"
+    },
+    {
+      "type": "beside",
+      "person": "chechu",
+      "object": "altavoz"
+    },
+    {
+      "type": "sameRegion",
+      "a": "frank",
+      "b": "disi"
+    }
+  ],
+  "solution": {
+    "granjera": [0, 6],
+    "morci": [2, 0],
+    "daero": [5, 3],
+    "jayc": [1, 7],
+    "frank": [8, 1],
+    "chechu": [3, 4],
+    "pinchi": [4, 2],
+    "david": [6, 8],
+    "disi": [7, 5]
+  },
+  "culprit": "jayc",
+  "rating": {
+    "tier": 5,
+    "steps": 68,
+    "score": 842
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "id": "p10",
+  "schema": 1,
+  "title": {
+    "es": "Hábitat natural"
+  },
+  "intro": {
+    "es": "{name:daero} lo tiene claro: de día en el gym, de noche en la discoteca. Hoy tocaba gym y alguien aprovechó para liarse con {victim} en {loc:gym}. Sudor, sí. Vergüenza, ninguna. 💪"
+  },
+  "difficulty": "easy",
+  "timeOfDay": "dia",
+  "occasion": "Día de pierna",
+  "scale": "venue",
+  "locations": [
+    "gym"
+  ],
+  "size": 6,
+  "regions": [
+    {
+      "id": "a",
+      "location": "gym",
+      "zone": "maquinas"
+    },
+    {
+      "id": "b",
+      "location": "gym",
+      "zone": "vestuarios"
+    },
+    {
+      "id": "c",
+      "location": "gym",
+      "zone": "recepcion"
+    },
+    {
+      "id": "d",
+      "location": "gym",
+      "zone": "spinning"
+    }
+  ],
+  "regionGrid": [
+    "daabbb",
+    "dabbbb",
+    "dabbbb",
+    "dabbbb",
+    "cccccb",
+    "cccccb"
+  ],
+  "objects": [
+    {
+      "type": "maquina",
+      "cells": [[0, 1], [0, 2]]
+    },
+    {
+      "type": "lavabo",
+      "cells": [[2, 5]]
+    },
+    {
+      "type": "ducha",
+      "cells": [[3, 5]]
+    },
+    {
+      "type": "mostrador",
+      "cells": [[4, 2], [4, 3]]
+    },
+    {
+      "type": "planta",
+      "cells": [[4, 0]]
+    },
+    {
+      "type": "altavoz",
+      "cells": [[3, 0]]
+    },
+    {
+      "type": "portatil",
+      "cells": [[0, 3]]
+    }
+  ],
+  "companions": [],
+  "victim": "cuca",
+  "friends": [
+    "disi",
+    "anton",
+    "primo",
+    "daero",
+    "jotabelmon"
+  ],
+  "clues": [
+    {
+      "type": "on",
+      "person": "jotabelmon",
+      "object": "portatil"
+    },
+    {
+      "type": "sameRegion",
+      "a": "primo",
+      "b": "daero"
+    },
+    {
+      "type": "row",
+      "person": "anton",
+      "index": 1
+    },
+    {
+      "type": "notBeside",
+      "person": "disi",
+      "object": "mostrador"
+    },
+    {
+      "type": "beside",
+      "person": "anton",
+      "object": "lavabo"
+    },
+    {
+      "type": "beside",
+      "person": "daero",
+      "object": "lavabo"
+    }
+  ],
+  "solution": {
+    "cuca": [4, 1],
+    "disi": [5, 0],
+    "anton": [1, 5],
+    "primo": [3, 2],
+    "daero": [2, 4],
+    "jotabelmon": [0, 3]
+  },
+  "culprit": "disi",
+  "introduces": "daero",
+  "rating": {
+    "tier": 2,
+    "steps": 15,
+    "score": 24
+  }
+}

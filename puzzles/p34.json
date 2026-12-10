@@ -1,0 +1,187 @@
+{
+  "id": "p34",
+  "schema": 1,
+  "title": {
+    "es": "Hidromiel"
+  },
+  "intro": {
+    "es": "Mercado medieval en {loc:plazamayor}: hidromiel, halcones y medio pueblo disfrazado de época. Alguien se lio con {victim} como en los viejos tiempos. 🏰"
+  },
+  "difficulty": "hard",
+  "timeOfDay": "dia",
+  "occasion": "Mercado medieval",
+  "scale": "venue",
+  "locations": [
+    "plazamayor"
+  ],
+  "size": 8,
+  "regions": [
+    {
+      "id": "a",
+      "location": "plazamayor",
+      "zone": "centro"
+    },
+    {
+      "id": "b",
+      "location": "plazamayor",
+      "zone": "soportales"
+    },
+    {
+      "id": "c",
+      "location": "plazamayor",
+      "zone": "terraza"
+    },
+    {
+      "id": "d",
+      "location": "plazamayor",
+      "zone": "fuente"
+    }
+  ],
+  "regionGrid": [
+    "aaaaaaaa",
+    "ddddcccc",
+    "dddcccbb",
+    "dddcbbbb",
+    "ddddbbbb",
+    "dddbbbbb",
+    "dddbbbbb",
+    "dddbbbbb"
+  ],
+  "objects": [
+    {
+      "type": "estatua",
+      "cells": [[0, 0]]
+    },
+    {
+      "type": "banco",
+      "cells": [[0, 2]]
+    },
+    {
+      "type": "cajero",
+      "cells": [[2, 7]]
+    },
+    {
+      "type": "farola",
+      "cells": [[4, 4]]
+    },
+    {
+      "type": "banco",
+      "cells": [[3, 6], [4, 6]]
+    },
+    {
+      "type": "cajero",
+      "cells": [[6, 6]]
+    },
+    {
+      "type": "sombrilla",
+      "cells": [[1, 4]]
+    },
+    {
+      "type": "silla",
+      "cells": [[2, 3]]
+    },
+    {
+      "type": "banco",
+      "cells": [[3, 1]]
+    },
+    {
+      "type": "fuente",
+      "cells": [[4, 3]]
+    },
+    {
+      "type": "arbol",
+      "cells": [[7, 0]]
+    },
+    {
+      "type": "banco",
+      "cells": [[5, 1], [5, 2]]
+    }
+  ],
+  "companions": [
+    {
+      "id": "tokyo",
+      "cell": [1, 0]
+    }
+  ],
+  "victim": "cuca",
+  "friends": [
+    "xoxe",
+    "morci",
+    "pinchi",
+    "denis",
+    "jotabelmon",
+    "chechu",
+    "frank"
+  ],
+  "clues": [
+    {
+      "type": "beside",
+      "person": "frank",
+      "category": "tech"
+    },
+    {
+      "type": "sameRegion",
+      "a": "xoxe",
+      "b": "denis"
+    },
+    {
+      "type": "notBeside",
+      "person": "cuca",
+      "object": "banco"
+    },
+    {
+      "type": "on",
+      "person": "denis",
+      "object": "banco"
+    },
+    {
+      "type": "direction",
+      "a": "cuca",
+      "b": "pinchi",
+      "dir": "N",
+      "distance": 2
+    },
+    {
+      "type": "direction",
+      "a": "frank",
+      "b": "jotabelmon",
+      "dir": "E"
+    },
+    {
+      "type": "direction",
+      "a": "chechu",
+      "b": "denis",
+      "dir": "E"
+    },
+    {
+      "type": "alone",
+      "person": "jotabelmon"
+    },
+    {
+      "type": "regionCount",
+      "region": "c",
+      "count": 1
+    },
+    {
+      "type": "beside",
+      "person": "morci",
+      "object": "sombrilla"
+    }
+  ],
+  "solution": {
+    "cuca": [5, 5],
+    "xoxe": [4, 0],
+    "morci": [2, 4],
+    "pinchi": [7, 2],
+    "denis": [3, 1],
+    "jotabelmon": [0, 6],
+    "chechu": [1, 3],
+    "frank": [6, 7]
+  },
+  "culprit": "frank",
+  "rating": {
+    "tier": 4,
+    "steps": 37,
+    "score": 201
+  }
+}

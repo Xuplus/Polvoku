@@ -20,7 +20,7 @@ export const CLUE_WEIGHT: Record<ClueType, number> = {
   notBeside: 1.6,
   sameRegion: 1.3,
   notSameRegion: 1.8,
-  direction: 1.4,
+  direction: 1.6,
   alone: 1.5,
   regionCount: 1.7,
   row: 2.4,
@@ -54,14 +54,14 @@ export function suggestClues(
   pos: ArrayLike<number>,
   rivals: ArrayLike<number>[],
   existing: Clue[] = [],
-  opts: { types?: ClueType[]; limit?: number; weight?: (c: Clue) => number } = {},
+  opts: { types?: ClueType[]; limit?: number; weight?: (c: Clue) => number; filter?: (c: Clue) => boolean } = {},
 ): ScoredClue[] {
   const have = new Set(existing.map(clueKey));
   const others = rivals.filter((r) => !samePlacement(r, pos));
   const weight = opts.weight ?? clueWeight;
   const out: ScoredClue[] = [];
   for (const clue of enumerateTrueClues(m, pos, opts.types)) {
-    if (have.has(clueKey(clue))) continue;
+    if (have.has(clueKey(clue)) || (opts.filter && !opts.filter(clue))) continue;
     let eliminates = 0;
     for (const r of others) if (!clueHolds(m, clue, r)) eliminates++;
     out.push({ clue, eliminates, score: eliminates / weight(clue) });
@@ -82,7 +82,11 @@ export interface GreedyOptions {
   weight?: (c: Clue) => number;
   /** Clues that pruning must never remove. */
   keep?: (c: Clue) => boolean;
+  /** Only clues passing this test are considered (e.g. no giveaways). */
+  filter?: (c: Clue) => boolean;
   maxNodes?: number;
+  /** Each clue of a type already used costs this much more (keeps the mix varied). Default 0.6. */
+  diversity?: number;
 }
 
 /** True when `clues` (+ rules + culprit rule) pin down exactly one placement. */
@@ -101,6 +105,8 @@ export function greedyClues(m: Model, pos: ArrayLike<number>, opts: GreedyOption
   const maxClues = opts.maxClues ?? 40;
   const weight = opts.weight ?? clueWeight;
   const clues = [...(opts.initial ?? [])];
+  const diversity = opts.diversity ?? 0.6;
+  const used = (t: ClueType) => clues.filter((c) => c.type === t).length;
   for (let round = 0; round < maxClues; round++) {
     const res = solve(m, compile(m, { clues }), { limit: sample, rng, maxNodes: opts.maxNodes ?? 2_000_000 });
     if (!res.complete && res.count === 0) return null;
@@ -109,7 +115,8 @@ export function greedyClues(m: Model, pos: ArrayLike<number>, opts: GreedyOption
     if (!rivals.length) return null; // pos itself is not a solution: should not happen
     const scored = suggestClues(m, pos, rivals, clues, {
       types: opts.types,
-      weight: (c) => weight(c) * (0.85 + rng() * 0.3),
+      filter: opts.filter,
+      weight: (c) => weight(c) * (1 + diversity * used(c.type)) * (0.85 + rng() * 0.3),
     });
     const best = scored[0];
     if (!best || best.eliminates === 0) return null;

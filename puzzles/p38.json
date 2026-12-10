@@ -1,0 +1,199 @@
+{
+  "id": "p38",
+  "schema": 1,
+  "title": {
+    "es": "La leyenda"
+  },
+  "intro": {
+    "es": "Esta noche solo se habla de una cosa: {name:alberto} ha vuelto ✨. {loc:fomo}, {loc:pams}, la calle… todo el mundo jura haber coincidido con la leyenda. Y alguien se lio con {victim}. ¿Coincidencia? 🦄"
+  },
+  "difficulty": "expert",
+  "timeOfDay": "noche",
+  "occasion": "La noche de la leyenda",
+  "scale": "town",
+  "locations": [
+    "elnuevos",
+    "pams",
+    "callemayor",
+    "fomo",
+    "plazacastelar"
+  ],
+  "size": 8,
+  "regions": [
+    {
+      "id": "a",
+      "location": "elnuevos"
+    },
+    {
+      "id": "b",
+      "location": "pams"
+    },
+    {
+      "id": "c",
+      "location": "callemayor"
+    },
+    {
+      "id": "d",
+      "location": "fomo"
+    },
+    {
+      "id": "e",
+      "location": "plazacastelar"
+    }
+  ],
+  "regionGrid": [
+    "aaaaaeee",
+    "aaaaaeee",
+    "aaaddeee",
+    "cddddeee",
+    "cdddddbe",
+    "cccdbdbb",
+    "cccbbbbb",
+    "ccccbbbb"
+  ],
+  "objects": [
+    {
+      "type": "consola",
+      "cells": [[0, 1]]
+    },
+    {
+      "type": "altavoz",
+      "cells": [[0, 0]]
+    },
+    {
+      "type": "sofa",
+      "cells": [[0, 4]]
+    },
+    {
+      "type": "tv",
+      "cells": [[7, 7]]
+    },
+    {
+      "type": "mesa",
+      "cells": [[6, 7]]
+    },
+    {
+      "type": "banco",
+      "cells": [[5, 2], [6, 2]]
+    },
+    {
+      "type": "contenedor",
+      "cells": [[5, 1]]
+    },
+    {
+      "type": "moto",
+      "cells": [[7, 1]]
+    },
+    {
+      "type": "cabina_dj",
+      "cells": [[5, 5]]
+    },
+    {
+      "type": "sofa",
+      "cells": [[3, 3]]
+    },
+    {
+      "type": "banco",
+      "cells": [[2, 7]]
+    },
+    {
+      "type": "moto",
+      "cells": [[0, 6]]
+    },
+    {
+      "type": "arbol",
+      "cells": [[1, 6]]
+    }
+  ],
+  "companions": [],
+  "victim": "cuca",
+  "friends": [
+    "david",
+    "carmen",
+    "alberto",
+    "daero",
+    "eljavier",
+    "anton",
+    "frank"
+  ],
+  "clues": [
+    {
+      "type": "notSameRegion",
+      "a": "cuca",
+      "b": "frank"
+    },
+    {
+      "type": "direction",
+      "a": "eljavier",
+      "b": "cuca",
+      "dir": "S"
+    },
+    {
+      "type": "notOn",
+      "person": "carmen",
+      "object": "moto"
+    },
+    {
+      "type": "notBeside",
+      "person": "carmen",
+      "category": "asiento"
+    },
+    {
+      "type": "sameRegion",
+      "a": "david",
+      "b": "eljavier"
+    },
+    {
+      "type": "direction",
+      "a": "david",
+      "b": "frank",
+      "dir": "N"
+    },
+    {
+      "type": "beside",
+      "person": "carmen",
+      "category": "planta"
+    },
+    {
+      "type": "direction",
+      "a": "alberto",
+      "b": "cuca",
+      "dir": "W"
+    },
+    {
+      "type": "beside",
+      "person": "anton",
+      "object": "consola"
+    },
+    {
+      "type": "notBeside",
+      "person": "frank",
+      "object": "sofa"
+    },
+    {
+      "type": "alone",
+      "person": "carmen"
+    },
+    {
+      "type": "on",
+      "person": "eljavier",
+      "category": "asiento"
+    }
+  ],
+  "solution": {
+    "cuca": [5, 7],
+    "david": [3, 0],
+    "carmen": [1, 5],
+    "alberto": [6, 6],
+    "daero": [2, 3],
+    "eljavier": [7, 1],
+    "anton": [0, 2],
+    "frank": [4, 4]
+  },
+  "culprit": "alberto",
+  "rating": {
+    "tier": 5,
+    "steps": 36,
+    "score": 240
+  }
+}

@@ -129,16 +129,41 @@ npm run generate -- --only p07         # rehace un caso
 npm run generate -- --seed 2024        # cambia la semilla global
 ```
 
-El generador trabaja "solución primero": monta el plano, coloca a todos cumpliendo las reglas,
-enumera todas las pistas verdaderas, añade pistas hasta que la solución es única, poda las
-sobrantes y puntúa la dificultad con el solver lógico. El reparto de apariciones y culpables
-queda en `puzzles/distribution.md`.
+El generador (`scripts/generate.ts` + `scripts/genlib.ts`) trabaja «solución primero», caso a caso
+según `scripts/plan.ts`:
+
+1. Lee del plan la hora, la escala, los sitios, la víctima y el culpable.
+2. Monta el plano: habitaciones rectangulares (dentro de un sitio) o manchas (por el pueblo), con
+   objetos típicos de cada zona. Pone algo con pantalla si sale Antón y a Tokyo si sale Chechu.
+3. Completa el reparto con quien lleve menos apariciones y cuyas reglas se puedan cumplir aquí.
+4. Coloca a todos cumpliendo las reglas y con un único amigo en la zona de la víctima: el culpable
+   del plan.
+5. Enumera todas las pistas verdaderas (sin las que regalan la respuesta).
+6. Añade la que más soluciones rivales descarta, penalizando repetir tipo, hasta que la solución
+   es única.
+7. Quita las que sobran.
+8. Puntúa con el solver lógico. Si sale más difícil de lo pedido, añade pistas que lo bajen; si
+   sale más fácil, prueba otra semilla.
+
+Curva: 10 fáciles (5×5–6×6), 15 medias (6–7), 10 difíciles (7–8) y 5 de experto (8–9). Cada caso
+de los primeros quince estrena un tipo de pista o un personaje con reglas (`introduces`, que el
+juego muestra como consejo), y los tipos de pista solo se usan a partir de su estreno.
+
+El reparto (apariciones, culpables, víctimas, sitios, dificultad y avisos) queda en
+`puzzles/distribution.md`. Ahora mismo: cada amigo sale 13–14 veces y es culpable 2–3 veces;
+cada víctima, 10 casos; Alberto sale en p14, p27 y p38 (culpable solo en p38).
+
+Para cambiar un caso concreto (título, intro, culpable, sitios…), edita su línea en
+`scripts/plan.ts` y ejecuta `npm run generate -- --only pNN`. Si quitas a alguien de `cast.json`,
+el generador le busca sustituto en los casos donde era culpable.
 
 Sin ordenador: en GitHub → *Actions* → **Regenerar casos** → *Run workflow*. Rehace los casos
 inválidos y hace commit en la rama elegida.
 
-El test de CI falla si algún caso tiene ≠1 solución o ≠1 culpable, una pista falsa, viola una
-regla personal actual, tiene más de una discoteca, o se rompen los límites de Alberto.
+El test de CI (`tests/puzzles.test.ts`) falla si algún caso tiene ≠1 solución o ≠1 culpable, una
+pista falsa, viola una regla personal actual, tiene más de una discoteca, se rompen los límites de
+Alberto, queda texto sin rellenar o la intro chiva al culpable. Además, `tests/hint.test.ts`
+resuelve los 40 casos siguiendo solo al Chivato.
 
 Los títulos e intros de cada caso están en `scripts/plan.ts`. Placeholders: `{victim}`,
 `{name:id}`, `{loc:id}`.

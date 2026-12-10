@@ -10,7 +10,7 @@ import { computeHint } from '../src/app/hint';
 import { emptyBoard } from '../src/storage/progress';
 
 const dir = join(__dirname, '..', 'puzzles');
-const files = readdirSync(dir).filter((f) => /^p\d+\.json$/.test(f)).slice(0, 12);
+const files = readdirSync(dir).filter((f) => /^p\d+\.json$/.test(f));
 
 describe('El Chivato', () => {
   for (const f of files) {

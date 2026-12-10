@@ -1,0 +1,133 @@
+{
+  "id": "p02",
+  "schema": 1,
+  "title": {
+    "es": "Solo una caña"
+  },
+  "intro": {
+    "es": "Lo de siempre: viernes en {loc:pams}, «solo una y me voy». A las tres alguien había pillado cacho con {victim} y nadie suelta prenda. Se abre investigación. 🍻"
+  },
+  "difficulty": "easy",
+  "timeOfDay": "noche",
+  "occasion": "Viernes en Pam's",
+  "scale": "venue",
+  "locations": [
+    "pams"
+  ],
+  "size": 5,
+  "regions": [
+    {
+      "id": "a",
+      "location": "pams",
+      "zone": "barra"
+    },
+    {
+      "id": "b",
+      "location": "pams",
+      "zone": "mesas"
+    },
+    {
+      "id": "c",
+      "location": "pams",
+      "zone": "bano"
+    },
+    {
+      "id": "d",
+      "location": "pams",
+      "zone": "puerta"
+    }
+  ],
+  "regionGrid": [
+    "cbbaa",
+    "ccbaa",
+    "cdbaa",
+    "cdddd",
+    "ddddd"
+  ],
+  "objects": [
+    {
+      "type": "barra",
+      "cells": [[1, 3], [1, 4]]
+    },
+    {
+      "type": "tv",
+      "cells": [[1, 2]]
+    },
+    {
+      "type": "vater",
+      "cells": [[1, 0]]
+    },
+    {
+      "type": "banco",
+      "cells": [[3, 1]]
+    },
+    {
+      "type": "planta",
+      "cells": [[4, 4]]
+    }
+  ],
+  "companions": [],
+  "victim": "cuca",
+  "friends": [
+    "carmen",
+    "frank",
+    "jotabelmon",
+    "primo"
+  ],
+  "clues": [
+    {
+      "type": "col",
+      "person": "carmen",
+      "index": 3
+    },
+    {
+      "type": "row",
+      "person": "jotabelmon",
+      "index": 2
+    },
+    {
+      "type": "notInRegion",
+      "person": "cuca",
+      "region": "c"
+    },
+    {
+      "type": "col",
+      "person": "primo",
+      "index": 0
+    },
+    {
+      "type": "row",
+      "person": "frank",
+      "index": 3
+    },
+    {
+      "type": "inRegion",
+      "person": "carmen",
+      "region": "a"
+    },
+    {
+      "type": "col",
+      "person": "frank",
+      "index": 2
+    },
+    {
+      "type": "notInRegion",
+      "person": "jotabelmon",
+      "region": "c"
+    }
+  ],
+  "solution": {
+    "cuca": [4, 1],
+    "carmen": [0, 3],
+    "frank": [3, 2],
+    "jotabelmon": [2, 4],
+    "primo": [1, 0]
+  },
+  "culprit": "frank",
+  "introduces": "notInRegion",
+  "rating": {
+    "tier": 2,
+    "steps": 16,
+    "score": 25
+  }
+}

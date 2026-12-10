@@ -1,0 +1,182 @@
+{
+  "id": "p32",
+  "schema": 1,
+  "title": {
+    "es": "Día del patrón"
+  },
+  "intro": {
+    "es": "Fiestas patronales. Gimnasio por la mañana para los valientes, vermú en {loc:plazazapatero}, cañas en {loc:pams}… y alguien que se lio con {victim}. 🎊"
+  },
+  "difficulty": "hard",
+  "timeOfDay": "dia",
+  "occasion": "Fiestas patronales",
+  "scale": "town",
+  "locations": [
+    "pams",
+    "plazazapatero",
+    "calleancha",
+    "parque",
+    "gym"
+  ],
+  "size": 8,
+  "regions": [
+    {
+      "id": "a",
+      "location": "pams"
+    },
+    {
+      "id": "b",
+      "location": "plazazapatero"
+    },
+    {
+      "id": "c",
+      "location": "calleancha"
+    },
+    {
+      "id": "d",
+      "location": "parque"
+    },
+    {
+      "id": "e",
+      "location": "gym"
+    }
+  ],
+  "regionGrid": [
+    "caaaaaee",
+    "caaaaaee",
+    "ccaaaaee",
+    "cccceeee",
+    "cccceebb",
+    "cdcdddbb",
+    "dddddbbb",
+    "dddddbbb"
+  ],
+  "objects": [
+    {
+      "type": "mesa",
+      "cells": [[1, 4], [2, 4]]
+    },
+    {
+      "type": "tv",
+      "cells": [[1, 5]]
+    },
+    {
+      "type": "silla",
+      "cells": [[0, 4]]
+    },
+    {
+      "type": "taburete",
+      "cells": [[2, 2]]
+    },
+    {
+      "type": "farola",
+      "cells": [[4, 6]]
+    },
+    {
+      "type": "fuente",
+      "cells": [[5, 7]]
+    },
+    {
+      "type": "coche",
+      "cells": [[2, 0], [3, 0]]
+    },
+    {
+      "type": "farola",
+      "cells": [[2, 1]]
+    },
+    {
+      "type": "moto",
+      "cells": [[4, 3]]
+    },
+    {
+      "type": "banco",
+      "cells": [[5, 1]]
+    },
+    {
+      "type": "farola",
+      "cells": [[5, 3]]
+    },
+    {
+      "type": "arbol",
+      "cells": [[7, 3]]
+    },
+    {
+      "type": "tv",
+      "cells": [[2, 6], [2, 7]]
+    },
+    {
+      "type": "maquina",
+      "cells": [[3, 4]]
+    }
+  ],
+  "companions": [
+    {
+      "id": "tokyo",
+      "cell": [4, 5]
+    }
+  ],
+  "victim": "granjera",
+  "friends": [
+    "jayc",
+    "morci",
+    "chechu",
+    "pinchi",
+    "disi",
+    "daero",
+    "david"
+  ],
+  "clues": [
+    {
+      "type": "inRegion",
+      "person": "granjera",
+      "region": "d"
+    },
+    {
+      "type": "direction",
+      "a": "daero",
+      "b": "morci",
+      "dir": "W"
+    },
+    {
+      "type": "beside",
+      "person": "jayc",
+      "object": "arbol"
+    },
+    {
+      "type": "alone",
+      "person": "pinchi"
+    },
+    {
+      "type": "notSameRegion",
+      "a": "granjera",
+      "b": "disi"
+    },
+    {
+      "type": "direction",
+      "a": "pinchi",
+      "b": "chechu",
+      "dir": "E"
+    },
+    {
+      "type": "beside",
+      "person": "david",
+      "object": "silla"
+    }
+  ],
+  "solution": {
+    "granjera": [5, 1],
+    "jayc": [7, 2],
+    "morci": [2, 5],
+    "chechu": [3, 6],
+    "pinchi": [6, 7],
+    "disi": [1, 0],
+    "daero": [4, 4],
+    "david": [0, 3]
+  },
+  "culprit": "jayc",
+  "rating": {
+    "tier": 4,
+    "steps": 29,
+    "score": 139
+  }
+}

@@ -39,7 +39,7 @@ import { useApp } from '../context';
 import { nextPuzzleId } from '../data';
 import { computeHint, type Hint } from '../hint';
 import { navigate } from '../router';
-import { FichaCard } from '../components/FichaCard';
+import { FichaCard, sightingsText } from '../components/FichaCard';
 import { Grid } from '../components/Grid';
 import { Modal } from '../components/Modal';
 
@@ -375,7 +375,7 @@ export function Play({ puzzle, puzzleKey, isCustom, warning }: Props) {
           <h2 class="legendary-title">{t('alberto.banner').replace('Alberto', personName(theme, overlay.id))}</h2>
           <div class="legendary-token">{theme.characters.get(overlay.id)?.emoji}</div>
           <p class="legendary-reaction">{tv('alberto.reactions', hash(puzzle.id))}</p>
-          <p class="muted small">{t('fichas.sightings', { n: loadLegendary(overlay.id).sightings })}</p>
+          <p class="muted small">{sightingsText(loadLegendary(overlay.id).sightings)}</p>
           <button class="btn btn-primary" onClick={nextInQueue}>{t('play.gotIt')}</button>
         </Modal>
       )}

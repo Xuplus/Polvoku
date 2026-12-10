@@ -1,0 +1,139 @@
+{
+  "id": "p07",
+  "schema": 1,
+  "title": {
+    "es": "Propósitos de lunes"
+  },
+  "intro": {
+    "es": "Lunes, gimnasio, propósitos nuevos… y alguien que en vez de hacer sentadillas se lio con {victim} en {loc:gym}. Eso también es cardio, supongo. 🏋️"
+  },
+  "difficulty": "easy",
+  "timeOfDay": "dia",
+  "occasion": "Lunes de propósitos",
+  "scale": "venue",
+  "locations": [
+    "gym"
+  ],
+  "size": 6,
+  "regions": [
+    {
+      "id": "a",
+      "location": "gym",
+      "zone": "maquinas"
+    },
+    {
+      "id": "b",
+      "location": "gym",
+      "zone": "vestuarios"
+    },
+    {
+      "id": "c",
+      "location": "gym",
+      "zone": "recepcion"
+    },
+    {
+      "id": "d",
+      "location": "gym",
+      "zone": "spinning"
+    }
+  ],
+  "regionGrid": [
+    "ddccca",
+    "dcccca",
+    "ddccca",
+    "dddcca",
+    "ddbbbb",
+    "ddbbbb"
+  ],
+  "objects": [
+    {
+      "type": "banco_pesas",
+      "cells": [[2, 5]]
+    },
+    {
+      "type": "lavabo",
+      "cells": [[5, 4]]
+    },
+    {
+      "type": "banco",
+      "cells": [[5, 2], [5, 3]]
+    },
+    {
+      "type": "ordenador",
+      "cells": [[1, 4]]
+    },
+    {
+      "type": "planta",
+      "cells": [[2, 4]]
+    },
+    {
+      "type": "esterilla",
+      "cells": [[4, 0]]
+    },
+    {
+      "type": "bici",
+      "cells": [[3, 0]]
+    }
+  ],
+  "companions": [
+    {
+      "id": "tokyo",
+      "cell": [1, 1]
+    }
+  ],
+  "victim": "xoxa",
+  "friends": [
+    "chechu",
+    "denis",
+    "david",
+    "frank",
+    "jayc"
+  ],
+  "clues": [
+    {
+      "type": "inRegion",
+      "person": "xoxa",
+      "region": "b"
+    },
+    {
+      "type": "notOn",
+      "person": "jayc",
+      "object": "esterilla"
+    },
+    {
+      "type": "col",
+      "person": "jayc",
+      "index": 4
+    },
+    {
+      "type": "beside",
+      "person": "denis",
+      "object": "lavabo"
+    },
+    {
+      "type": "row",
+      "person": "frank",
+      "index": 0
+    },
+    {
+      "type": "beside",
+      "person": "chechu",
+      "object": "planta"
+    }
+  ],
+  "solution": {
+    "xoxa": [4, 2],
+    "chechu": [2, 3],
+    "denis": [5, 5],
+    "david": [1, 0],
+    "frank": [0, 1],
+    "jayc": [3, 4]
+  },
+  "culprit": "denis",
+  "introduces": "notOn",
+  "rating": {
+    "tier": 2,
+    "steps": 16,
+    "score": 25
+  }
+}

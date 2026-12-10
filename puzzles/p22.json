@@ -1,0 +1,167 @@
+{
+  "id": "p22",
+  "schema": 1,
+  "title": {
+    "es": "Pasodoble"
+  },
+  "intro": {
+    "es": "Verbena en {loc:plazamayor}. Pasodobles, churros y alguien que pilló cacho con {victim} mientras la orquesta tocaba lo de siempre. El pueblo entero habla. 🪗"
+  },
+  "difficulty": "medium",
+  "timeOfDay": "noche",
+  "occasion": "Verbena",
+  "scale": "venue",
+  "locations": [
+    "plazamayor"
+  ],
+  "size": 7,
+  "regions": [
+    {
+      "id": "a",
+      "location": "plazamayor",
+      "zone": "centro"
+    },
+    {
+      "id": "b",
+      "location": "plazamayor",
+      "zone": "soportales"
+    },
+    {
+      "id": "c",
+      "location": "plazamayor",
+      "zone": "terraza"
+    },
+    {
+      "id": "d",
+      "location": "plazamayor",
+      "zone": "fuente"
+    }
+  ],
+  "regionGrid": [
+    "dddaaaa",
+    "ddaaaaa",
+    "ddaaacc",
+    "ddcaccc",
+    "ddccccc",
+    "bbbbbbb",
+    "bbbbbbb"
+  ],
+  "objects": [
+    {
+      "type": "estatua",
+      "cells": [[3, 3]]
+    },
+    {
+      "type": "banco",
+      "cells": [[2, 2]]
+    },
+    {
+      "type": "farola",
+      "cells": [[0, 6]]
+    },
+    {
+      "type": "cajero",
+      "cells": [[5, 3]]
+    },
+    {
+      "type": "farola",
+      "cells": [[5, 1]]
+    },
+    {
+      "type": "banco",
+      "cells": [[6, 6]]
+    },
+    {
+      "type": "silla",
+      "cells": [[4, 2]]
+    },
+    {
+      "type": "sombrilla",
+      "cells": [[3, 5]]
+    },
+    {
+      "type": "banco",
+      "cells": [[1, 0], [1, 1]]
+    },
+    {
+      "type": "arbol",
+      "cells": [[3, 0]]
+    }
+  ],
+  "companions": [
+    {
+      "id": "tokyo",
+      "cell": [1, 6]
+    }
+  ],
+  "victim": "cuca",
+  "friends": [
+    "jotabelmon",
+    "morci",
+    "jayc",
+    "anton",
+    "angela",
+    "chechu"
+  ],
+  "clues": [
+    {
+      "type": "sameRegion",
+      "a": "jayc",
+      "b": "chechu"
+    },
+    {
+      "type": "direction",
+      "a": "morci",
+      "b": "jayc",
+      "dir": "E",
+      "distance": 2
+    },
+    {
+      "type": "direction",
+      "a": "anton",
+      "b": "angela",
+      "dir": "S",
+      "distance": 6
+    },
+    {
+      "type": "inRegion",
+      "person": "morci",
+      "region": "b"
+    },
+    {
+      "type": "notBeside",
+      "person": "cuca",
+      "object": "arbol"
+    },
+    {
+      "type": "on",
+      "person": "chechu",
+      "object": "banco"
+    },
+    {
+      "type": "beside",
+      "person": "anton",
+      "object": "cajero"
+    },
+    {
+      "type": "col",
+      "person": "cuca",
+      "index": 1
+    }
+  ],
+  "solution": {
+    "cuca": [4, 1],
+    "jotabelmon": [3, 5],
+    "morci": [5, 6],
+    "jayc": [1, 4],
+    "anton": [6, 3],
+    "angela": [0, 0],
+    "chechu": [2, 2]
+  },
+  "culprit": "angela",
+  "rating": {
+    "tier": 3,
+    "steps": 25,
+    "score": 68
+  }
+}

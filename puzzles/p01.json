@@ -1,212 +1,123 @@
 {
   "id": "p01",
   "schema": 1,
-  "title": "Viernes en Pam's",
-  "intro": "Buenos días a todos menos a uno. ¿Quién acabó con {victim} anoche en {loc:pams}? 👀",
+  "title": {
+    "es": "Un martes cualquiera"
+  },
+  "intro": {
+    "es": "Buenos días a todos menos a una persona. Ayer era un martes tranquilo en {loc:elnuevos} y aun así alguien se lio con {victim}. Tenemos el plano, tenemos las pistas y no tenemos vergüenza. 🕵️"
+  },
   "difficulty": "easy",
-  "timeOfDay": "noche",
+  "timeOfDay": "dia",
+  "occasion": "Un martes cualquiera",
   "scale": "venue",
   "locations": [
-    "pams"
+    "elnuevos"
   ],
-  "size": 6,
+  "size": 5,
   "regions": [
     {
-      "id": "A",
-      "location": "pams",
-      "zone": "barra"
+      "id": "a",
+      "location": "elnuevos",
+      "zone": "cocina"
     },
     {
-      "id": "B",
-      "location": "pams",
-      "zone": "mesas"
-    },
-    {
-      "id": "C",
-      "location": "pams",
+      "id": "b",
+      "location": "elnuevos",
       "zone": "bano"
     },
     {
-      "id": "D",
-      "location": "pams",
-      "zone": "puerta"
+      "id": "c",
+      "location": "elnuevos",
+      "zone": "barra"
+    },
+    {
+      "id": "d",
+      "location": "elnuevos",
+      "zone": "salon"
     }
   ],
   "regionGrid": [
-    "AAABBB",
-    "AAABBB",
-    "AAABBB",
-    "CCDDBB",
-    "CCDDDD",
-    "CCDDDD"
+    "ddddd",
+    "ddddd",
+    "abbcd",
+    "aabcc",
+    "abbcc"
   ],
   "objects": [
     {
-      "type": "barra",
-      "cells": [
-        [
-          1,
-          0
-        ],
-        [
-          1,
-          1
-        ],
-        [
-          1,
-          2
-        ]
-      ]
+      "type": "nevera",
+      "cells": [[3, 1]]
     },
     {
-      "type": "taburete",
-      "cells": [
-        [
-          2,
-          1
-        ]
-      ]
+      "type": "lavabo",
+      "cells": [[3, 2]]
     },
     {
-      "type": "tv",
-      "cells": [
-        [
-          0,
-          5
-        ]
-      ]
+      "type": "nevera",
+      "cells": [[3, 4]]
     },
     {
-      "type": "mesa",
-      "cells": [
-        [
-          1,
-          4
-        ],
-        [
-          2,
-          4
-        ]
-      ]
+      "type": "portatil",
+      "cells": [[1, 4]]
     },
     {
-      "type": "silla",
-      "cells": [
-        [
-          2,
-          5
-        ]
-      ]
-    },
-    {
-      "type": "vater",
-      "cells": [
-        [
-          5,
-          0
-        ]
-      ]
-    },
-    {
-      "type": "banco",
-      "cells": [
-        [
-          5,
-          3
-        ],
-        [
-          5,
-          4
-        ]
-      ]
-    },
-    {
-      "type": "farola",
-      "cells": [
-        [
-          4,
-          5
-        ]
-      ]
+      "type": "dardos",
+      "cells": [[0, 1]]
     }
   ],
-  "companions": [
-    {
-      "id": "tokyo",
-      "cell": [
-        3,
-        5
-      ]
-    }
-  ],
-  "victim": "cuca",
+  "companions": [],
+  "victim": "wifi",
   "friends": [
-    "chechu",
-    "morci",
-    "frank",
-    "lucia",
-    "anton"
+    "angela",
+    "pinchi",
+    "disi",
+    "morci"
   ],
   "clues": [
     {
-      "type": "direction",
-      "a": "anton",
-      "b": "lucia",
-      "dir": "N",
-      "distance": 3
+      "type": "inRegion",
+      "person": "disi",
+      "region": "b"
     },
     {
-      "type": "direction",
-      "a": "morci",
-      "b": "anton",
-      "dir": "W",
-      "distance": 1
+      "type": "inRegion",
+      "person": "angela",
+      "region": "a"
     },
     {
-      "type": "direction",
-      "a": "anton",
-      "b": "chechu",
-      "dir": "W",
-      "distance": 2
+      "type": "col",
+      "person": "disi",
+      "index": 2
     },
     {
-      "type": "direction",
-      "a": "lucia",
-      "b": "morci",
-      "dir": "S",
-      "distance": 2
+      "type": "row",
+      "person": "morci",
+      "index": 1
     },
     {
-      "type": "beside",
-      "person": "cuca",
-      "object": "vater"
+      "type": "col",
+      "person": "pinchi",
+      "index": 4
+    },
+    {
+      "type": "inRegion",
+      "person": "pinchi",
+      "region": "c"
     }
   ],
   "solution": {
-    "cuca": [
-      4,
-      0
-    ],
-    "chechu": [
-      1,
-      5
-    ],
-    "morci": [
-      3,
-      2
-    ],
-    "frank": [
-      0,
-      4
-    ],
-    "lucia": [
-      5,
-      1
-    ],
-    "anton": [
-      2,
-      3
-    ]
+    "wifi": [0, 3],
+    "angela": [3, 0],
+    "pinchi": [4, 4],
+    "disi": [2, 2],
+    "morci": [1, 1]
   },
-  "culprit": "lucia"
+  "culprit": "morci",
+  "introduces": "inRegion",
+  "rating": {
+    "tier": 2,
+    "steps": 12,
+    "score": 15
+  }
 }

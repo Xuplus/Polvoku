@@ -1,0 +1,163 @@
+{
+  "id": "p31",
+  "schema": 1,
+  "title": {
+    "es": "La última cena"
+  },
+  "intro": {
+    "es": "Cena de despedida en {loc:restaurante}: alguien se va a vivir fuera y lo celebramos como si no hubiera mañana. Hubo mañana. Y hubo quien se lio con {victim}. ✈️"
+  },
+  "difficulty": "hard",
+  "timeOfDay": "noche",
+  "occasion": "Cena de despedida",
+  "scale": "venue",
+  "locations": [
+    "restaurante"
+  ],
+  "size": 7,
+  "regions": [
+    {
+      "id": "a",
+      "location": "restaurante",
+      "zone": "comedor"
+    },
+    {
+      "id": "b",
+      "location": "restaurante",
+      "zone": "cocina"
+    },
+    {
+      "id": "c",
+      "location": "restaurante",
+      "zone": "terraza"
+    },
+    {
+      "id": "d",
+      "location": "restaurante",
+      "zone": "banos"
+    },
+    {
+      "id": "e",
+      "location": "restaurante",
+      "zone": "barra"
+    }
+  ],
+  "regionGrid": [
+    "bbbddcc",
+    "bddddcc",
+    "bbdddcc",
+    "abbddcc",
+    "aaaaaae",
+    "aaaaaae",
+    "aaaaaae"
+  ],
+  "objects": [
+    {
+      "type": "tv",
+      "cells": [[6, 3]]
+    },
+    {
+      "type": "planta",
+      "cells": [[4, 2]]
+    },
+    {
+      "type": "silla",
+      "cells": [[6, 5]]
+    },
+    {
+      "type": "nevera",
+      "cells": [[2, 1]]
+    },
+    {
+      "type": "mesa",
+      "cells": [[0, 2]]
+    },
+    {
+      "type": "mesa",
+      "cells": [[2, 6]]
+    },
+    {
+      "type": "lavabo",
+      "cells": [[1, 3]]
+    },
+    {
+      "type": "vater",
+      "cells": [[2, 3]]
+    },
+    {
+      "type": "lavabo",
+      "cells": [[1, 4]]
+    },
+    {
+      "type": "taburete",
+      "cells": [[4, 6]]
+    }
+  ],
+  "companions": [],
+  "victim": "xoxa",
+  "friends": [
+    "carmen",
+    "frank",
+    "denis",
+    "anton",
+    "primo",
+    "lucia"
+  ],
+  "clues": [
+    {
+      "type": "alone",
+      "person": "denis"
+    },
+    {
+      "type": "beside",
+      "person": "frank",
+      "category": "asiento"
+    },
+    {
+      "type": "sameRegion",
+      "a": "carmen",
+      "b": "frank"
+    },
+    {
+      "type": "row",
+      "person": "xoxa",
+      "index": 6
+    },
+    {
+      "type": "direction",
+      "a": "anton",
+      "b": "lucia",
+      "dir": "W"
+    },
+    {
+      "type": "on",
+      "person": "primo",
+      "category": "asiento"
+    },
+    {
+      "type": "beside",
+      "person": "lucia",
+      "object": "nevera"
+    },
+    {
+      "type": "notBeside",
+      "person": "xoxa",
+      "object": "silla"
+    }
+  ],
+  "solution": {
+    "xoxa": [6, 2],
+    "carmen": [0, 3],
+    "frank": [2, 4],
+    "denis": [1, 5],
+    "anton": [5, 0],
+    "primo": [4, 6],
+    "lucia": [3, 1]
+  },
+  "culprit": "anton",
+  "rating": {
+    "tier": 4,
+    "steps": 27,
+    "score": 116
+  }
+}

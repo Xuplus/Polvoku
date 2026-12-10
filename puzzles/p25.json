@@ -1,0 +1,161 @@
+{
+  "id": "p25",
+  "schema": 1,
+  "title": {
+    "es": "Pedaleo directo"
+  },
+  "intro": {
+    "es": "Clase de spinning a las nueve en {loc:gym}. Música alta, luces raras y alguien que pedaleó directo hacia {victim}. 🚴"
+  },
+  "difficulty": "medium",
+  "timeOfDay": "dia",
+  "occasion": "Clase de spinning",
+  "scale": "venue",
+  "locations": [
+    "gym"
+  ],
+  "size": 7,
+  "regions": [
+    {
+      "id": "a",
+      "location": "gym",
+      "zone": "maquinas"
+    },
+    {
+      "id": "b",
+      "location": "gym",
+      "zone": "vestuarios"
+    },
+    {
+      "id": "c",
+      "location": "gym",
+      "zone": "recepcion"
+    },
+    {
+      "id": "d",
+      "location": "gym",
+      "zone": "spinning"
+    }
+  ],
+  "regionGrid": [
+    "aaadddd",
+    "aaaaddd",
+    "aaadddd",
+    "aaacddc",
+    "aaacccc",
+    "aaacccc",
+    "bbbcccc"
+  ],
+  "objects": [
+    {
+      "type": "maquina",
+      "cells": [[3, 2], [4, 2]]
+    },
+    {
+      "type": "tv",
+      "cells": [[2, 1], [2, 2]]
+    },
+    {
+      "type": "cinta",
+      "cells": [[1, 1]]
+    },
+    {
+      "type": "banco_pesas",
+      "cells": [[2, 0]]
+    },
+    {
+      "type": "lavabo",
+      "cells": [[6, 1]]
+    },
+    {
+      "type": "ordenador",
+      "cells": [[5, 6]]
+    },
+    {
+      "type": "mostrador",
+      "cells": [[4, 5]]
+    },
+    {
+      "type": "planta",
+      "cells": [[5, 5]]
+    },
+    {
+      "type": "bici",
+      "cells": [[3, 5]]
+    },
+    {
+      "type": "esterilla",
+      "cells": [[1, 6]]
+    },
+    {
+      "type": "altavoz",
+      "cells": [[2, 5]]
+    }
+  ],
+  "companions": [],
+  "victim": "wifi",
+  "friends": [
+    "angela",
+    "anton",
+    "xoxe",
+    "primo",
+    "david",
+    "pinchi"
+  ],
+  "clues": [
+    {
+      "type": "direction",
+      "a": "pinchi",
+      "b": "primo",
+      "dir": "E",
+      "distance": 2
+    },
+    {
+      "type": "beside",
+      "person": "pinchi",
+      "category": "planta"
+    },
+    {
+      "type": "notBeside",
+      "person": "david",
+      "object": "esterilla"
+    },
+    {
+      "type": "direction",
+      "a": "xoxe",
+      "b": "wifi",
+      "dir": "S",
+      "distance": 5
+    },
+    {
+      "type": "on",
+      "person": "angela",
+      "object": "cinta"
+    },
+    {
+      "type": "inRegion",
+      "person": "primo",
+      "region": "c"
+    },
+    {
+      "type": "beside",
+      "person": "anton",
+      "object": "banco_pesas"
+    }
+  ],
+  "solution": {
+    "wifi": [0, 6],
+    "angela": [1, 1],
+    "anton": [3, 0],
+    "xoxe": [5, 2],
+    "primo": [4, 3],
+    "david": [2, 4],
+    "pinchi": [6, 5]
+  },
+  "culprit": "david",
+  "rating": {
+    "tier": 3,
+    "steps": 20,
+    "score": 56
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "id": "p15",
+  "schema": 1,
+  "title": {
+    "es": "Fruta y cotilleo"
+  },
+  "intro": {
+    "es": "Mañana de mercadillo en {loc:plazazapatero}. Fuimos a por fruta y volvimos con cotilleo: alguien se lio con {victim} en algún rincón de la plaza. Cuenta bien quién había en cada sitio. 🍓"
+  },
+  "difficulty": "medium",
+  "timeOfDay": "dia",
+  "occasion": "Mercadillo",
+  "scale": "venue",
+  "locations": [
+    "plazazapatero"
+  ],
+  "size": 6,
+  "regions": [
+    {
+      "id": "a",
+      "location": "plazazapatero",
+      "zone": "centro"
+    },
+    {
+      "id": "b",
+      "location": "plazazapatero",
+      "zone": "jardin"
+    },
+    {
+      "id": "c",
+      "location": "plazazapatero",
+      "zone": "quiosco"
+    }
+  ],
+  "regionGrid": [
+    "cccbbb",
+    "cccbbb",
+    "ccbbbb",
+    "cbbbbb",
+    "ccbbbb",
+    "ccaaaa"
+  ],
+  "objects": [
+    {
+      "type": "banco",
+      "cells": [[5, 4]]
+    },
+    {
+      "type": "arbol",
+      "cells": [[0, 5]]
+    },
+    {
+      "type": "planta",
+      "cells": [[3, 3]]
+    },
+    {
+      "type": "banco",
+      "cells": [[4, 4], [4, 5]]
+    },
+    {
+      "type": "arbol",
+      "cells": [[4, 3]]
+    },
+    {
+      "type": "banco",
+      "cells": [[0, 1], [0, 2]]
+    },
+    {
+      "type": "quiosco",
+      "cells": [[2, 0]]
+    },
+    {
+      "type": "farola",
+      "cells": [[1, 2]]
+    },
+    {
+      "type": "portatil",
+      "cells": [[1, 5]]
+    }
+  ],
+  "companions": [],
+  "victim": "xoxa",
+  "friends": [
+    "lucia",
+    "disi",
+    "pinchi",
+    "anton",
+    "xoxe"
+  ],
+  "clues": [
+    {
+      "type": "alone",
+      "person": "lucia"
+    },
+    {
+      "type": "on",
+      "person": "xoxa",
+      "category": "asiento"
+    },
+    {
+      "type": "notBeside",
+      "person": "anton",
+      "object": "banco"
+    },
+    {
+      "type": "notInRegion",
+      "person": "disi",
+      "region": "b"
+    },
+    {
+      "type": "direction",
+      "a": "disi",
+      "b": "xoxa",
+      "dir": "N",
+      "distance": 2
+    },
+    {
+      "type": "regionCount",
+      "region": "b",
+      "count": 2
+    },
+    {
+      "type": "notOn",
+      "person": "xoxe",
+      "category": "asiento"
+    },
+    {
+      "type": "beside",
+      "person": "anton",
+      "category": "planta"
+    }
+  ],
+  "solution": {
+    "xoxa": [4, 4],
+    "lucia": [5, 3],
+    "disi": [2, 1],
+    "pinchi": [0, 2],
+    "anton": [1, 5],
+    "xoxe": [3, 0]
+  },
+  "culprit": "anton",
+  "introduces": "regionCount",
+  "rating": {
+    "tier": 3,
+    "steps": 22,
+    "score": 82
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "id": "p36",
+  "schema": 1,
+  "title": {
+    "es": "Aniversario"
+  },
+  "intro": {
+    "es": "Aniversario del grupo en {loc:vibra}: años de quedar, de audios de cuatro minutos y de cotilleos. Y como regalo, uno nuevo: alguien se lio con {victim}. 🥳"
+  },
+  "difficulty": "expert",
+  "timeOfDay": "noche",
+  "occasion": "Aniversario del grupo",
+  "scale": "venue",
+  "locations": [
+    "vibra"
+  ],
+  "size": 8,
+  "regions": [
+    {
+      "id": "a",
+      "location": "vibra",
+      "zone": "pista"
+    },
+    {
+      "id": "b",
+      "location": "vibra",
+      "zone": "barra"
+    },
+    {
+      "id": "c",
+      "location": "vibra",
+      "zone": "banos"
+    },
+    {
+      "id": "d",
+      "location": "vibra",
+      "zone": "reservado"
+    },
+    {
+      "id": "e",
+      "location": "vibra",
+      "zone": "photocall"
+    },
+    {
+      "id": "f",
+      "location": "vibra",
+      "zone": "terraza"
+    }
+  ],
+  "regionGrid": [
+    "cccccccc",
+    "eeffffcd",
+    "eeffffdd",
+    "eebbbbbd",
+    "eebbbbdd",
+    "eebbbbdd",
+    "eeaaaaaa",
+    "eeeaaaaa"
+  ],
+  "objects": [
+    {
+      "type": "bola_disco",
+      "cells": [[6, 2]]
+    },
+    {
+      "type": "cabina_dj",
+      "cells": [[7, 7]]
+    },
+    {
+      "type": "altavoz",
+      "cells": [[7, 6]]
+    },
+    {
+      "type": "taburete",
+      "cells": [[4, 4]]
+    },
+    {
+      "type": "nevera",
+      "cells": [[3, 5]]
+    },
+    {
+      "type": "barra",
+      "cells": [[3, 2], [4, 2], [5, 2]]
+    },
+    {
+      "type": "lavabo",
+      "cells": [[0, 7]]
+    },
+    {
+      "type": "vater",
+      "cells": [[1, 6]]
+    },
+    {
+      "type": "sofa",
+      "cells": [[4, 7]]
+    },
+    {
+      "type": "mesa",
+      "cells": [[2, 6]]
+    },
+    {
+      "type": "altavoz",
+      "cells": [[2, 0]]
+    },
+    {
+      "type": "photocall",
+      "cells": [[7, 0]]
+    },
+    {
+      "type": "banco",
+      "cells": [[2, 3]]
+    }
+  ],
+  "companions": [
+    {
+      "id": "tokyo",
+      "cell": [0, 2]
+    }
+  ],
+  "victim": "granjera",
+  "friends": [
+    "lucia",
+    "pinchi",
+    "jayc",
+    "chechu",
+    "anton",
+    "carmen",
+    "eljavier"
+  ],
+  "clues": [
+    {
+      "type": "direction",
+      "a": "lucia",
+      "b": "eljavier",
+      "dir": "S"
+    },
+    {
+      "type": "beside",
+      "person": "carmen",
+      "object": "barra"
+    },
+    {
+      "type": "beside",
+      "person": "chechu",
+      "category": "asiento"
+    },
+    {
+      "type": "alone",
+      "person": "anton"
+    },
+    {
+      "type": "direction",
+      "a": "carmen",
+      "b": "pinchi",
+      "dir": "N"
+    },
+    {
+      "type": "notBeside",
+      "person": "lucia",
+      "object": "altavoz"
+    },
+    {
+      "type": "notOn",
+      "person": "lucia",
+      "object": "photocall"
+    },
+    {
+      "type": "beside",
+      "person": "carmen",
+      "object": "taburete"
+    },
+    {
+      "type": "notBeside",
+      "person": "lucia",
+      "object": "photocall"
+    },
+    {
+      "type": "regionCount",
+      "region": "f",
+      "count": 1
+    },
+    {
+      "type": "direction",
+      "a": "anton",
+      "b": "pinchi",
+      "dir": "W"
+    },
+    {
+      "type": "sameRegion",
+      "a": "lucia",
+      "b": "jayc"
+    }
+  ],
+  "solution": {
+    "granjera": [3, 4],
+    "lucia": [6, 1],
+    "pinchi": [5, 7],
+    "jayc": [1, 0],
+    "chechu": [0, 6],
+    "anton": [7, 5],
+    "carmen": [4, 3],
+    "eljavier": [2, 2]
+  },
+  "culprit": "carmen",
+  "rating": {
+    "tier": 5,
+    "steps": 55,
+    "score": 648
+  }
+}

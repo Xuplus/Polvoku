@@ -132,14 +132,22 @@ export function Grid(props: Props) {
   const thin: string[] = [];
   for (let i = 1; i < N; i++) thin.push(`M${i * S} 0v${N * S}`, `M0 ${i * S}h${N * S}`);
 
-  // region label anchor: first cell in reading order
+  // region label anchor: the topmost widest horizontal run of the region, truncated to fit it
   const labels = m.regions
     .filter((r) => r.cells.length)
     .map((r) => {
-      const first = Math.min(...r.cells);
+      let best = { cell: r.cells[0], run: 0 };
+      for (const c of [...r.cells].sort((a, b) => a - b)) {
+        if (colOf(N, c) > 0 && m.regionOf[c - 1] === r.index) continue; // not the start of a run
+        let run = 1;
+        while (colOf(N, c) + run < N && m.regionOf[c + run] === r.index) run++;
+        if (run > best.run) best = { cell: c, run };
+      }
       const name = regionPhrases(theme, m.puzzle.regions[r.index]).name;
       const emoji = m.puzzle.scale === 'town' ? r.location.emoji : '';
-      return { cell: first, text: `${emoji ? emoji + ' ' : ''}${editor ? `[${r.id}] ` : ''}${name}` };
+      const text = `${emoji ? emoji + ' ' : ''}${editor ? `[${r.id}] ` : ''}${name}`;
+      const max = Math.max(3, Math.floor((best.run * S - 10) / 8.6));
+      return { cell: best.cell, text: [...text].length > max ? [...text].slice(0, max - 1).join('') + '…' : text };
     });
 
   const objectRects = m.puzzle.objects.map((o, i) => {
@@ -239,7 +247,7 @@ export function Grid(props: Props) {
           const [x, y] = xy(l.cell);
           return (
             <text key={`l${l.cell}`} x={x + 6} y={y + 17} class="region-label" fill={textFill}>
-              {l.text.length > 22 ? l.text.slice(0, 21) + '…' : l.text}
+              {l.text}
             </text>
           );
         })}

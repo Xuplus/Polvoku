@@ -71,11 +71,11 @@ Dificultad: fácil ≤2, media 3, difícil 4, experto 5.
 
 ## Hitos
 
-1. **Config + motor + solver + tests** — esquemas de `theme/`, motor completo, Vitest.
-2. **App de jugador + storage** — selector de niveles, fichas, tablero SVG, picker, marcas, deshacer/rehacer, chivato, temporizador, acusación, resultados, logros, Alberto, export/import.
-3. **PWA + despliegue** — manifest, iconos, service worker, workflow de GitHub Pages.
-4. **Editor** — pintar regiones, objetos, compañeros, reparto, pistas por formulario, panel en vivo (worker), avisos, dificultad, playtest, compartir, borradores.
-5. **Generador + 40 casos** — `scripts/generate.ts` sembrable, plan de curva, balance, textos, test de CI.
+1. ✅ **Config + motor + solver + tests** — esquemas de `theme/`, motor completo, Vitest.
+2. ✅ **App de jugador + storage** — selector de niveles, fichas, tablero SVG, picker, marcas, deshacer/rehacer, chivato, temporizador, acusación, resultados, logros, Alberto, export/import.
+3. ✅ **PWA + despliegue** — manifest, iconos, service worker, workflow de GitHub Pages.
+4. ✅ **Editor** — pintar regiones, objetos, compañeros, reparto, pistas por formulario, panel en vivo (worker), avisos, dificultad, playtest, compartir, borradores.
+5. ✅ **Generador + 40 casos** — `scripts/generate.ts` sembrable, plan de curva, balance, textos, test de CI.
 
 ## Generador (solución primero)
 1. Elegir hora, escala y lugares (según el plan del caso).

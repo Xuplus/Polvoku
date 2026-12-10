@@ -1,0 +1,125 @@
+{
+  "id": "p05",
+  "schema": 1,
+  "title": {
+    "es": "Vermú con perro"
+  },
+  "intro": {
+    "es": "Mañana de vermú: {loc:plazamayor}, {loc:pams} y vuelta por el parque. Tokyo vino, claro, porque {name:chechu} no va a ningún sitio sin Tokyo 🐕. Entre caña y caña, alguien se lio con {victim}."
+  },
+  "difficulty": "easy",
+  "timeOfDay": "dia",
+  "occasion": "Vermú",
+  "scale": "town",
+  "locations": [
+    "plazamayor",
+    "pams",
+    "parque",
+    "callemayor"
+  ],
+  "size": 6,
+  "regions": [
+    {
+      "id": "a",
+      "location": "plazamayor"
+    },
+    {
+      "id": "b",
+      "location": "pams"
+    },
+    {
+      "id": "c",
+      "location": "parque"
+    },
+    {
+      "id": "d",
+      "location": "callemayor"
+    }
+  ],
+  "regionGrid": [
+    "adddbb",
+    "aaddbb",
+    "aaddbb",
+    "aadccb",
+    "aadccb",
+    "accccc"
+  ],
+  "objects": [
+    {
+      "type": "mesa",
+      "cells": [[1, 1]]
+    },
+    {
+      "type": "banco",
+      "cells": [[3, 0], [3, 1]]
+    },
+    {
+      "type": "silla",
+      "cells": [[2, 4]]
+    },
+    {
+      "type": "arbol",
+      "cells": [[5, 4]]
+    },
+    {
+      "type": "banco",
+      "cells": [[0, 2], [0, 3]]
+    }
+  ],
+  "companions": [
+    {
+      "id": "tokyo",
+      "cell": [4, 4]
+    }
+  ],
+  "victim": "wifi",
+  "friends": [
+    "chechu",
+    "eljavier",
+    "lucia",
+    "denis",
+    "disi"
+  ],
+  "clues": [
+    {
+      "type": "beside",
+      "person": "disi",
+      "object": "mesa"
+    },
+    {
+      "type": "row",
+      "person": "wifi",
+      "index": 4
+    },
+    {
+      "type": "on",
+      "person": "denis",
+      "object": "silla"
+    },
+    {
+      "type": "inRegion",
+      "person": "wifi",
+      "region": "d"
+    },
+    {
+      "type": "beside",
+      "person": "eljavier",
+      "category": "planta"
+    }
+  ],
+  "solution": {
+    "wifi": [4, 2],
+    "chechu": [3, 3],
+    "eljavier": [5, 5],
+    "lucia": [0, 1],
+    "denis": [2, 4],
+    "disi": [1, 0]
+  },
+  "culprit": "lucia",
+  "introduces": "chechu",
+  "rating": {
+    "tier": 2,
+    "steps": 14,
+    "score": 20
+  }
+}

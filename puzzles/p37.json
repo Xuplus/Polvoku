@@ -1,0 +1,218 @@
+{
+  "id": "p37",
+  "schema": 1,
+  "title": {
+    "es": "La gran ruta"
+  },
+  "intro": {
+    "es": "La gran ruta: tres plazas, {loc:pams}, {loc:restaurante} y el parque. Doce horas, un móvil sin batería y alguien que se lio con {victim}. Mapa en mano. 🗺️"
+  },
+  "difficulty": "expert",
+  "timeOfDay": "dia",
+  "occasion": "La gran ruta",
+  "scale": "town",
+  "locations": [
+    "plazamayor",
+    "plazazapatero",
+    "plazacastelar",
+    "pams",
+    "restaurante",
+    "parque"
+  ],
+  "size": 9,
+  "regions": [
+    {
+      "id": "a",
+      "location": "plazamayor"
+    },
+    {
+      "id": "b",
+      "location": "plazazapatero"
+    },
+    {
+      "id": "c",
+      "location": "plazacastelar"
+    },
+    {
+      "id": "d",
+      "location": "pams"
+    },
+    {
+      "id": "e",
+      "location": "restaurante"
+    },
+    {
+      "id": "f",
+      "location": "parque"
+    }
+  ],
+  "regionGrid": [
+    "dddcccccc",
+    "ddeeccccc",
+    "dddecfccc",
+    "deeecfaaa",
+    "deeeefaaa",
+    "bbfeffaaa",
+    "bbffffaaa",
+    "bbbbfffaa",
+    "bbbbfffaa"
+  ],
+  "objects": [
+    {
+      "type": "estatua",
+      "cells": [[3, 8]]
+    },
+    {
+      "type": "banco",
+      "cells": [[4, 6]]
+    },
+    {
+      "type": "farola",
+      "cells": [[5, 1]]
+    },
+    {
+      "type": "banco",
+      "cells": [[7, 1]]
+    },
+    {
+      "type": "arbol",
+      "cells": [[8, 0]]
+    },
+    {
+      "type": "banco",
+      "cells": [[2, 6]]
+    },
+    {
+      "type": "arbol",
+      "cells": [[2, 7]]
+    },
+    {
+      "type": "estatua",
+      "cells": [[0, 3]]
+    },
+    {
+      "type": "farola",
+      "cells": [[2, 4]]
+    },
+    {
+      "type": "mesa",
+      "cells": [[1, 0]]
+    },
+    {
+      "type": "tv",
+      "cells": [[2, 2]]
+    },
+    {
+      "type": "sombrilla",
+      "cells": [[3, 2]]
+    },
+    {
+      "type": "mesa",
+      "cells": [[4, 3]]
+    },
+    {
+      "type": "farola",
+      "cells": [[7, 6]]
+    },
+    {
+      "type": "tobogan",
+      "cells": [[5, 4], [6, 4]]
+    },
+    {
+      "type": "fuente",
+      "cells": [[3, 5]]
+    }
+  ],
+  "companions": [],
+  "victim": "wifi",
+  "friends": [
+    "frank",
+    "angela",
+    "lucia",
+    "denis",
+    "jotabelmon",
+    "primo",
+    "david",
+    "disi"
+  ],
+  "clues": [
+    {
+      "type": "notBeside",
+      "person": "angela",
+      "category": "planta"
+    },
+    {
+      "type": "beside",
+      "person": "wifi",
+      "object": "tv"
+    },
+    {
+      "type": "notBeside",
+      "person": "frank",
+      "object": "tobogan"
+    },
+    {
+      "type": "on",
+      "person": "david",
+      "object": "sombrilla"
+    },
+    {
+      "type": "beside",
+      "person": "disi",
+      "object": "estatua"
+    },
+    {
+      "type": "inRegion",
+      "person": "lucia",
+      "region": "d"
+    },
+    {
+      "type": "regionCount",
+      "region": "a",
+      "count": 1
+    },
+    {
+      "type": "beside",
+      "person": "jotabelmon",
+      "object": "tobogan"
+    },
+    {
+      "type": "sameRegion",
+      "a": "frank",
+      "b": "primo"
+    },
+    {
+      "type": "direction",
+      "a": "frank",
+      "b": "primo",
+      "dir": "N"
+    },
+    {
+      "type": "direction",
+      "a": "denis",
+      "b": "disi",
+      "dir": "S"
+    },
+    {
+      "type": "alone",
+      "person": "denis"
+    }
+  ],
+  "solution": {
+    "wifi": [2, 1],
+    "frank": [7, 5],
+    "angela": [1, 8],
+    "lucia": [4, 0],
+    "denis": [5, 7],
+    "jotabelmon": [6, 3],
+    "primo": [8, 6],
+    "david": [3, 2],
+    "disi": [0, 4]
+  },
+  "culprit": "lucia",
+  "rating": {
+    "tier": 5,
+    "steps": 37,
+    "score": 245
+  }
+}

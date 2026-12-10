@@ -1,0 +1,153 @@
+{
+  "id": "p13",
+  "schema": 1,
+  "title": {
+    "es": "Amigo invisible"
+  },
+  "intro": {
+    "es": "Cena de Navidad del grupo en {loc:restaurante}. Amigo invisible, turrón y alguien que se lio con {victim} entre el postre y los cafés. El regalo más comentado del año. 🎄"
+  },
+  "difficulty": "medium",
+  "timeOfDay": "noche",
+  "occasion": "Cena de Navidad del grupo",
+  "scale": "venue",
+  "locations": [
+    "restaurante"
+  ],
+  "size": 6,
+  "regions": [
+    {
+      "id": "a",
+      "location": "restaurante",
+      "zone": "comedor"
+    },
+    {
+      "id": "b",
+      "location": "restaurante",
+      "zone": "cocina"
+    },
+    {
+      "id": "c",
+      "location": "restaurante",
+      "zone": "terraza"
+    },
+    {
+      "id": "d",
+      "location": "restaurante",
+      "zone": "banos"
+    },
+    {
+      "id": "e",
+      "location": "restaurante",
+      "zone": "barra"
+    }
+  ],
+  "regionGrid": [
+    "ebbbbb",
+    "ebdbbb",
+    "ebdccc",
+    "eddcca",
+    "eddaaa",
+    "eddaaa"
+  ],
+  "objects": [
+    {
+      "type": "tv",
+      "cells": [[5, 5]]
+    },
+    {
+      "type": "nevera",
+      "cells": [[1, 4]]
+    },
+    {
+      "type": "mesa",
+      "cells": [[0, 3], [1, 3]]
+    },
+    {
+      "type": "mesa",
+      "cells": [[3, 3]]
+    },
+    {
+      "type": "vater",
+      "cells": [[2, 2]]
+    },
+    {
+      "type": "taburete",
+      "cells": [[1, 0]]
+    }
+  ],
+  "companions": [],
+  "victim": "wifi",
+  "friends": [
+    "carmen",
+    "eljavier",
+    "primo",
+    "jayc",
+    "david"
+  ],
+  "clues": [
+    {
+      "type": "notBeside",
+      "person": "carmen",
+      "category": "asiento"
+    },
+    {
+      "type": "inRegion",
+      "person": "david",
+      "region": "b"
+    },
+    {
+      "type": "notBeside",
+      "person": "david",
+      "object": "mesa"
+    },
+    {
+      "type": "direction",
+      "a": "eljavier",
+      "b": "carmen",
+      "dir": "S",
+      "distance": 4
+    },
+    {
+      "type": "notSameRegion",
+      "a": "wifi",
+      "b": "eljavier"
+    },
+    {
+      "type": "direction",
+      "a": "wifi",
+      "b": "primo",
+      "dir": "S",
+      "distance": 1
+    },
+    {
+      "type": "alone",
+      "person": "david"
+    },
+    {
+      "type": "notInRegion",
+      "person": "eljavier",
+      "region": "a"
+    },
+    {
+      "type": "beside",
+      "person": "jayc",
+      "object": "mesa"
+    }
+  ],
+  "solution": {
+    "wifi": [4, 4],
+    "carmen": [1, 0],
+    "eljavier": [5, 2],
+    "primo": [3, 5],
+    "jayc": [2, 3],
+    "david": [0, 1]
+  },
+  "culprit": "primo",
+  "introduces": "notSameRegion",
+  "rating": {
+    "tier": 3,
+    "steps": 26,
+    "score": 121
+  }
+}

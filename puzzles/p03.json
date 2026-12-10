@@ -1,0 +1,128 @@
+{
+  "id": "p03",
+  "schema": 1,
+  "title": {
+    "es": "Entre el segundo y el chupito"
+  },
+  "intro": {
+    "es": "Íbamos a comer tranquilos en {loc:restaurante}. Íbamos. Entre el segundo plato y el chupito alguien se lio con {victim}. El camarero sabe más que nosotros. 🍝"
+  },
+  "difficulty": "easy",
+  "timeOfDay": "dia",
+  "occasion": "Comida de domingo",
+  "scale": "venue",
+  "locations": [
+    "restaurante"
+  ],
+  "size": 5,
+  "regions": [
+    {
+      "id": "a",
+      "location": "restaurante",
+      "zone": "comedor"
+    },
+    {
+      "id": "b",
+      "location": "restaurante",
+      "zone": "cocina"
+    },
+    {
+      "id": "c",
+      "location": "restaurante",
+      "zone": "terraza"
+    },
+    {
+      "id": "d",
+      "location": "restaurante",
+      "zone": "banos"
+    },
+    {
+      "id": "e",
+      "location": "restaurante",
+      "zone": "barra"
+    }
+  ],
+  "regionGrid": [
+    "beccc",
+    "becdd",
+    "beddd",
+    "badaa",
+    "baaaa"
+  ],
+  "objects": [
+    {
+      "type": "tv",
+      "cells": [[4, 3], [4, 4]]
+    },
+    {
+      "type": "nevera",
+      "cells": [[2, 0]]
+    },
+    {
+      "type": "mesa",
+      "cells": [[1, 2]]
+    },
+    {
+      "type": "lavabo",
+      "cells": [[1, 4]]
+    },
+    {
+      "type": "taburete",
+      "cells": [[0, 1]]
+    }
+  ],
+  "companions": [],
+  "victim": "xoxa",
+  "friends": [
+    "jayc",
+    "denis",
+    "david",
+    "xoxe"
+  ],
+  "clues": [
+    {
+      "type": "col",
+      "person": "jayc",
+      "index": 2
+    },
+    {
+      "type": "beside",
+      "person": "denis",
+      "category": "bebida"
+    },
+    {
+      "type": "beside",
+      "person": "xoxe",
+      "object": "tv"
+    },
+    {
+      "type": "notInRegion",
+      "person": "xoxa",
+      "region": "e"
+    },
+    {
+      "type": "inRegion",
+      "person": "david",
+      "region": "c"
+    },
+    {
+      "type": "col",
+      "person": "david",
+      "index": 4
+    }
+  ],
+  "solution": {
+    "xoxa": [4, 1],
+    "jayc": [2, 2],
+    "denis": [1, 0],
+    "david": [0, 4],
+    "xoxe": [3, 3]
+  },
+  "culprit": "xoxe",
+  "introduces": "beside",
+  "rating": {
+    "tier": 2,
+    "steps": 14,
+    "score": 23
+  }
+}

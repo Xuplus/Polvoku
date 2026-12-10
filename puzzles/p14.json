@@ -1,0 +1,163 @@
+{
+  "id": "p14",
+  "schema": 1,
+  "title": {
+    "es": "Uvas y rumores"
+  },
+  "intro": {
+    "es": "Feliz año 🥂 Uvas en {loc:plazamayor}, fiesta en {loc:fomo} y, entre medias, un rumor que corre por el grupo: dicen que han visto a {name:alberto}. Ah, y alguien se lio con {victim}. Prioridades."
+  },
+  "difficulty": "medium",
+  "timeOfDay": "noche",
+  "occasion": "Nochevieja",
+  "scale": "town",
+  "locations": [
+    "plazamayor",
+    "elnuevos",
+    "callemayor",
+    "fomo"
+  ],
+  "size": 7,
+  "regions": [
+    {
+      "id": "a",
+      "location": "plazamayor"
+    },
+    {
+      "id": "b",
+      "location": "elnuevos"
+    },
+    {
+      "id": "c",
+      "location": "callemayor"
+    },
+    {
+      "id": "d",
+      "location": "fomo"
+    }
+  ],
+  "regionGrid": [
+    "dddddaa",
+    "dddddaa",
+    "bbdddaa",
+    "bbdcdaa",
+    "bbbcccc",
+    "bbbcccc",
+    "bbbbccc"
+  ],
+  "objects": [
+    {
+      "type": "estatua",
+      "cells": [[3, 6]]
+    },
+    {
+      "type": "barra",
+      "cells": [[6, 1], [6, 2]]
+    },
+    {
+      "type": "altavoz",
+      "cells": [[5, 2]]
+    },
+    {
+      "type": "nevera",
+      "cells": [[5, 1]]
+    },
+    {
+      "type": "moto",
+      "cells": [[5, 6]]
+    },
+    {
+      "type": "contenedor",
+      "cells": [[5, 3], [5, 4]]
+    },
+    {
+      "type": "farola",
+      "cells": [[3, 3]]
+    },
+    {
+      "type": "altavoz",
+      "cells": [[0, 0]]
+    },
+    {
+      "type": "taburete",
+      "cells": [[0, 4]]
+    },
+    {
+      "type": "sofa",
+      "cells": [[1, 2]]
+    }
+  ],
+  "companions": [
+    {
+      "id": "tokyo",
+      "cell": [6, 4]
+    }
+  ],
+  "victim": "cuca",
+  "friends": [
+    "morci",
+    "frank",
+    "alberto",
+    "denis",
+    "daero",
+    "chechu"
+  ],
+  "clues": [
+    {
+      "type": "direction",
+      "a": "cuca",
+      "b": "alberto",
+      "dir": "E",
+      "distance": 3
+    },
+    {
+      "type": "on",
+      "person": "morci",
+      "category": "asiento"
+    },
+    {
+      "type": "direction",
+      "a": "cuca",
+      "b": "daero",
+      "dir": "E",
+      "distance": 5
+    },
+    {
+      "type": "notBeside",
+      "person": "daero",
+      "object": "altavoz"
+    },
+    {
+      "type": "alone",
+      "person": "denis"
+    },
+    {
+      "type": "direction",
+      "a": "chechu",
+      "b": "alberto",
+      "dir": "S",
+      "distance": 2
+    },
+    {
+      "type": "beside",
+      "person": "cuca",
+      "category": "asiento"
+    }
+  ],
+  "solution": {
+    "cuca": [6, 6],
+    "morci": [0, 4],
+    "frank": [3, 2],
+    "alberto": [2, 3],
+    "denis": [5, 0],
+    "daero": [1, 1],
+    "chechu": [4, 5]
+  },
+  "culprit": "chechu",
+  "introduces": "alberto",
+  "rating": {
+    "tier": 3,
+    "steps": 24,
+    "score": 85
+  }
+}

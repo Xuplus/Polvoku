@@ -1,0 +1,184 @@
+{
+  "id": "p35",
+  "schema": 1,
+  "title": {
+    "es": "Calor"
+  },
+  "intro": {
+    "es": "Noche de verano: cena en {loc:restaurante}, copa en {loc:pams} y cierre en {loc:zooco}. Calor, mucho calor. Alguien se lio con {victim} y el grupo exige respuestas. ☀️"
+  },
+  "difficulty": "hard",
+  "timeOfDay": "noche",
+  "occasion": "Noche de verano",
+  "scale": "town",
+  "locations": [
+    "plazamayor",
+    "pams",
+    "restaurante",
+    "callemayor",
+    "zooco"
+  ],
+  "size": 8,
+  "regions": [
+    {
+      "id": "a",
+      "location": "plazamayor"
+    },
+    {
+      "id": "b",
+      "location": "pams"
+    },
+    {
+      "id": "c",
+      "location": "restaurante"
+    },
+    {
+      "id": "d",
+      "location": "callemayor"
+    },
+    {
+      "id": "e",
+      "location": "zooco"
+    }
+  ],
+  "regionGrid": [
+    "bbeddddd",
+    "bbeeeddd",
+    "bbbeeddd",
+    "bbbeeead",
+    "bcbeeeaa",
+    "cccccaaa",
+    "cccaaaaa",
+    "ccccaaaa"
+  ],
+  "objects": [
+    {
+      "type": "estatua",
+      "cells": [[6, 5]]
+    },
+    {
+      "type": "silla",
+      "cells": [[7, 4]]
+    },
+    {
+      "type": "mesa",
+      "cells": [[5, 7]]
+    },
+    {
+      "type": "taburete",
+      "cells": [[1, 1]]
+    },
+    {
+      "type": "tragaperras",
+      "cells": [[4, 2]]
+    },
+    {
+      "type": "sombrilla",
+      "cells": [[5, 1]]
+    },
+    {
+      "type": "tv",
+      "cells": [[7, 0], [7, 1]]
+    },
+    {
+      "type": "mesa",
+      "cells": [[4, 1]]
+    },
+    {
+      "type": "cajero",
+      "cells": [[1, 7]]
+    },
+    {
+      "type": "banco",
+      "cells": [[2, 6]]
+    },
+    {
+      "type": "photocall",
+      "cells": [[3, 4], [3, 5]]
+    },
+    {
+      "type": "barra",
+      "cells": [[4, 3], [4, 4]]
+    }
+  ],
+  "companions": [],
+  "victim": "xoxa",
+  "friends": [
+    "morci",
+    "xoxe",
+    "daero",
+    "carmen",
+    "primo",
+    "david",
+    "disi"
+  ],
+  "clues": [
+    {
+      "type": "sameRegion",
+      "a": "daero",
+      "b": "primo"
+    },
+    {
+      "type": "notInRegion",
+      "person": "morci",
+      "region": "b"
+    },
+    {
+      "type": "on",
+      "person": "david",
+      "object": "sombrilla"
+    },
+    {
+      "type": "direction",
+      "a": "morci",
+      "b": "daero",
+      "dir": "W"
+    },
+    {
+      "type": "notBeside",
+      "person": "daero",
+      "object": "barra"
+    },
+    {
+      "type": "row",
+      "person": "morci",
+      "index": 2
+    },
+    {
+      "type": "beside",
+      "person": "xoxa",
+      "object": "estatua"
+    },
+    {
+      "type": "beside",
+      "person": "carmen",
+      "category": "tech"
+    },
+    {
+      "type": "alone",
+      "person": "disi"
+    },
+    {
+      "type": "direction",
+      "a": "xoxe",
+      "b": "xoxa",
+      "dir": "W"
+    }
+  ],
+  "solution": {
+    "xoxa": [6, 6],
+    "morci": [2, 3],
+    "xoxe": [7, 4],
+    "daero": [3, 5],
+    "carmen": [0, 7],
+    "primo": [1, 2],
+    "david": [5, 1],
+    "disi": [4, 0]
+  },
+  "culprit": "xoxe",
+  "rating": {
+    "tier": 4,
+    "steps": 30,
+    "score": 137
+  }
+}

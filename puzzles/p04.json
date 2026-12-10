@@ -1,0 +1,123 @@
+{
+  "id": "p04",
+  "schema": 1,
+  "title": {
+    "es": "Sopla las velas"
+  },
+  "intro": {
+    "es": "Anoche, cumpleaños en {loc:elnuevos}: tarta, velas, «cumpleaños feliz» desafinado… y alguien que acabó liándose con {victim}. Que hable el plano. 🎂"
+  },
+  "difficulty": "easy",
+  "timeOfDay": "noche",
+  "occasion": "Cumpleaños",
+  "scale": "venue",
+  "locations": [
+    "elnuevos"
+  ],
+  "size": 5,
+  "regions": [
+    {
+      "id": "a",
+      "location": "elnuevos",
+      "zone": "cocina"
+    },
+    {
+      "id": "b",
+      "location": "elnuevos",
+      "zone": "bano"
+    },
+    {
+      "id": "c",
+      "location": "elnuevos",
+      "zone": "barra"
+    },
+    {
+      "id": "d",
+      "location": "elnuevos",
+      "zone": "salon"
+    }
+  ],
+  "regionGrid": [
+    "bbbcc",
+    "bdccc",
+    "ddaaa",
+    "ddaaa",
+    "daaaa"
+  ],
+  "objects": [
+    {
+      "type": "mesa",
+      "cells": [[3, 4]]
+    },
+    {
+      "type": "nevera",
+      "cells": [[3, 2]]
+    },
+    {
+      "type": "lavabo",
+      "cells": [[0, 0]]
+    },
+    {
+      "type": "taburete",
+      "cells": [[1, 2]]
+    },
+    {
+      "type": "bola_disco",
+      "cells": [[2, 0]]
+    }
+  ],
+  "companions": [],
+  "victim": "granjera",
+  "friends": [
+    "lucia",
+    "carmen",
+    "eljavier",
+    "xoxe"
+  ],
+  "clues": [
+    {
+      "type": "inRegion",
+      "person": "granjera",
+      "region": "c"
+    },
+    {
+      "type": "notInRegion",
+      "person": "xoxe",
+      "region": "a"
+    },
+    {
+      "type": "on",
+      "person": "carmen",
+      "category": "asiento"
+    },
+    {
+      "type": "row",
+      "person": "eljavier",
+      "index": 2
+    },
+    {
+      "type": "col",
+      "person": "xoxe",
+      "index": 1
+    },
+    {
+      "type": "beside",
+      "person": "eljavier",
+      "object": "mesa"
+    }
+  ],
+  "solution": {
+    "granjera": [0, 3],
+    "lucia": [4, 0],
+    "carmen": [1, 2],
+    "eljavier": [2, 4],
+    "xoxe": [3, 1]
+  },
+  "culprit": "carmen",
+  "introduces": "on",
+  "rating": {
+    "tier": 1,
+    "steps": 11,
+    "score": 11
+  }
+}

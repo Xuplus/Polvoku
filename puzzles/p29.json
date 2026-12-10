@@ -1,0 +1,165 @@
+{
+  "id": "p29",
+  "schema": 1,
+  "title": {
+    "es": "Otro martes"
+  },
+  "intro": {
+    "es": "Otro martes en {loc:elnuevos}. Nadie había quedado. Aparecimos todos. Y alguien acabó liándose con {victim}. Los martes ya no son lo que eran. 📅"
+  },
+  "difficulty": "hard",
+  "timeOfDay": "dia",
+  "occasion": "Un martes cualquiera",
+  "scale": "venue",
+  "locations": [
+    "elnuevos"
+  ],
+  "size": 7,
+  "regions": [
+    {
+      "id": "a",
+      "location": "elnuevos",
+      "zone": "cocina"
+    },
+    {
+      "id": "b",
+      "location": "elnuevos",
+      "zone": "bano"
+    },
+    {
+      "id": "c",
+      "location": "elnuevos",
+      "zone": "barra"
+    },
+    {
+      "id": "d",
+      "location": "elnuevos",
+      "zone": "salon"
+    }
+  ],
+  "regionGrid": [
+    "aaaaccc",
+    "bbabccc",
+    "dbbbccc",
+    "dddcccc",
+    "ddddccc",
+    "dddddcc",
+    "ddddccc"
+  ],
+  "objects": [
+    {
+      "type": "silla",
+      "cells": [[0, 1]]
+    },
+    {
+      "type": "vater",
+      "cells": [[1, 3]]
+    },
+    {
+      "type": "nevera",
+      "cells": [[6, 4]]
+    },
+    {
+      "type": "barril",
+      "cells": [[0, 6]]
+    },
+    {
+      "type": "barra",
+      "cells": [[1, 4], [1, 5]]
+    },
+    {
+      "type": "taburete",
+      "cells": [[0, 5]]
+    },
+    {
+      "type": "nevera",
+      "cells": [[6, 5]]
+    },
+    {
+      "type": "sofa",
+      "cells": [[3, 1]]
+    },
+    {
+      "type": "tv",
+      "cells": [[4, 1]]
+    },
+    {
+      "type": "altavoz",
+      "cells": [[6, 3]]
+    },
+    {
+      "type": "dardos",
+      "cells": [[5, 2]]
+    }
+  ],
+  "companions": [],
+  "victim": "wifi",
+  "friends": [
+    "jayc",
+    "lucia",
+    "david",
+    "xoxe",
+    "primo",
+    "frank"
+  ],
+  "clues": [
+    {
+      "type": "beside",
+      "person": "wifi",
+      "object": "barra"
+    },
+    {
+      "type": "direction",
+      "a": "frank",
+      "b": "david",
+      "dir": "N"
+    },
+    {
+      "type": "direction",
+      "a": "wifi",
+      "b": "primo",
+      "dir": "W"
+    },
+    {
+      "type": "alone",
+      "person": "lucia"
+    },
+    {
+      "type": "col",
+      "person": "xoxe",
+      "index": 0
+    },
+    {
+      "type": "direction",
+      "a": "xoxe",
+      "b": "primo",
+      "dir": "S",
+      "distance": 3
+    },
+    {
+      "type": "notSameRegion",
+      "a": "jayc",
+      "b": "xoxe"
+    },
+    {
+      "type": "beside",
+      "person": "jayc",
+      "category": "asiento"
+    }
+  ],
+  "solution": {
+    "wifi": [2, 5],
+    "jayc": [0, 2],
+    "lucia": [1, 1],
+    "david": [5, 4],
+    "xoxe": [6, 0],
+    "primo": [3, 6],
+    "frank": [4, 3]
+  },
+  "culprit": "primo",
+  "rating": {
+    "tier": 4,
+    "steps": 32,
+    "score": 175
+  }
+}

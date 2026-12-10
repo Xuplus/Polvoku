@@ -1,0 +1,215 @@
+{
+  "id": "p39",
+  "schema": 1,
+  "title": {
+    "es": "Espuma hasta las rodillas"
+  },
+  "intro": {
+    "es": "Fiesta de la espuma en {loc:vibra}. Espuma hasta las rodillas, nadie veía nada y aun así alguien se lio con {victim}. Puro instinto. 🫧"
+  },
+  "difficulty": "expert",
+  "timeOfDay": "noche",
+  "occasion": "Fiesta de la espuma",
+  "scale": "venue",
+  "locations": [
+    "vibra"
+  ],
+  "size": 9,
+  "regions": [
+    {
+      "id": "a",
+      "location": "vibra",
+      "zone": "pista"
+    },
+    {
+      "id": "b",
+      "location": "vibra",
+      "zone": "barra"
+    },
+    {
+      "id": "c",
+      "location": "vibra",
+      "zone": "banos"
+    },
+    {
+      "id": "d",
+      "location": "vibra",
+      "zone": "reservado"
+    },
+    {
+      "id": "e",
+      "location": "vibra",
+      "zone": "photocall"
+    },
+    {
+      "id": "f",
+      "location": "vibra",
+      "zone": "terraza"
+    }
+  ],
+  "regionGrid": [
+    "aaeeeeccc",
+    "aaeeecccc",
+    "aaeeeeccc",
+    "aaeefeccc",
+    "aaffffccc",
+    "aafddfccb",
+    "aadddddcb",
+    "aaddddddb",
+    "aaddddddb"
+  ],
+  "objects": [
+    {
+      "type": "bola_disco",
+      "cells": [[7, 1]]
+    },
+    {
+      "type": "altavoz",
+      "cells": [[8, 1]]
+    },
+    {
+      "type": "cabina_dj",
+      "cells": [[1, 0], [1, 1]]
+    },
+    {
+      "type": "taburete",
+      "cells": [[7, 8]]
+    },
+    {
+      "type": "lavabo",
+      "cells": [[1, 7]]
+    },
+    {
+      "type": "vater",
+      "cells": [[3, 6]]
+    },
+    {
+      "type": "lavabo",
+      "cells": [[0, 8]]
+    },
+    {
+      "type": "bola_disco",
+      "cells": [[7, 7]]
+    },
+    {
+      "type": "sofa",
+      "cells": [[7, 2], [8, 2]]
+    },
+    {
+      "type": "mesa",
+      "cells": [[6, 4]]
+    },
+    {
+      "type": "photocall",
+      "cells": [[2, 5]]
+    },
+    {
+      "type": "altavoz",
+      "cells": [[1, 3]]
+    },
+    {
+      "type": "banco",
+      "cells": [[4, 4]]
+    }
+  ],
+  "companions": [
+    {
+      "id": "tokyo",
+      "cell": [2, 6]
+    }
+  ],
+  "victim": "xoxa",
+  "friends": [
+    "xoxe",
+    "angela",
+    "primo",
+    "morci",
+    "pinchi",
+    "jotabelmon",
+    "denis",
+    "chechu"
+  ],
+  "clues": [
+    {
+      "type": "direction",
+      "a": "morci",
+      "b": "pinchi",
+      "dir": "S"
+    },
+    {
+      "type": "regionCount",
+      "region": "d",
+      "count": 1
+    },
+    {
+      "type": "sameRegion",
+      "a": "primo",
+      "b": "denis"
+    },
+    {
+      "type": "direction",
+      "a": "jotabelmon",
+      "b": "xoxe",
+      "dir": "E"
+    },
+    {
+      "type": "notOn",
+      "person": "chechu",
+      "object": "vater"
+    },
+    {
+      "type": "beside",
+      "person": "xoxa",
+      "object": "altavoz"
+    },
+    {
+      "type": "beside",
+      "person": "denis",
+      "object": "bola_disco"
+    },
+    {
+      "type": "direction",
+      "a": "angela",
+      "b": "xoxa",
+      "dir": "W"
+    },
+    {
+      "type": "on",
+      "person": "pinchi",
+      "object": "bola_disco"
+    },
+    {
+      "type": "notBeside",
+      "person": "chechu",
+      "category": "agua"
+    },
+    {
+      "type": "direction",
+      "a": "xoxa",
+      "b": "primo",
+      "dir": "S"
+    },
+    {
+      "type": "regionCount",
+      "region": "c",
+      "count": 1
+    }
+  ],
+  "solution": {
+    "xoxa": [2, 3],
+    "xoxe": [3, 4],
+    "angela": [1, 2],
+    "primo": [0, 0],
+    "morci": [8, 8],
+    "pinchi": [7, 7],
+    "jotabelmon": [4, 5],
+    "denis": [6, 1],
+    "chechu": [5, 6]
+  },
+  "culprit": "angela",
+  "rating": {
+    "tier": 5,
+    "steps": 35,
+    "score": 192
+  }
+}

@@ -3,7 +3,7 @@ import { defaultTheme } from '../../engine/defaultTheme';
 import type { Puzzle } from '../../engine/types';
 import { t } from '../../i18n';
 import { loadLegendary, loadProgress, loadSeenFichas } from '../../storage/progress';
-import { FichaCard } from '../components/FichaCard';
+import { FichaCard, sightingsText } from '../components/FichaCard';
 import { loadAllPuzzles } from '../data';
 import { back } from '../router';
 
@@ -20,7 +20,7 @@ export function Fichas() {
     const out: string[] = [];
     const appeared = solved.filter((p) => p.victim === id || p.friends.includes(id)).length;
     const caught = solved.filter((p) => p.culprit === id).length;
-    if (theme.isLegendary(id)) out.push(t('fichas.sightings', { n: loadLegendary(id).sightings }));
+    if (theme.isLegendary(id)) out.push(sightingsText(loadLegendary(id).sightings));
     if (appeared) out.push(t('fichas.appeared', { n: appeared }));
     if (caught) out.push(t('fichas.caught', { n: caught }));
     return out;

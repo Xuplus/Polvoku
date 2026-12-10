@@ -1,0 +1,175 @@
+{
+  "id": "p33",
+  "schema": 1,
+  "title": {
+    "es": "Media hora desaparecidos"
+  },
+  "intro": {
+    "es": "Cumpleaños en {loc:fomo}. Tarta en el reservado, chupitos en la barra y alguien que desapareció con {victim} durante media hora. ¿Quién? 🎂"
+  },
+  "difficulty": "hard",
+  "timeOfDay": "noche",
+  "occasion": "Cumpleaños",
+  "scale": "venue",
+  "locations": [
+    "fomo"
+  ],
+  "size": 7,
+  "regions": [
+    {
+      "id": "a",
+      "location": "fomo",
+      "zone": "pista"
+    },
+    {
+      "id": "b",
+      "location": "fomo",
+      "zone": "barra"
+    },
+    {
+      "id": "c",
+      "location": "fomo",
+      "zone": "banos"
+    },
+    {
+      "id": "d",
+      "location": "fomo",
+      "zone": "reservado"
+    },
+    {
+      "id": "e",
+      "location": "fomo",
+      "zone": "guardarropa"
+    },
+    {
+      "id": "f",
+      "location": "fomo",
+      "zone": "terraza"
+    }
+  ],
+  "regionGrid": [
+    "aaccbbb",
+    "accbbbb",
+    "accbfbb",
+    "affffeb",
+    "affffee",
+    "affffee",
+    "adddddd"
+  ],
+  "objects": [
+    {
+      "type": "cabina_dj",
+      "cells": [[2, 0]]
+    },
+    {
+      "type": "altavoz",
+      "cells": [[1, 0]]
+    },
+    {
+      "type": "barra",
+      "cells": [[2, 5], [2, 6]]
+    },
+    {
+      "type": "barril",
+      "cells": [[1, 6]]
+    },
+    {
+      "type": "taburete",
+      "cells": [[2, 3]]
+    },
+    {
+      "type": "lavabo",
+      "cells": [[0, 3]]
+    },
+    {
+      "type": "mesa",
+      "cells": [[6, 5]]
+    },
+    {
+      "type": "mostrador",
+      "cells": [[4, 6]]
+    },
+    {
+      "type": "planta",
+      "cells": [[5, 4]]
+    },
+    {
+      "type": "banco",
+      "cells": [[4, 3]]
+    }
+  ],
+  "companions": [],
+  "victim": "wifi",
+  "friends": [
+    "anton",
+    "xoxe",
+    "daero",
+    "eljavier",
+    "lucia",
+    "angela"
+  ],
+  "clues": [
+    {
+      "type": "col",
+      "person": "wifi",
+      "index": 5
+    },
+    {
+      "type": "notInRegion",
+      "person": "xoxe",
+      "region": "d"
+    },
+    {
+      "type": "notSameRegion",
+      "a": "wifi",
+      "b": "eljavier"
+    },
+    {
+      "type": "regionCount",
+      "region": "f",
+      "count": 1
+    },
+    {
+      "type": "inRegion",
+      "person": "lucia",
+      "region": "c"
+    },
+    {
+      "type": "alone",
+      "person": "xoxe"
+    },
+    {
+      "type": "direction",
+      "a": "wifi",
+      "b": "daero",
+      "dir": "N"
+    },
+    {
+      "type": "direction",
+      "a": "xoxe",
+      "b": "eljavier",
+      "dir": "N",
+      "distance": 4
+    },
+    {
+      "type": "beside",
+      "person": "angela",
+      "category": "tech"
+    }
+  ],
+  "solution": {
+    "wifi": [4, 5],
+    "anton": [0, 1],
+    "xoxe": [2, 4],
+    "daero": [5, 6],
+    "eljavier": [6, 3],
+    "lucia": [1, 2],
+    "angela": [3, 0]
+  },
+  "culprit": "daero",
+  "rating": {
+    "tier": 4,
+    "steps": 23,
+    "score": 93
+  }
+}

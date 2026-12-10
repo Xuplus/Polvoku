@@ -58,3 +58,6 @@ export function FichaCard({ theme, id, hidden, stats, isNew, compact }: Props) {
     </div>
   );
 }
+
+/** "Avistado 1 vez" / "Avistado N veces". */
+export const sightingsText = (n: number) => (n === 1 ? t('fichas.sightings1') : t('fichas.sightings', { n }));

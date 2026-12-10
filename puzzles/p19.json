@@ -1,0 +1,138 @@
+{
+  "id": "p19",
+  "schema": 1,
+  "title": {
+    "es": "Nadie vio el final"
+  },
+  "intro": {
+    "es": "Plan tranquilo: pelis y sofá en {loc:elnuevos}. Tranquilo para todos menos para quien se lio con {victim} a mitad de la peli. Nadie se enteró del final. 🍿"
+  },
+  "difficulty": "medium",
+  "timeOfDay": "noche",
+  "occasion": "Noche de pelis",
+  "scale": "venue",
+  "locations": [
+    "elnuevos"
+  ],
+  "size": 6,
+  "regions": [
+    {
+      "id": "a",
+      "location": "elnuevos",
+      "zone": "cocina"
+    },
+    {
+      "id": "b",
+      "location": "elnuevos",
+      "zone": "bano"
+    },
+    {
+      "id": "c",
+      "location": "elnuevos",
+      "zone": "barra"
+    },
+    {
+      "id": "d",
+      "location": "elnuevos",
+      "zone": "salon"
+    }
+  ],
+  "regionGrid": [
+    "dddddb",
+    "dddddb",
+    "dddddb",
+    "ccdadb",
+    "cccaab",
+    "cccabb"
+  ],
+  "objects": [
+    {
+      "type": "fogon",
+      "cells": [[4, 3], [4, 4]]
+    },
+    {
+      "type": "vater",
+      "cells": [[5, 4]]
+    },
+    {
+      "type": "nevera",
+      "cells": [[4, 1]]
+    },
+    {
+      "type": "barril",
+      "cells": [[5, 1]]
+    },
+    {
+      "type": "dardos",
+      "cells": [[1, 0]]
+    },
+    {
+      "type": "sofa",
+      "cells": [[1, 2]]
+    },
+    {
+      "type": "tv",
+      "cells": [[2, 3]]
+    },
+    {
+      "type": "silla",
+      "cells": [[0, 2]]
+    }
+  ],
+  "companions": [],
+  "victim": "xoxa",
+  "friends": [
+    "denis",
+    "primo",
+    "morci",
+    "xoxe",
+    "jayc"
+  ],
+  "clues": [
+    {
+      "type": "sameRegion",
+      "a": "primo",
+      "b": "jayc"
+    },
+    {
+      "type": "direction",
+      "a": "xoxe",
+      "b": "primo",
+      "dir": "W",
+      "distance": 3
+    },
+    {
+      "type": "beside",
+      "person": "xoxe",
+      "object": "barril"
+    },
+    {
+      "type": "direction",
+      "a": "jayc",
+      "b": "denis",
+      "dir": "N",
+      "distance": 3
+    },
+    {
+      "type": "direction",
+      "a": "xoxa",
+      "b": "morci",
+      "dir": "W",
+      "distance": 2
+    }
+  ],
+  "solution": {
+    "xoxa": [4, 2],
+    "denis": [3, 5],
+    "primo": [1, 3],
+    "morci": [2, 4],
+    "xoxe": [5, 0],
+    "jayc": [0, 1]
+  },
+  "culprit": "xoxe",
+  "rating": {
+    "tier": 3,
+    "steps": 24,
+    "score": 120
+  }
+}

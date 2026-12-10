@@ -20,9 +20,10 @@ UI y contenido en español; capa i18n preparada para inglés.
   - `constraints.ts` compila reglas personales + pistas + regla del culpable a restricciones unarias/binarias/de conteo.
   - `solver.ts` cuenta soluciones (backtracking + propagación). `logic.ts` resuelve paso a paso por niveles (pistas del Chivato y dificultad).
   - `text.ts` genera todas las frases desde estructuras + plantillas de `src/i18n/`.
-- `src/app/` — app de jugador (Preact). `src/editor/` — editor (carga diferida, worker de análisis).
+  - `author.ts` sugiere pistas y elige pistas greedy + poda (lo usan el editor y el generador). `random.ts`: PRNG sembrado.
+- `src/app/` — app de jugador (Preact). `src/editor/` — editor (carga diferida; `analysis.ts` corre en `analysis.worker.ts`; `draft.ts` reforma borradores).
 - `src/storage/` — `localStorage` con prefijo `polvoku:v1:`; export/import y migraciones.
-- `scripts/` — CLI en Node con `tsx`.
+- `scripts/` — CLI en Node con `tsx`. `plan.ts` = los 40 casos (curva, culpables, títulos, intros); `genlib.ts` = generador; `sw-plugin.ts` + `sw-template.js` = service worker generado en el build.
 
 ## Reglas que no se pueden romper
 - Todo puzzle publicado: 1 solución exacta, 1 culpable exacto, pistas verdaderas, reglas personales actuales cumplidas, ≤1 discoteca (solo de noche). El test `tests/puzzles.test.ts` lo comprueba.
@@ -43,3 +44,5 @@ Las plantillas evitan concordancias de género de personas (no sabemos el géner
 - TypeScript estricto. Componentes Preact funcionales con hooks.
 - Comentarios y mensajes de commit en inglés o español, pero el texto de UI siempre vía `t()`/`lt()`.
 - Cambios en la config → `npm test` (detecta casos obsoletos) → si falla, `npm run generate -- --only-invalid`.
+- `npm run generate` es reproducible: dos ejecuciones seguidas no cambian nada. Si tocas el generador, regenera todo y revisa `puzzles/distribution.md` (balance y avisos).
+- Las intros nunca nombran al culpable (salvo legendarios); el test lo comprueba.

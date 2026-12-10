@@ -1,0 +1,164 @@
+{
+  "id": "p23",
+  "schema": 1,
+  "title": {
+    "es": "Cajas y cinta americana"
+  },
+  "intro": {
+    "es": "Ayudar en una mudanza: cajas, cinta americana y la promesa de unas cervezas. Entre {loc:elnuevos}, el aparcamiento y {loc:pams}, alguien se lio con {victim}. 📦"
+  },
+  "difficulty": "medium",
+  "timeOfDay": "dia",
+  "occasion": "Mudanza",
+  "scale": "town",
+  "locations": [
+    "plazazapatero",
+    "elnuevos",
+    "aparcamiento",
+    "parque",
+    "pams"
+  ],
+  "size": 7,
+  "regions": [
+    {
+      "id": "a",
+      "location": "plazazapatero"
+    },
+    {
+      "id": "b",
+      "location": "elnuevos"
+    },
+    {
+      "id": "c",
+      "location": "aparcamiento"
+    },
+    {
+      "id": "d",
+      "location": "parque"
+    },
+    {
+      "id": "e",
+      "location": "pams"
+    }
+  ],
+  "regionGrid": [
+    "ddddaaa",
+    "ddddaaa",
+    "eedaaaa",
+    "eeeeeaa",
+    "bbeecca",
+    "bbbbccc",
+    "bbbbccc"
+  ],
+  "objects": [
+    {
+      "type": "farola",
+      "cells": [[0, 4]]
+    },
+    {
+      "type": "banco",
+      "cells": [[1, 6]]
+    },
+    {
+      "type": "fuente",
+      "cells": [[4, 6]]
+    },
+    {
+      "type": "barra",
+      "cells": [[5, 2], [6, 2]]
+    },
+    {
+      "type": "nevera",
+      "cells": [[5, 1]]
+    },
+    {
+      "type": "consola",
+      "cells": [[6, 1]]
+    },
+    {
+      "type": "moto",
+      "cells": [[5, 5]]
+    },
+    {
+      "type": "farola",
+      "cells": [[5, 6]]
+    },
+    {
+      "type": "arbol",
+      "cells": [[0, 0]]
+    },
+    {
+      "type": "banco",
+      "cells": [[1, 1]]
+    },
+    {
+      "type": "silla",
+      "cells": [[3, 1]]
+    },
+    {
+      "type": "mesa",
+      "cells": [[2, 0], [2, 1]]
+    }
+  ],
+  "companions": [],
+  "victim": "xoxa",
+  "friends": [
+    "eljavier",
+    "anton",
+    "frank",
+    "david",
+    "xoxe",
+    "denis"
+  ],
+  "clues": [
+    {
+      "type": "beside",
+      "person": "xoxe",
+      "object": "arbol"
+    },
+    {
+      "type": "on",
+      "person": "xoxa",
+      "object": "moto"
+    },
+    {
+      "type": "notInRegion",
+      "person": "eljavier",
+      "region": "a"
+    },
+    {
+      "type": "beside",
+      "person": "david",
+      "category": "planta"
+    },
+    {
+      "type": "direction",
+      "a": "xoxa",
+      "b": "frank",
+      "dir": "S",
+      "distance": 3
+    },
+    {
+      "type": "direction",
+      "a": "denis",
+      "b": "xoxe",
+      "dir": "E",
+      "distance": 4
+    }
+  ],
+  "solution": {
+    "xoxa": [5, 5],
+    "eljavier": [3, 2],
+    "anton": [6, 3],
+    "frank": [2, 6],
+    "david": [0, 1],
+    "xoxe": [1, 0],
+    "denis": [4, 4]
+  },
+  "culprit": "denis",
+  "rating": {
+    "tier": 3,
+    "steps": 19,
+    "score": 50
+  }
+}

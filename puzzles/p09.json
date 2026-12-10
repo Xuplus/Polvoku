@@ -1,0 +1,141 @@
+{
+  "id": "p09",
+  "schema": 1,
+  "title": {
+    "es": "Gafas de sol a las doce"
+  },
+  "intro": {
+    "es": "Domingo, resaca, gafas de sol. Paseo por {loc:plazazapatero} y comida en {loc:restaurante}. Hasta con resaca hay quien pilla cacho: {victim} y alguien del grupo. ¿Quién? 🥴"
+  },
+  "difficulty": "easy",
+  "timeOfDay": "dia",
+  "occasion": "Domingo de resaca",
+  "scale": "town",
+  "locations": [
+    "plazazapatero",
+    "restaurante",
+    "calleancha",
+    "parque"
+  ],
+  "size": 6,
+  "regions": [
+    {
+      "id": "a",
+      "location": "plazazapatero"
+    },
+    {
+      "id": "b",
+      "location": "restaurante"
+    },
+    {
+      "id": "c",
+      "location": "calleancha"
+    },
+    {
+      "id": "d",
+      "location": "parque"
+    }
+  ],
+  "regionGrid": [
+    "ccccaa",
+    "cddcaa",
+    "dddcaa",
+    "bbddaa",
+    "bbbdda",
+    "bbbbda"
+  ],
+  "objects": [
+    {
+      "type": "farola",
+      "cells": [[3, 5]]
+    },
+    {
+      "type": "fuente",
+      "cells": [[2, 4]]
+    },
+    {
+      "type": "arbol",
+      "cells": [[1, 5]]
+    },
+    {
+      "type": "planta",
+      "cells": [[5, 3]]
+    },
+    {
+      "type": "moto",
+      "cells": [[1, 0]]
+    },
+    {
+      "type": "farola",
+      "cells": [[0, 0]]
+    },
+    {
+      "type": "arbol",
+      "cells": [[2, 2]]
+    },
+    {
+      "type": "fuente",
+      "cells": [[4, 4]]
+    },
+    {
+      "type": "portatil",
+      "cells": [[0, 4]]
+    }
+  ],
+  "companions": [],
+  "victim": "wifi",
+  "friends": [
+    "angela",
+    "carmen",
+    "anton",
+    "david",
+    "lucia"
+  ],
+  "clues": [
+    {
+      "type": "on",
+      "person": "angela",
+      "category": "asiento"
+    },
+    {
+      "type": "row",
+      "person": "david",
+      "index": 3
+    },
+    {
+      "type": "inRegion",
+      "person": "carmen",
+      "region": "d"
+    },
+    {
+      "type": "notBeside",
+      "person": "anton",
+      "category": "tech"
+    },
+    {
+      "type": "beside",
+      "person": "wifi",
+      "object": "planta"
+    },
+    {
+      "type": "beside",
+      "person": "anton",
+      "category": "planta"
+    }
+  ],
+  "solution": {
+    "wifi": [5, 2],
+    "angela": [1, 0],
+    "carmen": [4, 3],
+    "anton": [2, 5],
+    "david": [3, 1],
+    "lucia": [0, 4]
+  },
+  "culprit": "david",
+  "introduces": "notBeside",
+  "rating": {
+    "tier": 2,
+    "steps": 16,
+    "score": 25
+  }
+}

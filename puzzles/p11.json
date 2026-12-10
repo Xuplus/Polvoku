@@ -1,0 +1,157 @@
+{
+  "id": "p11",
+  "schema": 1,
+  "title": {
+    "es": "Truco o kiki"
+  },
+  "intro": {
+    "es": "Halloween en {loc:zooco}. Todo el mundo disfrazado, así que nadie sabe con quién habló. Bueno, alguien sí: quien se lio con {victim}. 🎃 La careta no te va a salvar."
+  },
+  "difficulty": "medium",
+  "timeOfDay": "noche",
+  "occasion": "Halloween",
+  "scale": "venue",
+  "locations": [
+    "zooco"
+  ],
+  "size": 6,
+  "regions": [
+    {
+      "id": "a",
+      "location": "zooco",
+      "zone": "pista"
+    },
+    {
+      "id": "b",
+      "location": "zooco",
+      "zone": "barra"
+    },
+    {
+      "id": "c",
+      "location": "zooco",
+      "zone": "banos"
+    },
+    {
+      "id": "d",
+      "location": "zooco",
+      "zone": "reservado"
+    },
+    {
+      "id": "e",
+      "location": "zooco",
+      "zone": "photocall"
+    },
+    {
+      "id": "f",
+      "location": "zooco",
+      "zone": "terraza"
+    }
+  ],
+  "regionGrid": [
+    "ffbbbb",
+    "ffcbca",
+    "eeccca",
+    "eeccda",
+    "eedddd",
+    "eedddd"
+  ],
+  "objects": [
+    {
+      "type": "altavoz",
+      "cells": [[1, 5]]
+    },
+    {
+      "type": "nevera",
+      "cells": [[0, 2]]
+    },
+    {
+      "type": "lavabo",
+      "cells": [[2, 4]]
+    },
+    {
+      "type": "vater",
+      "cells": [[3, 3]]
+    },
+    {
+      "type": "mesa",
+      "cells": [[3, 4], [4, 4]]
+    },
+    {
+      "type": "planta",
+      "cells": [[4, 0]]
+    },
+    {
+      "type": "photocall",
+      "cells": [[3, 0], [3, 1]]
+    },
+    {
+      "type": "mesa",
+      "cells": [[0, 0]]
+    }
+  ],
+  "companions": [],
+  "victim": "xoxa",
+  "friends": [
+    "daero",
+    "jayc",
+    "frank",
+    "xoxe",
+    "jotabelmon"
+  ],
+  "clues": [
+    {
+      "type": "notBeside",
+      "person": "daero",
+      "object": "planta"
+    },
+    {
+      "type": "direction",
+      "a": "daero",
+      "b": "frank",
+      "dir": "S"
+    },
+    {
+      "type": "on",
+      "person": "xoxe",
+      "object": "photocall"
+    },
+    {
+      "type": "direction",
+      "a": "frank",
+      "b": "xoxa",
+      "dir": "E"
+    },
+    {
+      "type": "direction",
+      "a": "frank",
+      "b": "jotabelmon",
+      "dir": "W",
+      "distance": 1
+    },
+    {
+      "type": "beside",
+      "person": "frank",
+      "object": "mesa"
+    },
+    {
+      "type": "inRegion",
+      "person": "daero",
+      "region": "e"
+    }
+  ],
+  "solution": {
+    "xoxa": [2, 2],
+    "daero": [5, 1],
+    "jayc": [0, 5],
+    "frank": [4, 3],
+    "xoxe": [3, 0],
+    "jotabelmon": [1, 4]
+  },
+  "culprit": "jotabelmon",
+  "introduces": "direction",
+  "rating": {
+    "tier": 3,
+    "steps": 24,
+    "score": 106
+  }
+}

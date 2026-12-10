@@ -1,0 +1,143 @@
+{
+  "id": "p08",
+  "schema": 1,
+  "title": {
+    "es": "Game over"
+  },
+  "intro": {
+    "es": "Torneo de videojuegos en {loc:elnuevos}. {name:anton} no se despegó de las pantallas, como siempre 💻. Mientras tanto, alguien se lio con {victim} y el marcador del grupo echa humo."
+  },
+  "difficulty": "easy",
+  "timeOfDay": "noche",
+  "occasion": "Torneo de videojuegos",
+  "scale": "venue",
+  "locations": [
+    "elnuevos"
+  ],
+  "size": 6,
+  "regions": [
+    {
+      "id": "a",
+      "location": "elnuevos",
+      "zone": "cocina"
+    },
+    {
+      "id": "b",
+      "location": "elnuevos",
+      "zone": "bano"
+    },
+    {
+      "id": "c",
+      "location": "elnuevos",
+      "zone": "barra"
+    },
+    {
+      "id": "d",
+      "location": "elnuevos",
+      "zone": "salon"
+    }
+  ],
+  "regionGrid": [
+    "ccaaab",
+    "ccaaab",
+    "ccaaab",
+    "ccaabb",
+    "dddadd",
+    "dddddd"
+  ],
+  "objects": [
+    {
+      "type": "nevera",
+      "cells": [[4, 3]]
+    },
+    {
+      "type": "taburete",
+      "cells": [[2, 4]]
+    },
+    {
+      "type": "silla",
+      "cells": [[0, 4]]
+    },
+    {
+      "type": "lavabo",
+      "cells": [[2, 5]]
+    },
+    {
+      "type": "barra",
+      "cells": [[1, 0], [2, 0]]
+    },
+    {
+      "type": "taburete",
+      "cells": [[0, 1]]
+    },
+    {
+      "type": "portatil",
+      "cells": [[4, 1]]
+    },
+    {
+      "type": "mesa",
+      "cells": [[5, 3], [5, 4]]
+    }
+  ],
+  "companions": [
+    {
+      "id": "tokyo",
+      "cell": [1, 2]
+    }
+  ],
+  "victim": "granjera",
+  "friends": [
+    "anton",
+    "morci",
+    "pinchi",
+    "chechu",
+    "jotabelmon"
+  ],
+  "clues": [
+    {
+      "type": "inRegion",
+      "person": "granjera",
+      "region": "b"
+    },
+    {
+      "type": "notOn",
+      "person": "anton",
+      "category": "tech"
+    },
+    {
+      "type": "beside",
+      "person": "jotabelmon",
+      "object": "taburete"
+    },
+    {
+      "type": "row",
+      "person": "anton",
+      "index": 4
+    },
+    {
+      "type": "beside",
+      "person": "pinchi",
+      "category": "agua"
+    },
+    {
+      "type": "beside",
+      "person": "chechu",
+      "companion": "tokyo"
+    }
+  ],
+  "solution": {
+    "granjera": [3, 4],
+    "anton": [4, 0],
+    "morci": [5, 1],
+    "pinchi": [1, 5],
+    "chechu": [0, 2],
+    "jotabelmon": [2, 3]
+  },
+  "culprit": "pinchi",
+  "introduces": "anton",
+  "rating": {
+    "tier": 2,
+    "steps": 18,
+    "score": 30
+  }
+}

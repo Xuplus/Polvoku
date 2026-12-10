@@ -1,0 +1,139 @@
+{
+  "id": "p24",
+  "schema": 1,
+  "title": {
+    "es": "Con peluca y todo"
+  },
+  "intro": {
+    "es": "Carnaval en {loc:fomo}. Mucho disfraz, poca dignidad y alguien que se lio con {victim} sin quitarse la peluca. 🎭"
+  },
+  "difficulty": "medium",
+  "timeOfDay": "noche",
+  "occasion": "Carnaval",
+  "scale": "venue",
+  "locations": [
+    "fomo"
+  ],
+  "size": 6,
+  "regions": [
+    {
+      "id": "a",
+      "location": "fomo",
+      "zone": "pista"
+    },
+    {
+      "id": "b",
+      "location": "fomo",
+      "zone": "barra"
+    },
+    {
+      "id": "c",
+      "location": "fomo",
+      "zone": "banos"
+    },
+    {
+      "id": "d",
+      "location": "fomo",
+      "zone": "reservado"
+    },
+    {
+      "id": "e",
+      "location": "fomo",
+      "zone": "guardarropa"
+    },
+    {
+      "id": "f",
+      "location": "fomo",
+      "zone": "terraza"
+    }
+  ],
+  "regionGrid": [
+    "bbbbbb",
+    "ffbdde",
+    "ffddde",
+    "faddee",
+    "aaccee",
+    "aaccce"
+  ],
+  "objects": [
+    {
+      "type": "cabina_dj",
+      "cells": [[5, 1]]
+    },
+    {
+      "type": "barril",
+      "cells": [[0, 5]]
+    },
+    {
+      "type": "lavabo",
+      "cells": [[5, 3]]
+    },
+    {
+      "type": "mesa",
+      "cells": [[3, 2], [3, 3]]
+    },
+    {
+      "type": "mostrador",
+      "cells": [[3, 4]]
+    },
+    {
+      "type": "taquilla",
+      "cells": [[1, 5]]
+    },
+    {
+      "type": "banco",
+      "cells": [[3, 0]]
+    }
+  ],
+  "companions": [],
+  "victim": "granjera",
+  "friends": [
+    "primo",
+    "daero",
+    "disi",
+    "pinchi",
+    "jotabelmon"
+  ],
+  "clues": [
+    {
+      "type": "direction",
+      "a": "daero",
+      "b": "granjera",
+      "dir": "S",
+      "distance": 2
+    },
+    {
+      "type": "sameRegion",
+      "a": "primo",
+      "b": "jotabelmon"
+    },
+    {
+      "type": "beside",
+      "person": "primo",
+      "object": "mesa"
+    },
+    {
+      "type": "alone",
+      "person": "disi"
+    },
+    {
+      "type": "inRegion",
+      "person": "granjera",
+      "region": "e"
+    }
+  ],
+  "solution": {
+    "granjera": [3, 5],
+    "primo": [2, 2],
+    "daero": [5, 0],
+    "disi": [0, 1],
+    "pinchi": [4, 4],
+    "jotabelmon": [1, 3]
+  },
+  "culprit": "pinchi",
+  "rating": {
+    "tier": 3,
+    "steps": 16,
+    "score": 60
+  }
+}

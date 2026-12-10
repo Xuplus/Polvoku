@@ -1,0 +1,200 @@
+{
+  "id": "p30",
+  "schema": 1,
+  "title": {
+    "es": "Ni truco ni trato"
+  },
+  "intro": {
+    "es": "Halloween: truco o trato por el pueblo, previa en {loc:elnuevos} y fiesta en {loc:vibra}. Alguien se lio con {victim} y esta vez el susto fue para el grupo. 👻"
+  },
+  "difficulty": "hard",
+  "timeOfDay": "noche",
+  "occasion": "Halloween",
+  "scale": "town",
+  "locations": [
+    "elnuevos",
+    "plazacastelar",
+    "callejon",
+    "aparcamiento",
+    "vibra"
+  ],
+  "size": 8,
+  "regions": [
+    {
+      "id": "a",
+      "location": "elnuevos"
+    },
+    {
+      "id": "b",
+      "location": "plazacastelar"
+    },
+    {
+      "id": "c",
+      "location": "callejon"
+    },
+    {
+      "id": "d",
+      "location": "aparcamiento"
+    },
+    {
+      "id": "e",
+      "location": "vibra"
+    }
+  ],
+  "regionGrid": [
+    "bbbbcccc",
+    "bbbbcccc",
+    "bbeccccc",
+    "bbeccccd",
+    "beeccddd",
+    "eeaaaadd",
+    "eeaaaadd",
+    "eeeeaadd"
+  ],
+  "objects": [
+    {
+      "type": "sofa",
+      "cells": [[5, 3]]
+    },
+    {
+      "type": "taburete",
+      "cells": [[5, 2]]
+    },
+    {
+      "type": "moto",
+      "cells": [[2, 1]]
+    },
+    {
+      "type": "estatua",
+      "cells": [[1, 1]]
+    },
+    {
+      "type": "farola",
+      "cells": [[3, 4]]
+    },
+    {
+      "type": "moto",
+      "cells": [[1, 4]]
+    },
+    {
+      "type": "contenedor",
+      "cells": [[1, 6]]
+    },
+    {
+      "type": "farola",
+      "cells": [[0, 5]]
+    },
+    {
+      "type": "farola",
+      "cells": [[5, 7]]
+    },
+    {
+      "type": "coche",
+      "cells": [[6, 6], [6, 7]]
+    },
+    {
+      "type": "moto",
+      "cells": [[4, 7]]
+    },
+    {
+      "type": "bola_disco",
+      "cells": [[4, 1]]
+    },
+    {
+      "type": "photocall",
+      "cells": [[7, 2]]
+    }
+  ],
+  "companions": [
+    {
+      "id": "tokyo",
+      "cell": [2, 4]
+    }
+  ],
+  "victim": "cuca",
+  "friends": [
+    "denis",
+    "angela",
+    "jotabelmon",
+    "jayc",
+    "chechu",
+    "daero",
+    "eljavier"
+  ],
+  "clues": [
+    {
+      "type": "row",
+      "person": "jayc",
+      "index": 4
+    },
+    {
+      "type": "beside",
+      "person": "angela",
+      "object": "estatua"
+    },
+    {
+      "type": "direction",
+      "a": "eljavier",
+      "b": "angela",
+      "dir": "E"
+    },
+    {
+      "type": "sameRegion",
+      "a": "jotabelmon",
+      "b": "jayc"
+    },
+    {
+      "type": "notBeside",
+      "person": "jayc",
+      "object": "farola"
+    },
+    {
+      "type": "regionCount",
+      "region": "e",
+      "count": 3
+    },
+    {
+      "type": "notBeside",
+      "person": "chechu",
+      "companion": "tokyo"
+    },
+    {
+      "type": "beside",
+      "person": "denis",
+      "object": "photocall"
+    },
+    {
+      "type": "direction",
+      "a": "chechu",
+      "b": "daero",
+      "dir": "E",
+      "distance": 7
+    },
+    {
+      "type": "on",
+      "person": "cuca",
+      "object": "moto"
+    },
+    {
+      "type": "notOn",
+      "person": "angela",
+      "object": "moto"
+    }
+  ],
+  "solution": {
+    "cuca": [1, 4],
+    "denis": [7, 3],
+    "angela": [0, 1],
+    "jotabelmon": [5, 6],
+    "jayc": [4, 5],
+    "chechu": [2, 7],
+    "daero": [6, 0],
+    "eljavier": [3, 2]
+  },
+  "culprit": "chechu",
+  "rating": {
+    "tier": 4,
+    "steps": 33,
+    "score": 145
+  }
+}
