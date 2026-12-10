@@ -1,0 +1,28 @@
+/** English UI strings (partial; missing keys fall back to Spanish). */
+const ui: Record<string, string | string[]> = {
+  'app.tagline': 'Someone in the group hooked up last night. Find out who and where.',
+  'nav.back': 'Back',
+  'nav.home': 'Home',
+  'nav.fichas': 'Profiles',
+  'nav.achievements': 'Achievements',
+  'nav.settings': 'Settings',
+  'nav.howto': 'How to play',
+  'nav.editor': 'Editor',
+  'home.cases': 'Cases',
+  'home.solved': '{n}/{total} solved',
+  'diff.easy': 'Easy',
+  'diff.medium': 'Medium',
+  'diff.hard': 'Hard',
+  'diff.expert': 'Expert',
+  'time.dia': 'Day',
+  'time.noche': 'Night',
+  'play.clues': 'Clues',
+  'play.undo': 'Undo',
+  'play.redo': 'Redo',
+  'play.hint': 'Snitch',
+  'play.accuse': 'Busted!',
+  'settings.title': 'Settings',
+  'settings.lang': 'Language',
+  'common.close': 'Close',
+};
+export default ui;

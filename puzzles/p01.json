@@ -1,0 +1,212 @@
+{
+  "id": "p01",
+  "schema": 1,
+  "title": "Viernes en Pam's",
+  "intro": "Buenos días a todos menos a uno. ¿Quién acabó con {victim} anoche en {loc:pams}? 👀",
+  "difficulty": "easy",
+  "timeOfDay": "noche",
+  "scale": "venue",
+  "locations": [
+    "pams"
+  ],
+  "size": 6,
+  "regions": [
+    {
+      "id": "A",
+      "location": "pams",
+      "zone": "barra"
+    },
+    {
+      "id": "B",
+      "location": "pams",
+      "zone": "mesas"
+    },
+    {
+      "id": "C",
+      "location": "pams",
+      "zone": "bano"
+    },
+    {
+      "id": "D",
+      "location": "pams",
+      "zone": "puerta"
+    }
+  ],
+  "regionGrid": [
+    "AAABBB",
+    "AAABBB",
+    "AAABBB",
+    "CCDDBB",
+    "CCDDDD",
+    "CCDDDD"
+  ],
+  "objects": [
+    {
+      "type": "barra",
+      "cells": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "type": "taburete",
+      "cells": [
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    {
+      "type": "tv",
+      "cells": [
+        [
+          0,
+          5
+        ]
+      ]
+    },
+    {
+      "type": "mesa",
+      "cells": [
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          4
+        ]
+      ]
+    },
+    {
+      "type": "silla",
+      "cells": [
+        [
+          2,
+          5
+        ]
+      ]
+    },
+    {
+      "type": "vater",
+      "cells": [
+        [
+          5,
+          0
+        ]
+      ]
+    },
+    {
+      "type": "banco",
+      "cells": [
+        [
+          5,
+          3
+        ],
+        [
+          5,
+          4
+        ]
+      ]
+    },
+    {
+      "type": "farola",
+      "cells": [
+        [
+          4,
+          5
+        ]
+      ]
+    }
+  ],
+  "companions": [
+    {
+      "id": "tokyo",
+      "cell": [
+        3,
+        5
+      ]
+    }
+  ],
+  "victim": "cuca",
+  "friends": [
+    "chechu",
+    "morci",
+    "frank",
+    "lucia",
+    "anton"
+  ],
+  "clues": [
+    {
+      "type": "direction",
+      "a": "anton",
+      "b": "lucia",
+      "dir": "N",
+      "distance": 3
+    },
+    {
+      "type": "direction",
+      "a": "morci",
+      "b": "anton",
+      "dir": "W",
+      "distance": 1
+    },
+    {
+      "type": "direction",
+      "a": "anton",
+      "b": "chechu",
+      "dir": "W",
+      "distance": 2
+    },
+    {
+      "type": "direction",
+      "a": "lucia",
+      "b": "morci",
+      "dir": "S",
+      "distance": 2
+    },
+    {
+      "type": "beside",
+      "person": "cuca",
+      "object": "vater"
+    }
+  ],
+  "solution": {
+    "cuca": [
+      4,
+      0
+    ],
+    "chechu": [
+      1,
+      5
+    ],
+    "morci": [
+      3,
+      2
+    ],
+    "frank": [
+      0,
+      4
+    ],
+    "lucia": [
+      5,
+      1
+    ],
+    "anton": [
+      2,
+      3
+    ]
+  },
+  "culprit": "lucia"
+}

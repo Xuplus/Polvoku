@@ -2,7 +2,10 @@
  * English dictionary (partial). Missing keys fall back to Spanish.
  * Add keys here to translate; see src/i18n/es.ts for the full list.
  */
+import ui from './en.ui';
+
 const en: Record<string, string | string[]> = {
+  ...ui,
   'clue.inRegion': ['{p} was {enRegion}. Half the group saw it.'],
   'clue.notInRegion': ['{p} swears they never set foot {enRegion}. Sure.'],
   'clue.on': ['{p} ended up {onThing}. Suspicious.'],

@@ -62,3 +62,10 @@ export function hash(s: string): number {
   }
   return h >>> 0;
 }
+
+/** All variants of a key (for multi-paragraph texts). */
+export function tlist(key: string, lang: Lang = current): string[] {
+  const v = raw(key, lang);
+  if (v === undefined) return [];
+  return Array.isArray(v) ? v : [v];
+}

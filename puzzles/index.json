@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "puzzles": [
+    {
+      "id": "p01",
+      "file": "p01.json",
+      "title": "Viernes en Pam's",
+      "difficulty": "easy",
+      "size": 6,
+      "timeOfDay": "noche",
+      "scale": "venue",
+      "locations": [
+        "pams"
+      ]
+    }
+  ]
+}

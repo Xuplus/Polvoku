@@ -3,7 +3,10 @@
  * Values can be a string or an array of variants. Placeholders use {name}.
  * Templates avoid gendered adjectives for people on purpose.
  */
+import ui from './es.ui';
+
 const es: Record<string, string | string[]> = {
+  ...ui,
   // ------------------------------------------------------------ clue templates
   'clue.inRegion': [
     '{p} estaba {enRegion}. Eso lo vio medio grupo.',
@@ -102,10 +105,10 @@ const es: Record<string, string | string[]> = {
   // Short formal version shown under each clue.
   'formal.inRegion': '{p} ∈ {regionName}',
   'formal.notInRegion': '{p} ∉ {regionName}',
-  'formal.on': '{p} en {thingName}',
-  'formal.notOn': '{p} no en {thingName}',
-  'formal.beside': '{p} al lado de {thingName} (misma zona)',
-  'formal.notBeside': '{p} no al lado de {thingName}',
+  'formal.on': '{p} → {onThing}',
+  'formal.notOn': '{p} → no {onThing}',
+  'formal.beside': '{p} → al lado {deThing} (misma zona)',
+  'formal.notBeside': '{p} → no al lado {deThing}',
   'formal.row': '{p} → fila {n}',
   'formal.col': '{p} → columna {n}',
   'formal.sameRegion': '{a} = zona de {b}',
