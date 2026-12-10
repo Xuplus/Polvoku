@@ -1,0 +1,193 @@
+# Polvoku 🔥
+
+Puzzle de lógica estilo *Murdoku*, pero sin muertos: anoche alguien del grupo se lio
+con alguien de fuera y toca averiguar **quién** y **dónde**.
+
+- 40 casos verificados (fácil → experto), día y noche, en El Nuevos, el gym, el
+  restaurante, Zooco/Fomo/Vibra, las plazas, Pam's y las calles del pueblo.
+- Fichas de personajes con reglas permanentes (Daero, Chechu + Tokyo, Antón…).
+- Alberto, legendario: sale muy pocas veces. Si lo ves, haz captura.
+- "El Chivato": pistas paso a paso que explican el razonamiento.
+- Editor de casos en `#/editor` (o `/editor/`) y casos compartibles por enlace.
+- PWA instalable, funciona 100 % offline. Sin servidor, sin CDNs.
+
+## Cómo se juega
+
+- El plano es una cuadrícula N×N dividida en zonas. Hay N personas: la **víctima** y N−1 amigos.
+- Cada fila y cada columna tiene exactamente una persona.
+- Los objetos **bloqueantes** (barra, nevera, máquina de gym, fuente…) y los compañeros (Tokyo 🐕) no dejan poner a nadie en su casilla. Los **ocupables** (sofá, silla, banco, taburete…) sí.
+- "Al lado de X" = casilla pegada (arriba/abajo/izquierda/derecha) **y en la misma zona**. "En X" = en una casilla con X.
+- "Encima/debajo" hablan de filas; "izquierda/derecha", de columnas. "Justo encima" = exactamente una fila más arriba.
+- El culpable es **el único amigo que comparte zona con la víctima**. Esa regla vale para deducir.
+- Las reglas de las Fichas valen siempre, aunque no aparezcan como pista.
+- Cuando el plano esté completo: **¡Pillado!** y señala al culpable.
+
+Controles: toca una casilla para colocar a alguien; mantén pulsado para marcar ✕.
+En el selector también hay notas a lápiz.
+
+## Desarrollo
+
+Requisitos: Node 22+.
+
+```bash
+npm install
+npm run dev          # http://localhost:5173
+npm test             # motor + validación de los 40 casos
+npm run typecheck
+npm run build        # genera dist/
+npm run preview      # sirve dist/ para probar el build y el modo offline
+```
+
+## Editar el grupo desde el móvil (theme/*.json)
+
+Toda la config vive en `theme/`. Es el **único** sitio donde aparecen nombres reales:
+los casos solo guardan ids (`"chechu"`), así que si cambias un nombre o un emoji,
+se actualiza en todos los casos automáticamente.
+
+Desde GitHub en el móvil: abre el fichero → ✏️ → edita → *Commit changes*.
+El workflow pasa los tests y, si todo está bien, publica la nueva versión.
+
+### `theme/cast.json` (amigos) y `theme/victims.json` (víctimas)
+
+```jsonc
+{
+  "id": "chechu",            // minúsculas, sin espacios. NO lo cambies si ya hay casos que lo usan
+  "name": "Chechu",          // nombre visible
+  "emoji": "🐾",
+  "rarity": "normal",        // o "legendary" (Alberto)
+  "rules": [ ... ],          // reglas personales (opcional)
+  "lore": ["..."]            // datos reales para chistes (opcional; el juego solo usa lo que pongas aquí)
+}
+```
+
+Las víctimas tienen el mismo formato pero no pueden tener reglas.
+
+### Reglas personales
+
+Cada regla puede llevar `when` para aplicarse solo de día o de noche, y `text` con la frase
+graciosa de la Ficha. Tipos disponibles:
+
+| Tipo | Campos | Significado |
+| --- | --- | --- |
+| `alwaysInType` | `locationType` | Siempre en un sitio de ese tipo (`local`, `gym`, `restaurant`, `nightclub`, `plaza`, `bar`, `street`, `park`) |
+| `alwaysIn` | `location` | Siempre en ese sitio (id de `locations.json`) |
+| `neverIn` | `location` | Nunca en ese sitio |
+| `sameRegionAs` | `companion` o `person` | Siempre en la misma zona que el compañero/persona |
+| `regionContainsCategory` | `category` | Siempre en una zona que tenga un objeto de esa categoría (`tech`, `asiento`…) |
+| `alwaysOn` | `object` / `category` | Siempre encima de ese objeto |
+| `alwaysBeside` | `object` / `category` / `companion` | Siempre al lado |
+| `neverBeside` | `object` / `category` / `companion` / `person` | Nunca al lado |
+| `neverSameRegionAs` | `person` | Nunca en la misma zona que esa persona |
+
+Ejemplo (Daero):
+
+```json
+"rules": [
+  { "type": "alwaysInType", "locationType": "nightclub", "when": { "time": "noche" }, "text": { "es": "De día en el gym, de noche en la discoteca." } },
+  { "type": "alwaysInType", "locationType": "gym", "when": { "time": "dia" } }
+]
+```
+
+⚠️ Cambiar reglas puede invalidar casos ya publicados (p. ej. si Morci pasa a "nunca en Pam's"
+y había un caso con Morci en Pam's). Los tests lo detectan y el despliegue se para.
+Arréglalo regenerando (ver abajo).
+
+### `theme/companions.json`
+
+Compañeros que ocupan una casilla (nadie puede ponerse ahí). Con `owner`, el generador lo coloca
+siempre que sale su dueño.
+
+### `theme/locations.json`
+
+```jsonc
+{
+  "id": "pams", "name": "Pam's", "type": "bar", "emoji": "🍻",
+  "times": ["dia", "noche"],          // cuándo puede salir
+  "def": { "es": "Pam's" },           // cómo se nombra en frases ("en Pam's", "la Plaza Mayor"…)
+  "zones": [                           // para casos a escala local (zonas dentro del sitio)
+    { "id": "barra", "name": { "es": "barra" }, "g": "f", "objects": ["barra", "taburete"] }
+  ],
+  "objects": ["barra", "taburete"]     // objetos típicos cuando todo el sitio es una zona (escala pueblo)
+}
+```
+
+`g` es el género gramatical del nombre de la zona (`m`, `f`, `mp`, `fp`) para poner bien
+"el/la/los/las". Las discotecas (`nightclub`) solo pueden tener `"times": ["noche"]`.
+
+### `theme/objects.json`
+
+Tipos de objeto (`occupiable: true/false`), sus categorías y los tamaños que usa el generador.
+`on` permite cambiar la frase de "estar en", p. ej. `"bajo {x}"` para la bola de discoteca.
+
+## Casos: validar y regenerar
+
+```bash
+npm run validate                       # comprueba todo con la config ACTUAL
+npm run generate                       # regenera los 40 casos (reproducible: misma config → mismos casos)
+npm run generate -- --only-invalid     # solo rehace los casos que la config haya roto
+npm run generate -- --only p07         # rehace un caso
+npm run generate -- --seed 2024        # cambia la semilla global
+```
+
+El generador trabaja "solución primero": monta el plano, coloca a todos cumpliendo las reglas,
+enumera todas las pistas verdaderas, añade pistas hasta que la solución es única, poda las
+sobrantes y puntúa la dificultad con el solver lógico. El reparto de apariciones y culpables
+queda en `puzzles/distribution.md`.
+
+Sin ordenador: en GitHub → *Actions* → **Regenerar casos** → *Run workflow*. Rehace los casos
+inválidos y hace commit en la rama elegida.
+
+El test de CI falla si algún caso tiene ≠1 solución o ≠1 culpable, una pista falsa, viola una
+regla personal actual, tiene más de una discoteca, o se rompen los límites de Alberto.
+
+Los títulos e intros de cada caso están en `scripts/plan.ts`. Placeholders: `{victim}`,
+`{name:id}`, `{loc:id}`.
+
+## Editor
+
+`#/editor` (o `/editor/`): elige hora, escala y sitios, pinta zonas, pon objetos (arrastra para
+hacerlos grandes) y compañeros, elige víctima y amigos, añade pistas con formularios. El panel en
+vivo dice cuántas soluciones hay, qué casillas siguen dudosas, el culpable si ya se sabe y
+sugiere pistas que recortan soluciones. Las reglas personales se aplican solas. Botones para
+probar, exportar/importar JSON y compartir enlace. Los borradores se guardan en el navegador.
+
+Para añadir un caso del editor al juego: exporta el JSON, guárdalo como `puzzles/pNN.json`,
+añádelo a `puzzles/index.json` y pasa `npm run validate`.
+
+## Progreso
+
+Se guarda en `localStorage` con claves `polvoku:v1:*` (no choca con otros juegos del mismo
+dominio). En Ajustes puedes exportar/importar el progreso como JSON.
+
+## Despliegue
+
+### GitHub Pages (ahora)
+
+1. En el repo: *Settings → Pages → Build and deployment → Source: GitHub Actions*.
+2. Haz push a `main`. El workflow `.github/workflows/deploy.yml` instala, pasa tests, construye y publica.
+3. Queda en `https://<usuario>.github.io/Polvoku/`.
+
+### Mover a otro host o sub-ruta (p. ej. `elnuevos.es/polvoku/`)
+
+Todo usa rutas relativas (`base: './'`) y hash routing, así que **el build no cambia**:
+
+```bash
+npm run build
+# sube el CONTENIDO de dist/ a la carpeta que quieras, p. ej. elnuevos.es/polvoku/
+```
+
+- El service worker se registra con scope de su carpeta: no toca a los otros juegos del dominio.
+- Sus cachés llevan prefijo `polvoku-` y el progreso usa `polvoku:v1:*`, así que no hay choques.
+- Si cambias de dominio, el progreso no viaja solo: exporta en el viejo e importa en el nuevo (Ajustes).
+- El servidor solo tiene que servir ficheros estáticos. Para `/editor` sin barra final, la mayoría
+  de servidores redirigen a `/editor/` solos.
+
+### Android (más adelante)
+
+El manifest ya está listo para envolverlo como TWA con Bubblewrap
+(`npx @bubblewrap/cli init --manifest https://elnuevos.es/polvoku/manifest.webmanifest`).
+Hará falta publicar `/.well-known/assetlinks.json` en la raíz del dominio.
+
+## Licencia y contenido
+
+Todos los casos, textos y arte son originales. Los nombres son apodos del grupo de amigos.

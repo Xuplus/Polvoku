@@ -1,0 +1,6 @@
+[
+  { "id": "wifi", "name": "La Wifi", "emoji": "💃", "rarity": "normal", "rules": [], "lore": [] },
+  { "id": "cuca", "name": "La Cuca", "emoji": "💁‍♀️", "rarity": "normal", "rules": [], "lore": [] },
+  { "id": "xoxa", "name": "La Xoxa", "emoji": "🙋‍♀️", "rarity": "normal", "rules": [], "lore": [] },
+  { "id": "granjera", "name": "La Granjera", "emoji": "🤷‍♀️", "rarity": "normal", "rules": [], "lore": [] }
+]

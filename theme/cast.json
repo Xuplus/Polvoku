@@ -1,0 +1,73 @@
+[
+  {
+    "id": "daero",
+    "name": "Daero",
+    "emoji": "💪",
+    "rarity": "normal",
+    "rules": [
+      {
+        "type": "alwaysInType",
+        "locationType": "nightclub",
+        "when": { "time": "noche" },
+        "text": { "es": "De día en el gym, de noche en la discoteca. Daero no conoce otro hábitat." }
+      },
+      {
+        "type": "alwaysInType",
+        "locationType": "gym",
+        "when": { "time": "dia" },
+        "text": { "es": "De día en el gym, de noche en la discoteca. Daero no conoce otro hábitat." }
+      }
+    ],
+    "lore": ["De día en el gym, de noche en la discoteca."]
+  },
+  {
+    "id": "chechu",
+    "name": "Chechu",
+    "emoji": "🐾",
+    "rarity": "normal",
+    "rules": [
+      {
+        "type": "sameRegionAs",
+        "companion": "tokyo",
+        "text": { "es": "Chechu no va a ningún sitio sin Tokyo 🐕" }
+      }
+    ],
+    "lore": ["Tiene un perro, Tokyo, y van juntos a todas partes."]
+  },
+  { "id": "morci", "name": "Morci", "emoji": "🦊", "rarity": "normal", "rules": [], "lore": [] },
+  { "id": "frank", "name": "FranK", "emoji": "🐸", "rarity": "normal", "rules": [], "lore": [] },
+  { "id": "xoxe", "name": "Xoxe", "emoji": "🦉", "rarity": "normal", "rules": [], "lore": [] },
+  {
+    "id": "anton",
+    "name": "Antón",
+    "emoji": "💻",
+    "rarity": "normal",
+    "rules": [
+      {
+        "type": "regionContainsCategory",
+        "category": "tech",
+        "text": { "es": "Antón siempre está donde haya un ordenador. O algo con pantalla." }
+      }
+    ],
+    "lore": ["Siempre está donde haya una pantalla."]
+  },
+  { "id": "jayc", "name": "JayC", "emoji": "🐼", "rarity": "normal", "rules": [], "lore": [] },
+  { "id": "carmen", "name": "Carmen", "emoji": "🦁", "rarity": "normal", "rules": [], "lore": [] },
+  { "id": "lucia", "name": "Lucía", "emoji": "🐯", "rarity": "normal", "rules": [], "lore": [] },
+  { "id": "angela", "name": "Ángela", "emoji": "🐨", "rarity": "normal", "rules": [], "lore": [] },
+  {
+    "id": "alberto",
+    "name": "Alberto",
+    "emoji": "🦄",
+    "rarity": "legendary",
+    "rules": [],
+    "lore": ["Casi nunca aparece cuando quedamos. Verlo es un acontecimiento."]
+  },
+  { "id": "denis", "name": "Denís", "emoji": "🐧", "rarity": "normal", "rules": [], "lore": [] },
+  { "id": "pinchi", "name": "Pinchi", "emoji": "🐙", "rarity": "normal", "rules": [], "lore": [] },
+  { "id": "david", "name": "David", "emoji": "🐝", "rarity": "normal", "rules": [], "lore": [] },
+  { "id": "disi", "name": "Disí", "emoji": "🦩", "rarity": "normal", "rules": [], "lore": [] },
+  { "id": "jotabelmon", "name": "JotaBelmon", "emoji": "🦖", "rarity": "normal", "rules": [], "lore": [] },
+  { "id": "eljavier", "name": "El Javier", "emoji": "🦦", "rarity": "normal", "rules": [], "lore": [] },
+  { "id": "primo", "name": "Primo", "emoji": "🦔", "rarity": "normal", "rules": [], "lore": [] }
+]

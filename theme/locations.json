@@ -1,0 +1,205 @@
+[
+  {
+    "id": "elnuevos",
+    "name": "El Nuevos",
+    "aka": ["el Local", "el Cuartelillo"],
+    "type": "local",
+    "emoji": "🏠",
+    "times": ["dia", "noche"],
+    "def": { "es": "El Nuevos" },
+    "zones": [
+      { "id": "cocina", "name": { "es": "cocina" }, "g": "f", "objects": ["nevera", "fogon", "mesa", "silla", "taburete"] },
+      { "id": "bano", "name": { "es": "baño" }, "g": "m", "objects": ["vater", "lavabo"] },
+      { "id": "barra", "name": { "es": "barra" }, "g": "f", "objects": ["barra", "taburete", "barril", "nevera"] },
+      { "id": "salon", "name": { "es": "salón principal" }, "g": "m", "objects": ["sofa", "tv", "consola", "portatil", "mesa", "silla", "altavoz", "bola_disco", "dardos"] }
+    ],
+    "objects": ["sofa", "tv", "consola", "nevera", "barra", "altavoz", "taburete"]
+  },
+  {
+    "id": "gym",
+    "name": "Gimnasio",
+    "type": "gym",
+    "emoji": "🏋️",
+    "times": ["dia"],
+    "def": { "es": "el gimnasio" },
+    "zones": [
+      { "id": "maquinas", "name": { "es": "sala de máquinas" }, "g": "f", "objects": ["maquina", "cinta", "banco_pesas", "tv"] },
+      { "id": "vestuarios", "name": { "es": "vestuarios" }, "g": "mp", "objects": ["ducha", "taquilla", "banco", "lavabo"] },
+      { "id": "recepcion", "name": { "es": "recepción" }, "g": "f", "objects": ["mostrador", "ordenador", "silla", "planta"] },
+      { "id": "spinning", "name": { "es": "sala de spinning" }, "g": "f", "objects": ["bici", "altavoz", "esterilla"] }
+    ],
+    "objects": ["maquina", "cinta", "banco_pesas", "mostrador", "ordenador", "tv"]
+  },
+  {
+    "id": "restaurante",
+    "name": "Restaurante",
+    "type": "restaurant",
+    "emoji": "🍝",
+    "times": ["dia", "noche"],
+    "def": { "es": "el restaurante" },
+    "zones": [
+      { "id": "comedor", "name": { "es": "comedor" }, "g": "m", "objects": ["mesa", "silla", "tv", "planta"] },
+      { "id": "cocina", "name": { "es": "cocina" }, "g": "f", "objects": ["fogon", "nevera", "mesa"] },
+      { "id": "terraza", "name": { "es": "terraza" }, "g": "f", "objects": ["sombrilla", "mesa", "silla", "planta"] },
+      { "id": "banos", "name": { "es": "baños" }, "g": "mp", "objects": ["vater", "lavabo"] },
+      { "id": "barra", "name": { "es": "barra" }, "g": "f", "objects": ["barra", "taburete", "tv"] }
+    ],
+    "objects": ["mesa", "silla", "sombrilla", "tv", "planta"]
+  },
+  {
+    "id": "zooco",
+    "name": "Zooco",
+    "type": "nightclub",
+    "emoji": "🪩",
+    "times": ["noche"],
+    "zones": [
+      { "id": "pista", "name": { "es": "pista" }, "g": "f", "objects": ["bola_disco", "altavoz", "cabina_dj"] },
+      { "id": "barra", "name": { "es": "barra" }, "g": "f", "objects": ["barra", "taburete", "nevera"] },
+      { "id": "banos", "name": { "es": "baños" }, "g": "mp", "objects": ["vater", "lavabo"] },
+      { "id": "reservado", "name": { "es": "reservado" }, "g": "m", "objects": ["sofa", "mesa", "tv"] },
+      { "id": "photocall", "name": { "es": "zona del photocall" }, "g": "f", "objects": ["photocall", "planta"] },
+      { "id": "terraza", "name": { "es": "terraza de fumadores" }, "g": "f", "objects": ["banco", "planta", "mesa"] }
+    ],
+    "objects": ["bola_disco", "altavoz", "cabina_dj", "barra", "sofa", "photocall"]
+  },
+  {
+    "id": "fomo",
+    "name": "Fomo",
+    "type": "nightclub",
+    "emoji": "🎶",
+    "times": ["noche"],
+    "zones": [
+      { "id": "pista", "name": { "es": "pista" }, "g": "f", "objects": ["bola_disco", "altavoz", "cabina_dj"] },
+      { "id": "barra", "name": { "es": "barra" }, "g": "f", "objects": ["barra", "taburete", "barril"] },
+      { "id": "banos", "name": { "es": "baños" }, "g": "mp", "objects": ["vater", "lavabo"] },
+      { "id": "reservado", "name": { "es": "reservado" }, "g": "m", "objects": ["sofa", "mesa"] },
+      { "id": "guardarropa", "name": { "es": "guardarropa" }, "g": "m", "objects": ["mostrador", "taquilla"] },
+      { "id": "terraza", "name": { "es": "terraza de fumadores" }, "g": "f", "objects": ["banco", "planta"] }
+    ],
+    "objects": ["bola_disco", "altavoz", "cabina_dj", "barra", "sofa", "taburete"]
+  },
+  {
+    "id": "vibra",
+    "name": "Vibra",
+    "type": "nightclub",
+    "emoji": "⚡",
+    "times": ["noche"],
+    "zones": [
+      { "id": "pista", "name": { "es": "pista" }, "g": "f", "objects": ["bola_disco", "altavoz", "cabina_dj"] },
+      { "id": "barra", "name": { "es": "barra" }, "g": "f", "objects": ["barra", "taburete", "nevera"] },
+      { "id": "banos", "name": { "es": "baños" }, "g": "mp", "objects": ["vater", "lavabo"] },
+      { "id": "reservado", "name": { "es": "reservado" }, "g": "m", "objects": ["sofa", "mesa", "bola_disco"] },
+      { "id": "photocall", "name": { "es": "zona del photocall" }, "g": "f", "objects": ["photocall", "altavoz"] },
+      { "id": "terraza", "name": { "es": "terraza de fumadores" }, "g": "f", "objects": ["banco", "mesa"] }
+    ],
+    "objects": ["bola_disco", "altavoz", "cabina_dj", "barra", "sofa", "photocall"]
+  },
+  {
+    "id": "plazamayor",
+    "name": "Plaza Mayor",
+    "type": "plaza",
+    "emoji": "🏛️",
+    "times": ["dia", "noche"],
+    "def": { "es": "la Plaza Mayor" },
+    "zones": [
+      { "id": "centro", "name": { "es": "centro de la plaza" }, "g": "m", "objects": ["estatua", "banco", "farola"] },
+      { "id": "soportales", "name": { "es": "soportales" }, "g": "mp", "objects": ["banco", "farola", "cajero"] },
+      { "id": "terraza", "name": { "es": "terraza del bar" }, "g": "f", "objects": ["sombrilla", "mesa", "silla"] },
+      { "id": "fuente", "name": { "es": "zona de la fuente" }, "g": "f", "objects": ["fuente", "banco", "arbol"] }
+    ],
+    "objects": ["banco", "estatua", "farola", "sombrilla", "mesa", "silla"]
+  },
+  {
+    "id": "plazazapatero",
+    "name": "Plaza Zapatero",
+    "type": "plaza",
+    "emoji": "⛲",
+    "times": ["dia", "noche"],
+    "def": { "es": "la Plaza Zapatero" },
+    "zones": [
+      { "id": "centro", "name": { "es": "centro de la plaza" }, "g": "m", "objects": ["fuente", "banco", "farola"] },
+      { "id": "jardin", "name": { "es": "jardín" }, "g": "m", "objects": ["arbol", "banco", "planta"] },
+      { "id": "quiosco", "name": { "es": "zona del quiosco" }, "g": "f", "objects": ["quiosco", "banco", "farola"] }
+    ],
+    "objects": ["fuente", "banco", "farola", "arbol"]
+  },
+  {
+    "id": "plazacastelar",
+    "name": "Plaza Castelar",
+    "type": "plaza",
+    "emoji": "🌳",
+    "times": ["dia", "noche"],
+    "def": { "es": "la Plaza Castelar" },
+    "zones": [
+      { "id": "centro", "name": { "es": "centro de la plaza" }, "g": "m", "objects": ["estatua", "banco", "farola"] },
+      { "id": "arboleda", "name": { "es": "arboleda" }, "g": "f", "objects": ["arbol", "banco"] },
+      { "id": "esquina", "name": { "es": "esquina del cajero" }, "g": "f", "objects": ["cajero", "farola", "moto"] }
+    ],
+    "objects": ["arbol", "banco", "estatua", "farola", "moto"]
+  },
+  {
+    "id": "pams",
+    "name": "Pam's",
+    "type": "bar",
+    "emoji": "🍻",
+    "times": ["dia", "noche"],
+    "def": { "es": "Pam's" },
+    "zones": [
+      { "id": "barra", "name": { "es": "barra" }, "g": "f", "objects": ["barra", "taburete", "tragaperras", "tv"] },
+      { "id": "mesas", "name": { "es": "mesas" }, "g": "fp", "objects": ["mesa", "silla", "tv", "dardos"] },
+      { "id": "bano", "name": { "es": "baño" }, "g": "m", "objects": ["vater", "lavabo"] },
+      { "id": "puerta", "name": { "es": "puerta" }, "g": "f", "objects": ["banco", "farola", "planta"] }
+    ],
+    "objects": ["barra", "taburete", "tv", "mesa", "silla", "tragaperras"]
+  },
+  {
+    "id": "callemayor",
+    "name": "Calle Mayor",
+    "type": "street",
+    "emoji": "🛣️",
+    "times": ["dia", "noche"],
+    "def": { "es": "la Calle Mayor" },
+    "zones": [],
+    "objects": ["farola", "contenedor", "coche", "moto", "cajero", "banco"]
+  },
+  {
+    "id": "calleancha",
+    "name": "Calle Ancha",
+    "type": "street",
+    "emoji": "🚦",
+    "times": ["dia", "noche"],
+    "def": { "es": "la Calle Ancha" },
+    "zones": [],
+    "objects": ["farola", "coche", "moto", "contenedor"]
+  },
+  {
+    "id": "callejon",
+    "name": "Callejón",
+    "type": "street",
+    "emoji": "🌒",
+    "times": ["dia", "noche"],
+    "def": { "es": "el callejón" },
+    "zones": [],
+    "objects": ["contenedor", "farola", "moto"]
+  },
+  {
+    "id": "aparcamiento",
+    "name": "Aparcamiento",
+    "type": "street",
+    "emoji": "🅿️",
+    "times": ["dia", "noche"],
+    "def": { "es": "el aparcamiento" },
+    "zones": [],
+    "objects": ["coche", "moto", "farola"]
+  },
+  {
+    "id": "parque",
+    "name": "Parque",
+    "type": "park",
+    "emoji": "🌲",
+    "times": ["dia", "noche"],
+    "def": { "es": "el parque" },
+    "zones": [],
+    "objects": ["banco", "arbol", "tobogan", "fuente", "farola"]
+  }
+]
