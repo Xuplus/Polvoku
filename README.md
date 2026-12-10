@@ -145,11 +145,28 @@ Los títulos e intros de cada caso están en `scripts/plan.ts`. Placeholders: `{
 
 ## Editor
 
-`#/editor` (o `/editor/`): elige hora, escala y sitios, pinta zonas, pon objetos (arrastra para
-hacerlos grandes) y compañeros, elige víctima y amigos, añade pistas con formularios. El panel en
-vivo dice cuántas soluciones hay, qué casillas siguen dudosas, el culpable si ya se sabe y
-sugiere pistas que recortan soluciones. Las reglas personales se aplican solas. Botones para
-probar, exportar/importar JSON y compartir enlace. Los borradores se guardan en el navegador.
+`#/editor` (o `/editor/`). Pestañas:
+
+- **Caso**: título, intro (admite `{victim}`, `{name:id}`, `{loc:id}`), ocasión, día/noche, tamaño
+  (4–9), escala (dentro de un sitio / por el pueblo) y sitios. Los que no abren a esa hora salen
+  apagados.
+- **Zonas**: elige una zona y pinta casillas tocando o arrastrando.
+- **Cosas**: elige un objeto (primero los típicos del sitio; ⛔ = bloquea) o un compañero y toca una
+  casilla. Toca un objeto puesto para moverlo o cambiarle el tamaño con los botones.
+- **Gente**: víctima y amigos (los compañeros siguen a su dueño solos), sus reglas personales, y la
+  *solución prevista* opcional: elige a alguien y toca su casilla, o «Rellenar con una solución
+  posible».
+- **Pistas**: lista con su frase y su forma formal, formulario para añadir, sugerencias (pistas
+  verdaderas que descartan más soluciones rivales) y **Autocompletar pistas**, que añade pistas
+  hasta dejar una sola solución y quita las que sobran (respeta las que hayas puesto tú).
+
+El panel de estado se recalcula solo en un worker: número de soluciones (hasta 400), culpable si ya
+está decidido, dificultad según el Chivato, si tu solución prevista cumple todo, avisos (reglas
+imposibles, más de una discoteca, zonas partidas…) y «Marcar casillas dudosas».
+
+Menú ☰: Probar, copiar enlace para jugar (`#/p/<código>`), exportar/importar JSON, caso nuevo,
+borradores (se guardan solos en `polvoku:v1:editor:*`) y abrir un caso publicado para retocarlo.
+Deshacer/rehacer arriba.
 
 Para añadir un caso del editor al juego: exporta el JSON, guárdalo como `puzzles/pNN.json`,
 añádelo a `puzzles/index.json` y pasa `npm run validate`.

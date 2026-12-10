@@ -30,6 +30,8 @@ interface Props {
   editor?: boolean;
   /** Extra per-cell overlay colour (editor ambiguity view). */
   cellTint?: Map<number, string>;
+  /** Drag-to-paint (editor): called for every cell the pointer goes over while pressed. */
+  onPaint?: (cell: number) => void;
 }
 
 /** Greedy colouring so neighbouring regions never share a colour. */
@@ -85,6 +87,25 @@ export function Grid(props: Props) {
   const palette = night ? NIGHT_PALETTE : DAY_PALETTE;
   const colors = useMemo(() => regionColors(m), [m]);
   const press = usePress(props.onTap, props.onLongPress);
+  const painting = useRef(false);
+  const onPaint = props.onPaint;
+  const paintAt = (e: PointerEvent) => {
+    const el = document.elementFromPoint(e.clientX, e.clientY) as SVGElement | null;
+    const c = el?.getAttribute('data-cell');
+    if (c !== null && c !== undefined) onPaint?.(Number(c));
+  };
+  const paintHandlers = onPaint
+    ? {
+        onPointerDown: (e: PointerEvent) => {
+          painting.current = true;
+          paintAt(e);
+        },
+        onPointerMove: (e: PointerEvent) => painting.current && paintAt(e),
+        onPointerUp: () => (painting.current = false),
+        onPointerLeave: () => (painting.current = false),
+        onPointerCancel: () => (painting.current = false),
+      }
+    : {};
   const N = m.N;
   const W = M + N * S + 4;
   const xy = (cell: number) => [colOf(N, cell) * S, rowOf(N, cell) * S] as const;
@@ -132,11 +153,12 @@ export function Grid(props: Props) {
 
   return (
     <svg
-      class={`grid ${night ? 'grid-night' : 'grid-day'}`}
+      class={`grid ${night ? 'grid-night' : 'grid-day'} ${onPaint ? 'grid-paint' : ''}`}
       viewBox={`0 0 ${W} ${W}`}
       role="grid"
       aria-label="Plano"
       onContextMenu={(e) => e.preventDefault()}
+      {...paintHandlers}
     >
       <defs>
         <pattern id="hatch" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
@@ -262,8 +284,7 @@ export function Grid(props: Props) {
           return <rect x={x + 4} y={y + 4} width={S - 8} height={S - 8} rx="10" class="hl-place" />;
         })()}
         {/* people */}
-        {!editor &&
-          [...occupant].map(([c, id]) => {
+        {[...occupant].map(([c, id]) => {
             const [x, y] = xy(c);
             const ch = theme.characters.get(id);
             const isVictim = id === m.puzzle.victim;
@@ -301,7 +322,8 @@ export function Grid(props: Props) {
               class="hit"
               role="gridcell"
               aria-label={cellLabel(N, c)}
-              {...press(c)}
+              data-cell={c}
+              {...(onPaint ? {} : press(c))}
             />
           );
         })}
