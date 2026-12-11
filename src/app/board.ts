@@ -41,6 +41,15 @@ export function toggleMark(board: BoardState, cell: number): BoardState {
   return { ...board, marks };
 }
 
+/** Sets or clears ✕ on one empty cell (used while dragging across cells). */
+export function setMark(board: BoardState, cell: number, on: boolean): BoardState {
+  if (personAt(board, cell) || !!board.marks[cell] === on) return board;
+  const marks = { ...board.marks };
+  if (on) marks[cell] = true;
+  else delete marks[cell];
+  return { ...board, marks };
+}
+
 export function setMarks(board: BoardState, cells: number[]): BoardState {
   const marks = { ...board.marks };
   for (const c of cells) if (!personAt(board, c)) marks[c] = true;
@@ -87,5 +96,15 @@ export function wrongCells(model: Model, board: BoardState, solution: ArrayLike<
     const c = board.placements[id];
     if (c !== undefined && c !== solution[i]) out.add(c);
   });
+  return out;
+}
+
+/** Cells whose occupants break "one person per row and column". */
+export function conflictCells(model: Model, board: BoardState): Set<number> {
+  const out = new Set<number>();
+  const cells = Object.values(board.placements);
+  for (const a of cells)
+    for (const b of cells)
+      if (a !== b && (Math.floor(a / model.N) === Math.floor(b / model.N) || a % model.N === b % model.N)) out.add(a);
   return out;
 }

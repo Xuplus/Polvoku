@@ -1,0 +1,86 @@
+import type { Model } from '../../engine/model';
+import { activeRules } from '../../engine/rules';
+import { clueFormal, clueText, ruleFormal } from '../../engine/text';
+import { t } from '../../i18n';
+import type { BoardState } from '../../storage/progress';
+import { Icon } from '../ui/icons';
+
+export type FocusKey = `c${number}` | `r${string}:${number}`;
+
+interface Props {
+  model: Model;
+  board: BoardState;
+  showFormal: boolean;
+  expanded: boolean;
+  focusKey: FocusKey | null;
+  onToggleExpanded: () => void;
+  onToggleStruck: (clue: number) => void;
+  onFocus: (key: FocusKey) => void;
+}
+
+/**
+ * Clues as a checklist: the numbered circle ticks a clue off, tapping the text lights up
+ * what it talks about on the board. Below, the fichas rules that apply in this case.
+ */
+export function CluePanel({ model: m, board, showFormal, expanded, focusKey, onToggleExpanded, onToggleStruck, onFocus }: Props) {
+  const theme = m.theme;
+  const clues = m.puzzle.clues;
+  const done = board.struck.length;
+  const rules = m.people.flatMap((id) => activeRules(theme, id, m.time).map(({ rule, index }) => ({ id, rule, index })));
+  return (
+    <section class={`clue-panel ${expanded ? 'is-expanded' : ''}`} aria-label={t('play.clues')}>
+      <button class="clue-head" onClick={onToggleExpanded} aria-expanded={expanded}>
+        <span class="clue-head-title">{t('play.clues')}</span>
+        <span class="clue-count">{t('play.cluesDone', { n: done, total: clues.length })}</span>
+        <Icon name={expanded ? 'chevronDown' : 'chevronUp'} size={20} class="clue-chevron" />
+      </button>
+      <div class="clue-scroll">
+        <ul class="clue-list">
+          {clues.map((c, i) => {
+            const struck = board.struck.includes(i);
+            const key: FocusKey = `c${i}`;
+            return (
+              <li key={i} class={`clue ${struck ? 'is-done' : ''} ${focusKey === key ? 'is-focus' : ''}`}>
+                <button
+                  class="clue-check"
+                  aria-pressed={struck}
+                  aria-label={t(struck ? 'play.clueUndone' : 'play.clueDone', { n: i + 1 })}
+                  onClick={() => onToggleStruck(i)}
+                >
+                  {struck ? <Icon name="check" size={16} stroke={3} /> : i + 1}
+                </button>
+                <button class="clue-body" onClick={() => onFocus(key)}>
+                  <span class="clue-text">{clueText(theme, m.puzzle, c, i)}</span>
+                  {showFormal && <span class="clue-formal">{clueFormal(theme, m.puzzle, c)}</span>}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+        {rules.length > 0 && (
+          <>
+            <h3 class="clue-sub">{t('play.houseRules')}</h3>
+            <ul class="clue-list">
+              {rules.map(({ id, rule, index }) => {
+                const key: FocusKey = `r${id}:${index}`;
+                return (
+                  <li key={key} class={`clue clue-rule ${focusKey === key ? 'is-focus' : ''}`}>
+                    <span class="clue-avatar emoji" aria-hidden="true">{theme.characters.get(id)?.emoji}</span>
+                    <button class="clue-body" onClick={() => onFocus(key)}>
+                      <span class="clue-text">
+                        <b>{theme.characters.get(id)?.name}</b> · {ruleFormal(theme, rule)}
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </>
+        )}
+        <p class="clue-foot">
+          <Icon name="info" size={16} /> {t('accuse.help')}
+        </p>
+      </div>
+    </section>
+  );
+}

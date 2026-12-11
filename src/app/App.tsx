@@ -1,5 +1,5 @@
 import type { ComponentType } from 'preact';
-import { useEffect, useMemo, useState } from 'preact/hooks';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { defaultTheme } from '../engine/defaultTheme';
 import { compile } from '../engine/constraints';
 import { buildModel } from '../engine/model';
@@ -11,7 +11,11 @@ import { hash, setLang, t } from '../i18n';
 import { saveSettings, loadSettings, type Settings as SettingsT } from '../storage/progress';
 import { AppContext } from './context';
 import { loadPuzzle } from './data';
-import { useRoute } from './router';
+import { isRootRoute, navigate, useRoute } from './router';
+import { useAlerts } from './components/Modal';
+import { TabBar } from './components/Screen';
+import { setHapticsEnabled } from './ui/haptics';
+import { needsOnboarding, Onboarding, onOnboardingReset } from './ui/Onboarding';
 import { onUpdateAvailable } from './sw';
 import { Achievements } from './screens/Achievements';
 import { Fichas } from './screens/Fichas';
@@ -26,8 +30,8 @@ function PuzzleRoute({ id }: { id: string }) {
     setState({});
     loadPuzzle(id).then((puzzle) => setState({ puzzle }));
   }, [id]);
-  if (state.puzzle === undefined) return <div class="screen center pad">{t('play.loading')}</div>;
-  if (state.puzzle === null) return <div class="screen center pad">{t('play.notFound')} <a href="#/">{t('nav.home')}</a></div>;
+  if (state.puzzle === undefined) return <div class="screen screen-message" />;
+  if (state.puzzle === null) return <Message text={t('play.notFound')} />;
   return <Play key={id} puzzle={state.puzzle} puzzleKey={id} />;
 }
 
@@ -46,7 +50,7 @@ function CustomRoute({ code }: { code: string }) {
       return { error: t('play.badCode') };
     }
   }, [code]);
-  if ('error' in result) return <div class="screen center pad">{result.error} <a href="#/">{t('nav.home')}</a></div>;
+  if ('error' in result) return <Message text={result.error!} />;
   return <Play key={code} puzzle={result.puzzle!} puzzleKey={`custom-${hash(code).toString(36)}`} isCustom warning={result.warning} />;
 }
 
@@ -55,26 +59,52 @@ function EditorRoute() {
   useEffect(() => {
     import('../editor/Editor').then((m) => setComp(() => m.Editor));
   }, []);
-  return Comp ? <Comp /> : <div class="screen center pad">{t('play.loading')}</div>;
+  return Comp ? <Comp /> : <div class="screen screen-message" />;
 }
+
+function Message({ text }: { text: string }) {
+  return (
+    <div class="screen screen-message">
+      <p>{text}</p>
+      <button class="btn" onClick={() => navigate('', { replace: true })}>{t('nav.home')}</button>
+    </div>
+  );
+}
+
+const depth = (route: string[]) => (isRootRoute(route) ? 0 : 1);
 
 export function App() {
   const route = useRoute();
   const [settings, setSettingsState] = useState<SettingsT>(loadSettings);
-  const [toastMsg, setToastMsg] = useState<string | null>(null);
+  const [toastMsg, setToastMsg] = useState<{ text: string; key: number } | null>(null);
+  const [alerts, confirm] = useAlerts();
   const setSettings = (s: SettingsT) => {
     setLang(s.lang);
+    setHapticsEnabled(s.haptics);
     saveSettings(s);
     setSettingsState(s);
   };
+  useEffect(() => setHapticsEnabled(settings.haptics), []);
   useEffect(() => {
     if (!toastMsg) return;
     const id = setTimeout(() => setToastMsg(null), 2600);
     return () => clearTimeout(id);
   }, [toastMsg]);
-  useEffect(() => window.scrollTo(0, 0), [route[0], route[1]]);
   const [applyUpdate, setApplyUpdate] = useState<(() => void) | null>(null);
   useEffect(() => onUpdateAvailable((apply) => setApplyUpdate(() => apply)), []);
+  const [onboard, setOnboard] = useState(needsOnboarding);
+  useEffect(() => onOnboardingReset(() => setOnboard(true)), []);
+
+  // Push / pop / tab-switch transition, decided from the previous route.
+  const prev = useRef(route);
+  const routeKey = route.join('/');
+  const transition = useMemo(() => {
+    const a = depth(prev.current), b = depth(route);
+    const same = prev.current.join('/') === routeKey;
+    prev.current = route;
+    if (same) return '';
+    return b > a ? 'route-push' : b < a ? 'route-pop' : a === 0 ? 'route-fade' : 'route-push';
+  }, [routeKey]);
 
   let screen;
   switch (route[0]) {
@@ -102,10 +132,22 @@ export function App() {
     default:
       screen = <Home />;
   }
+  const tabbed = isRootRoute(route);
   return (
-    <AppContext.Provider value={{ settings, setSettings, toast: setToastMsg }}>
-      {screen}
-      {toastMsg && <div class="toast" role="status">{toastMsg}</div>}
+    <AppContext.Provider value={{ settings, setSettings, toast: (text) => setToastMsg({ text, key: Date.now() }), confirm }}>
+      <div class={`app ${tabbed ? 'app-tabbed' : ''}`}>
+        <div class={`route ${transition}`} key={routeKey}>
+          {screen}
+        </div>
+        {tabbed && <TabBar current={route[0] ?? ''} />}
+      </div>
+      {toastMsg && (
+        <div class="toast" role="status" key={toastMsg.key}>
+          {toastMsg.text}
+        </div>
+      )}
+      {alerts}
+      {onboard && <Onboarding onDone={() => setOnboard(false)} />}
       {applyUpdate && (
         <button class="update-banner" onClick={() => applyUpdate()}>
           ✨ {t('settings.update')}

@@ -6,6 +6,8 @@
 interface AndroidBridge {
   saveFile(name: string, mime: string, content: string): void;
   share(text: string): void;
+  /** System haptic feedback (newer app builds only). */
+  haptic?(kind: string): void;
 }
 
 declare global {

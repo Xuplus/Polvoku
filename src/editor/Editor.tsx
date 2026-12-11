@@ -10,9 +10,10 @@ import { emptyBoard } from '../storage/progress';
 import { DAY_PALETTE, Grid, NIGHT_PALETTE, regionColors } from '../app/components/Grid';
 import { Modal } from '../app/components/Modal';
 import { useApp } from '../app/context';
+import { Icon } from '../app/ui/icons';
 import { loadPuzzle, puzzleIndex } from '../app/data';
 import { isAndroidApp, saveTextFile } from '../app/platform';
-import { navigate } from '../app/router';
+import { back, navigate } from '../app/router';
 import { SOLUTION_CAP, type Analysis } from './analysis';
 import { ClueForm } from './ClueForm';
 import {
@@ -62,7 +63,7 @@ function rect(r0: number, c0: number, h: number, w: number): Cell[] {
 
 export function Editor() {
   const theme = useMemo(() => defaultTheme(), []);
-  const { toast } = useApp();
+  const { toast, confirm } = useApp();
   const [draft, setDraftState] = useState<Puzzle>(() => currentDraft() ?? newDraft(theme));
   const past = useRef<Puzzle[]>([]);
   const future = useRef<Puzzle[]>([]);
@@ -256,8 +257,9 @@ export function Editor() {
     setMenu(false);
     toast(t('editor.loaded', { title: lt(p.title) }));
   };
-  const startNew = () => {
-    if (!confirm(t('editor.confirmNew'))) return;
+  const startNew = async () => {
+    setMenu(false);
+    if (!(await confirm({ title: t('editor.new'), message: t('editor.confirmNew'), confirm: t('editor.new'), cancel: t('common.cancel') }))) return;
     saveDraft(draft);
     replaceDraft(newDraft(theme));
     setMenu(false);
@@ -277,18 +279,33 @@ export function Editor() {
 
   return (
     <div class={`screen editor ${night ? '' : 'is-day'}`}>
-      <header class="topbar">
-        <button class="icon-btn" onClick={() => navigate('/')} aria-label={t('nav.back')}>←</button>
-        <div class="topbar-title">
-          <div class="title-line">{t('editor.title')}</div>
-          <div class="sub-line">{lt(draft.title)}</div>
+      <header class="navbar navbar-scrolled play-nav">
+        <div class="navbar-side">
+          <button class="nav-back" onClick={() => back('ajustes')} aria-label={t('nav.back')}>
+            <Icon name="back" size={26} stroke={2.4} />
+          </button>
         </div>
-        <button class="icon-btn" onClick={undo} disabled={!past.current.length} aria-label={t('play.undo')}>↶</button>
-        <button class="icon-btn" onClick={redo} disabled={!future.current.length} aria-label={t('play.redo')}>↷</button>
-        <button class="icon-btn" onClick={playtest} aria-label={t('editor.playtest')} title={t('editor.playtest')}>▶️</button>
-        <button class="icon-btn" onClick={() => setMenu(true)} aria-label={t('editor.menu')}>☰</button>
+        <div class="navbar-title play-title">
+          <div class="play-title-main">{t('editor.title')}</div>
+          <div class="play-title-sub">{lt(draft.title)}</div>
+        </div>
+        <div class="navbar-side navbar-actions">
+          <button class="nav-btn" onClick={undo} disabled={!past.current.length} aria-label={t('play.undo')}>
+            <Icon name="undo" />
+          </button>
+          <button class="nav-btn" onClick={redo} disabled={!future.current.length} aria-label={t('play.redo')}>
+            <Icon name="redo" />
+          </button>
+          <button class="nav-btn" onClick={playtest} aria-label={t('editor.playtest')} title={t('editor.playtest')}>
+            <Icon name="play" filled />
+          </button>
+          <button class="nav-btn" onClick={() => setMenu(true)} aria-label={t('editor.menu')}>
+            <Icon name="more" />
+          </button>
+        </div>
       </header>
 
+      <div class="scroll">
       <div class="play-layout">
         <div class="play-board" onPointerUp={endStroke} onPointerCancel={endStroke}>
           {typeof model === 'string' ? (
@@ -410,6 +427,7 @@ export function Editor() {
             </div>
           )}
         </div>
+      </div>
       </div>
 
       {clueForm && (
@@ -701,6 +719,7 @@ function findFreeCell(p: Puzzle): Cell | null {
 }
 
 function DraftList({ current, onOpen }: { current: string; onOpen: (id: string) => void }) {
+  const { confirm } = useApp();
   const [drafts, setDrafts] = useState(listDrafts());
   if (!drafts.length) return <p class="muted small">{t('editor.noDrafts')}</p>;
   return (
@@ -714,8 +733,8 @@ function DraftList({ current, onOpen }: { current: string; onOpen: (id: string) 
             <button
               class="icon-btn"
               aria-label={t('editor.delete')}
-              onClick={() => {
-                if (!confirm(t('editor.confirmDelete'))) return;
+              onClick={async () => {
+                if (!(await confirm({ title: t('editor.delete'), message: t('editor.confirmDelete'), confirm: t('editor.delete'), cancel: t('common.cancel'), destructive: true }))) return;
                 deleteDraft(d.id);
                 setDrafts(listDrafts());
               }}

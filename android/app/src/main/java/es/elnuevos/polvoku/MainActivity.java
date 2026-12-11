@@ -8,6 +8,8 @@ import android.graphics.Insets;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.view.HapticFeedbackConstants;
+import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowInsets;
 import android.webkit.JavascriptInterface;
@@ -71,6 +73,17 @@ public class MainActivity extends Activity {
         s.setDomStorageEnabled(true);
         s.setAllowFileAccess(false);
         s.setAllowContentAccess(false);
+        // An app, not a page: no pinch zoom, no font-size reflow, no rubber band, no text selection.
+        s.setSupportZoom(false);
+        s.setBuiltInZoomControls(false);
+        s.setDisplayZoomControls(false);
+        s.setTextZoom(100);
+        web.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        web.setVerticalScrollBarEnabled(false);
+        web.setHorizontalScrollBarEnabled(false);
+        web.setHapticFeedbackEnabled(false); // the page asks for haptics itself (Bridge.haptic)
+        web.setLongClickable(false);
+        web.setOnLongClickListener(v -> true);
 
         final WebViewAssetLoader loader = new WebViewAssetLoader.Builder()
                 .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
@@ -120,12 +133,15 @@ public class MainActivity extends Activity {
         if (savedInstanceState == null || web.restoreState(savedInstanceState) == null) web.loadUrl(START_URL);
     }
 
-    /** Back walks the game's own history (hash routes); on the home screen it leaves the app. */
+    /**
+     * Back is the game's: it closes the open sheet, leaves the case, or returns to the first tab
+     * (window.__polvokuBack in src/app/ui/shell.ts). With nothing left to close, the app goes to
+     * the background like any other Android app, keeping its state.
+     */
     private void goBack() {
-        String url = web.getUrl();
-        boolean home = url == null || !url.contains("#") || url.endsWith("#") || url.endsWith("#/");
-        if (!home && web.canGoBack()) web.goBack();
-        else finish();
+        web.evaluateJavascript("(window.__polvokuBack && window.__polvokuBack()) || false", value -> {
+            if (!"true".equals(value)) moveTaskToBack(true);
+        });
     }
 
     @Override
@@ -200,6 +216,29 @@ public class MainActivity extends Activity {
                     web.evaluateJavascript("window.__polvokuSaved && window.__polvokuSaved(false)", null);
                 }
             });
+        }
+
+        @JavascriptInterface
+        public void haptic(String kind) {
+            final int constant;
+            switch (kind == null ? "" : kind) {
+                case "selection":
+                    constant = HapticFeedbackConstants.CLOCK_TICK;
+                    break;
+                case "medium":
+                    constant = HapticFeedbackConstants.CONTEXT_CLICK;
+                    break;
+                case "success":
+                    constant = Build.VERSION.SDK_INT >= 30 ? HapticFeedbackConstants.CONFIRM : HapticFeedbackConstants.VIRTUAL_KEY;
+                    break;
+                case "warning":
+                case "error":
+                    constant = Build.VERSION.SDK_INT >= 30 ? HapticFeedbackConstants.REJECT : HapticFeedbackConstants.LONG_PRESS;
+                    break;
+                default:
+                    constant = HapticFeedbackConstants.KEYBOARD_TAP;
+            }
+            runOnUiThread(() -> web.performHapticFeedback(constant, HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING));
         }
 
         @JavascriptInterface

@@ -3,6 +3,7 @@ import { cellLabel, colOf, neighbors, rowOf, type Model } from '../../engine/mod
 import { regionPhrases } from '../../engine/text';
 import { lt } from '../../i18n';
 import type { BoardState } from '../../storage/progress';
+import type { Focus } from '../play/focus';
 
 export const DAY_PALETTE = ['#ffe1a1', '#bde0ff', '#c8f0bf', '#ffc6d3', '#dccdff', '#ffd6b0', '#b9eee5', '#eeeeaa', '#e3e3e3'];
 export const NIGHT_PALETTE = ['#2d2558', '#14405a', '#1d4630', '#55203d', '#3f2b66', '#4f3b1b', '#13423f', '#3e401b', '#33313d'];
@@ -19,11 +20,25 @@ export interface GridHighlight {
 interface Props {
   model: Model;
   board: BoardState;
+  /** Keyboard cursor / last touched cell. */
   selected?: number | null;
   autoShade?: boolean;
   wrong?: Set<number>;
+  /** Tokens breaking "one per row and column". */
+  conflicts?: Set<number>;
   highlight?: GridHighlight | null;
   legendary?: Set<string>;
+  /** Person picked up for placing (their token pulses). */
+  armed?: string | null;
+  /** Person being dragged (their token fades at its origin). */
+  lifted?: string | null;
+  /** Cell under the finger while dragging. */
+  dropTarget?: number | null;
+  /** Clue spotlight. */
+  focus?: Focus | null;
+  /** Brief flash on a cell (e.g. tapping a blocked cell). */
+  flash?: { cell: number; key: number } | null;
+  /** Legacy tap/long-press handling (editor). The game handles gestures itself. */
   onTap?: (cell: number) => void;
   onLongPress?: (cell: number) => void;
   /** Editor mode: no people layer, show region ids. */
@@ -32,6 +47,28 @@ interface Props {
   cellTint?: Map<number, string>;
   /** Drag-to-paint (editor): called for every cell the pointer goes over while pressed. */
   onPaint?: (cell: number) => void;
+}
+
+/** Board cell under a screen point, or null outside the grid. */
+export function cellFromPoint(svg: SVGSVGElement, N: number, x: number, y: number): number | null {
+  const r = svg.getBoundingClientRect();
+  const W = M + N * S + 4;
+  const k = r.width / W;
+  const col = Math.floor(((x - r.left) / k - M) / S);
+  const row = Math.floor(((y - r.top) / k - M) / S);
+  if (col < 0 || row < 0 || col >= N || row >= N) return null;
+  return row * N + col;
+}
+
+/** Screen-space centre and size of a cell (for drag ghosts). */
+export function cellRect(svg: SVGSVGElement, N: number, cell: number) {
+  const r = svg.getBoundingClientRect();
+  const k = r.width / (M + N * S + 4);
+  return {
+    x: r.left + (M + colOf(N, cell) * S + S / 2) * k,
+    y: r.top + (M + rowOf(N, cell) * S + S / 2) * k,
+    size: S * k,
+  };
 }
 
 /** Greedy colouring so neighbouring regions never share a colour. */
@@ -49,6 +86,7 @@ export function regionColors(m: Model): number[] {
   return colors;
 }
 
+/** Tap / long-press on cells for the editor. Fires taps from `click`, so no ghost clicks. */
 function usePress(onTap?: (c: number) => void, onLong?: (c: number) => void) {
   const timer = useRef<number | null>(null);
   const fired = useRef(false);
@@ -62,31 +100,31 @@ function usePress(onTap?: (c: number) => void, onLong?: (c: number) => void) {
       fired.current = false;
       start.current = { x: e.clientX, y: e.clientY };
       clear();
-      timer.current = window.setTimeout(() => {
-        fired.current = true;
-        onLong?.(cell);
-      }, 430);
+      if (onLong)
+        timer.current = window.setTimeout(() => {
+          fired.current = true;
+          onLong(cell);
+        }, 450);
     },
     onPointerMove: (e: PointerEvent) => {
-      if (start.current && Math.hypot(e.clientX - start.current.x, e.clientY - start.current.y) > 12) clear();
+      if (start.current && Math.hypot(e.clientX - start.current.x, e.clientY - start.current.y) > 10) clear();
     },
-    onPointerUp: () => {
-      clear();
+    onPointerUp: clear,
+    onPointerCancel: clear,
+    onClick: () => {
       if (!fired.current) onTap?.(cell);
       fired.current = false;
     },
-    onPointerLeave: clear,
-    onPointerCancel: clear,
-    onContextMenu: (e: Event) => e.preventDefault(),
   });
 }
 
 export function Grid(props: Props) {
-  const { model: m, board, selected, autoShade, wrong, highlight, legendary, editor, cellTint } = props;
+  const { model: m, board, selected, autoShade, wrong, conflicts, highlight, legendary, editor, cellTint, armed, lifted, dropTarget, focus, flash } = props;
   const night = m.time === 'noche';
   const palette = night ? NIGHT_PALETTE : DAY_PALETTE;
   const colors = useMemo(() => regionColors(m), [m]);
   const press = usePress(props.onTap, props.onLongPress);
+  const legacyHits = !!(props.onTap || props.onLongPress);
   const painting = useRef(false);
   const onPaint = props.onPaint;
   const paintAt = (e: PointerEvent) => {
@@ -110,19 +148,26 @@ export function Grid(props: Props) {
   const W = M + N * S + 4;
   const xy = (cell: number) => [colOf(N, cell) * S, rowOf(N, cell) * S] as const;
   const theme = m.theme;
+  // Text sizes grow with the board so they stay legible when cells get small on a phone.
+  const labelSize = N <= 6 ? 14 : N === 7 ? 16 : 18;
+  const showNames = N <= 7;
 
   const occupant = new Map<number, string>();
   for (const [id, c] of Object.entries(board.placements)) occupant.set(c, id);
 
-  // rows/cols covered by placed people
-  const shadeRows = new Set<number>(), shadeCols = new Set<number>();
-  if (autoShade) for (const c of Object.values(board.placements)) { shadeRows.add(rowOf(N, c)); shadeCols.add(colOf(N, c)); }
+  const shadeRows = new Set<number>(),
+    shadeCols = new Set<number>();
+  if (autoShade)
+    for (const c of Object.values(board.placements)) {
+      shadeRows.add(rowOf(N, c));
+      shadeCols.add(colOf(N, c));
+    }
 
-  // region borders
   const borders: string[] = [];
   for (let c = 0; c < m.C; c++) {
     const [x, y] = xy(c);
-    const r = rowOf(N, c), k = colOf(N, c);
+    const r = rowOf(N, c),
+      k = colOf(N, c);
     const reg = m.regionOf[c];
     if (r === 0 || m.regionOf[c - N] !== reg) borders.push(`M${x} ${y}h${S}`);
     if (r === N - 1 || m.regionOf[c + N] !== reg) borders.push(`M${x} ${y + S}h${S}`);
@@ -138,7 +183,7 @@ export function Grid(props: Props) {
     .map((r) => {
       let best = { cell: r.cells[0], run: 0 };
       for (const c of [...r.cells].sort((a, b) => a - b)) {
-        if (colOf(N, c) > 0 && m.regionOf[c - 1] === r.index) continue; // not the start of a run
+        if (colOf(N, c) > 0 && m.regionOf[c - 1] === r.index) continue;
         let run = 1;
         while (colOf(N, c) + run < N && m.regionOf[c + run] === r.index) run++;
         if (run > best.run) best = { cell: c, run };
@@ -146,26 +191,31 @@ export function Grid(props: Props) {
       const name = regionPhrases(theme, m.puzzle.regions[r.index]).name;
       const emoji = m.puzzle.scale === 'town' ? r.location.emoji : '';
       const text = `${emoji ? emoji + ' ' : ''}${editor ? `[${r.id}] ` : ''}${name}`;
-      const max = Math.max(3, Math.floor((best.run * S - 10) / 8.6));
+      const max = Math.max(3, Math.floor((best.run * S - 10) / (labelSize * 0.62)));
       return { cell: best.cell, text: [...text].length > max ? [...text].slice(0, max - 1).join('') + '…' : text };
     });
 
   const objectRects = m.puzzle.objects.map((o, i) => {
-    const rows = o.cells.map((c) => c[0]), cols = o.cells.map((c) => c[1]);
-    const r0 = Math.min(...rows), r1 = Math.max(...rows), c0 = Math.min(...cols), c1 = Math.max(...cols);
+    const rows = o.cells.map((c) => c[0]),
+      cols = o.cells.map((c) => c[1]);
+    const r0 = Math.min(...rows),
+      r1 = Math.max(...rows),
+      c0 = Math.min(...cols),
+      c1 = Math.max(...cols);
     const type = theme.objects.get(o.type);
     return { i, type, x: c0 * S, y: r0 * S, w: (c1 - c0 + 1) * S, h: (r1 - r0 + 1) * S };
   });
 
   const textFill = night ? '#f1ebff' : '#2a2238';
+  const focusCells = focus?.cells ? new Set(focus.cells) : null;
+  const focusPeople = new Set(focus?.people ?? []);
 
   return (
     <svg
-      class={`grid ${night ? 'grid-night' : 'grid-day'} ${onPaint ? 'grid-paint' : ''}`}
+      class={`grid ${night ? 'grid-night' : 'grid-day'} ${onPaint ? 'grid-paint' : ''} ${focus ? 'has-focus' : ''}`}
       viewBox={`0 0 ${W} ${W}`}
       role="grid"
       aria-label="Plano"
-      onContextMenu={(e) => e.preventDefault()}
       {...paintHandlers}
     >
       <defs>
@@ -178,43 +228,30 @@ export function Grid(props: Props) {
           <stop offset="100%" stop-color="#7cf3ff" stop-opacity="0" />
         </radialGradient>
       </defs>
-      {/* coordinates */}
       {Array.from({ length: N }, (_, i) => (
         <g key={`coord${i}`} class="coord">
           <text x={M + i * S + S / 2} y={M - 9} text-anchor="middle">{String.fromCharCode(65 + i)}</text>
-          <text x={M - 11} y={M + i * S + S / 2 + 6} text-anchor="middle">{i + 1}</text>
+          <text x={M - 12} y={M + i * S + S / 2 + 6} text-anchor="middle">{i + 1}</text>
         </g>
       ))}
       <g transform={`translate(${M} ${M})`}>
-        {/* cell fills */}
         {Array.from({ length: m.C }, (_, c) => {
           const [x, y] = xy(c);
           return <rect key={`f${c}`} x={x} y={y} width={S} height={S} fill={palette[colors[m.regionOf[c]] % palette.length]} />;
         })}
-        {/* shading */}
         {Array.from({ length: m.C }, (_, c) => {
-          const r = rowOf(N, c), k = colOf(N, c);
-          const sel = selected !== null && selected !== undefined && (rowOf(N, selected) === r || colOf(N, selected) === k);
+          const r = rowOf(N, c),
+            k = colOf(N, c);
           const shaded = !occupant.has(c) && (shadeRows.has(r) || shadeCols.has(k));
-          if (!sel && !shaded) return null;
+          if (!shaded) return null;
           const [x, y] = xy(c);
-          return (
-            <rect
-              key={`s${c}`}
-              x={x}
-              y={y}
-              width={S}
-              height={S}
-              class={sel ? 'cell-sel' : 'cell-shade'}
-            />
-          );
+          return <rect key={`s${c}`} x={x} y={y} width={S} height={S} class="cell-shade" />;
         })}
         {cellTint &&
           [...cellTint].map(([c, color]) => {
             const [x, y] = xy(c);
             return <rect key={`t${c}`} x={x} y={y} width={S} height={S} fill={color} />;
           })}
-        {/* objects */}
         {objectRects.map((o) => (
           <g key={`o${o.i}`} class={`obj ${o.type?.occupiable ? 'obj-occ' : 'obj-block'}`}>
             <title>{o.type ? lt(o.type.name) : ''}</title>
@@ -231,7 +268,6 @@ export function Grid(props: Props) {
             </text>
           </g>
         ))}
-        {/* companions */}
         {[...m.companionCell].map(([id, c]) => {
           const [x, y] = xy(c);
           const comp = theme.companions.get(id);
@@ -242,23 +278,21 @@ export function Grid(props: Props) {
             </g>
           );
         })}
-        {/* region labels */}
         {labels.map((l) => {
           const [x, y] = xy(l.cell);
           return (
-            <text key={`l${l.cell}`} x={x + 6} y={y + 17} class="region-label" fill={textFill}>
+            <text key={`l${l.cell}`} x={x + 6} y={y + labelSize + 3} class="region-label" fill={textFill} font-size={labelSize}>
               {l.text}
             </text>
           );
         })}
         <path d={thin.join('')} class="grid-thin" />
         <path d={borders.join('')} class="grid-border" />
-        {/* marks & notes */}
         {!editor &&
           Object.keys(board.marks).map((k) => {
             const c = Number(k);
             const [x, y] = xy(c);
-            return <path key={`x${c}`} d={`M${x + 28} ${y + 28}L${x + 72} ${y + 72}M${x + 72} ${y + 28}L${x + 28} ${y + 72}`} class="mark-x" />;
+            return <path key={`x${c}`} d={`M${x + 30} ${y + 30}L${x + 70} ${y + 70}M${x + 70} ${y + 30}L${x + 30} ${y + 70}`} class="mark-x" />;
           })}
         {!editor &&
           Object.entries(board.notes).map(([k, ids]) => {
@@ -271,14 +305,25 @@ export function Grid(props: Props) {
                 x={x + 20 + (i % 3) * 30}
                 y={y + 34 + Math.floor(i / 3) * 28}
                 text-anchor="middle"
-                font-size="22"
+                font-size="24"
                 class="emoji note"
               >
                 {theme.characters.get(id)?.emoji ?? '•'}
               </text>
             ));
           })}
-        {/* hint highlights */}
+        {focusCells && (
+          <path
+            class="focus-dim"
+            d={Array.from({ length: m.C }, (_, c) => c)
+              .filter((c) => !focusCells.has(c))
+              .map((c) => {
+                const [x, y] = xy(c);
+                return `M${x} ${y}h${S}v${S}h${-S}z`;
+              })
+              .join('')}
+          />
+        )}
         {highlight?.empty?.map((c) => {
           const [x, y] = xy(c);
           return <rect key={`he${c}`} x={x + 4} y={y + 4} width={S - 8} height={S - 8} rx="10" class="hl-empty" />;
@@ -287,37 +332,63 @@ export function Grid(props: Props) {
           const [x, y] = xy(c);
           return <rect key={`hm${c}`} x={x + 4} y={y + 4} width={S - 8} height={S - 8} rx="10" class="hl-mistake" />;
         })}
-        {highlight?.place !== undefined && (() => {
-          const [x, y] = xy(highlight.place!);
-          return <rect x={x + 4} y={y + 4} width={S - 8} height={S - 8} rx="10" class="hl-place" />;
-        })()}
-        {/* people */}
+        {highlight?.place !== undefined &&
+          (() => {
+            const [x, y] = xy(highlight.place!);
+            return <rect x={x + 4} y={y + 4} width={S - 8} height={S - 8} rx="10" class="hl-place" />;
+          })()}
+        {dropTarget !== null && dropTarget !== undefined &&
+          (() => {
+            const [x, y] = xy(dropTarget);
+            return <rect x={x + 3} y={y + 3} width={S - 6} height={S - 6} rx="12" class={m.blocked[dropTarget] ? 'drop-bad' : 'drop-ok'} />;
+          })()}
         {[...occupant].map(([c, id]) => {
-            const [x, y] = xy(c);
-            const ch = theme.characters.get(id);
-            const isVictim = id === m.puzzle.victim;
-            const shiny = legendary?.has(id);
-            const bad = wrong?.has(c);
-            const name = ch?.name ?? id;
-            return (
-              <g key={`p${id}`} class={`token ${isVictim ? 'token-victim' : ''} ${shiny ? 'token-shiny' : ''} ${bad ? 'token-wrong' : ''}`}>
-                {shiny && <circle cx={x + S / 2} cy={y + S / 2 - 6} r="46" fill="url(#shine)" class="shine" />}
-                <circle cx={x + S / 2} cy={y + S / 2 - 8} r="32" class="token-bg" />
-                <text x={x + S / 2} y={y + S / 2 + 5} text-anchor="middle" font-size="36" class="emoji">{ch?.emoji ?? '?'}</text>
+          const [x, y] = xy(c);
+          const ch = theme.characters.get(id);
+          const isVictim = id === m.puzzle.victim;
+          const shiny = legendary?.has(id);
+          const bad = wrong?.has(c) || conflicts?.has(c);
+          const name = ch?.name ?? id;
+          const cls = [
+            'token',
+            isVictim && 'token-victim',
+            shiny && 'token-shiny',
+            bad && 'token-wrong',
+            armed === id && 'token-armed',
+            lifted === id && 'token-lifted',
+            focusPeople.has(id) && 'token-focus',
+          ]
+            .filter(Boolean)
+            .join(' ');
+          const cy = showNames ? y + S / 2 - 8 : y + S / 2;
+          return (
+            <g key={`p${id}`} class={cls} style={{ transformOrigin: `${x + S / 2}px ${cy}px` }}>
+              {shiny && <circle cx={x + S / 2} cy={cy + 2} r="46" fill="url(#shine)" class="shine" />}
+              <circle cx={x + S / 2} cy={cy} r={showNames ? 32 : 38} class="token-bg" />
+              <text x={x + S / 2} y={cy + (showNames ? 13 : 15)} text-anchor="middle" font-size={showNames ? 36 : 44} class="emoji">
+                {ch?.emoji ?? '?'}
+              </text>
+              {showNames && (
                 <text x={x + S / 2} y={y + S - 6} text-anchor="middle" class="token-name">
                   {name.length > 9 ? name.slice(0, 8) + '…' : name}
                 </text>
-                {shiny && (
-                  <text x={x + S - 16} y={y + 24} text-anchor="middle" font-size="22" class="emoji sparkle">✨</text>
-                )}
-              </g>
-            );
-          })}
-        {selected !== null && selected !== undefined && (() => {
-          const [x, y] = xy(selected);
-          return <rect x={x + 2} y={y + 2} width={S - 4} height={S - 4} rx="8" class="cell-cursor" />;
-        })()}
-        {/* hit targets */}
+              )}
+              {shiny && (
+                <text x={x + S - 16} y={y + 24} text-anchor="middle" font-size="22" class="emoji sparkle">✨</text>
+              )}
+            </g>
+          );
+        })}
+        {flash &&
+          (() => {
+            const [x, y] = xy(flash.cell);
+            return <rect key={`flash${flash.key}`} x={x + 3} y={y + 3} width={S - 6} height={S - 6} rx="12" class="cell-flash" />;
+          })()}
+        {selected !== null && selected !== undefined &&
+          (() => {
+            const [x, y] = xy(selected);
+            return <rect x={x + 2} y={y + 2} width={S - 4} height={S - 4} rx="10" class="cell-cursor" />;
+          })()}
         {Array.from({ length: m.C }, (_, c) => {
           const [x, y] = xy(c);
           return (
@@ -331,7 +402,7 @@ export function Grid(props: Props) {
               role="gridcell"
               aria-label={cellLabel(N, c)}
               data-cell={c}
-              {...(onPaint ? {} : press(c))}
+              {...(legacyHits && !onPaint ? press(c) : {})}
             />
           );
         })}
