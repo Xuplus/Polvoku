@@ -73,6 +73,7 @@ export function useGestures(o: GestureOptions) {
   const suppressClick = useRef(false);
   const [ghost, setGhost] = useState<Ghost | null>(null);
   const [dropTarget, setDropTarget] = useState<number | null>(null);
+  const [pressed, setPressed] = useState<number | null>(null);
   const opts = useRef(o);
   opts.current = o;
 
@@ -85,6 +86,7 @@ export function useGestures(o: GestureOptions) {
     g.current = null;
     setGhost(null);
     setDropTarget(null);
+    setPressed(null);
   };
   const cellAt = (x: number, y: number) => {
     const svg = opts.current.svg();
@@ -111,10 +113,12 @@ export function useGestures(o: GestureOptions) {
       if (g.current !== state || state.kind !== 'pending') return;
       state.kind = 'done';
       suppressClick.current = true;
+      setPressed(null);
       if (source === 'board' && cell !== null) opts.current.onLongPressCell(cell);
       if (source === 'tray' && person) opts.current.onLongPressPerson(person);
     }, LONG_MS);
     g.current = state;
+    if (source === 'board' && opts.current.enabled()) setPressed(cell);
     return true;
   };
 
@@ -134,6 +138,7 @@ export function useGestures(o: GestureOptions) {
     if (s.kind === 'pending') {
       if (Math.hypot(x - s.x0, y - s.y0) < s.slop) return;
       clearTimer();
+      setPressed(null);
       const op = opts.current;
       if (!op.enabled()) {
         s.kind = 'done';
@@ -207,5 +212,5 @@ export function useGestures(o: GestureOptions) {
     },
   });
 
-  return { boardHandlers, trayHandlers, ghost, dropTarget, dragging: () => g.current?.kind === 'drag' };
+  return { boardHandlers, trayHandlers, ghost, dropTarget, pressed, dragging: () => g.current?.kind === 'drag' };
 }

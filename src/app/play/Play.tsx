@@ -650,6 +650,7 @@ export function Play({ puzzle, puzzleKey, isCustom, extra, warning }: Props) {
               armed={armed}
               lifted={lifted}
               dropTarget={gestures.ghost ? gestures.dropTarget : null}
+              pressed={gestures.pressed}
               focus={focus}
               flash={flash}
             />

@@ -34,6 +34,8 @@ interface Props {
   lifted?: string | null;
   /** Cell under the finger while dragging. */
   dropTarget?: number | null;
+  /** Cell being pressed (instant feedback; deepens while a long-press builds up). */
+  pressed?: number | null;
   /** Clue spotlight. */
   focus?: Focus | null;
   /** Brief flash on a cell (e.g. tapping a blocked cell). */
@@ -119,7 +121,7 @@ function usePress(onTap?: (c: number) => void, onLong?: (c: number) => void) {
 }
 
 export function Grid(props: Props) {
-  const { model: m, board, selected, autoShade, wrong, conflicts, highlight, legendary, editor, cellTint, armed, lifted, dropTarget, focus, flash } = props;
+  const { model: m, board, selected, autoShade, wrong, conflicts, highlight, legendary, editor, cellTint, armed, lifted, dropTarget, pressed, focus, flash } = props;
   const night = m.time === 'noche';
   const palette = night ? NIGHT_PALETTE : DAY_PALETTE;
   const colors = useMemo(() => regionColors(m), [m]);
@@ -336,6 +338,11 @@ export function Grid(props: Props) {
           (() => {
             const [x, y] = xy(highlight.place!);
             return <rect x={x + 4} y={y + 4} width={S - 8} height={S - 8} rx="10" class="hl-place" />;
+          })()}
+        {pressed !== null && pressed !== undefined &&
+          (() => {
+            const [x, y] = xy(pressed);
+            return <rect key={`press-${pressed}`} x={x + 2} y={y + 2} width={S - 4} height={S - 4} rx="12" class="cell-press" />;
           })()}
         {dropTarget !== null && dropTarget !== undefined &&
           (() => {
