@@ -225,6 +225,24 @@ const es: Record<string, string | string[]> = {
     'Han tenido que pellizcarse tres personas para creérselo.',
   ],
   'intro.default': '¿Quién se ha liado con {victim}? El grupo exige respuestas.',
+
+  // ------------------------------------------------------------ generated cases (caso del día, sin fin)
+  'extra.title.venue.dia': ['Mañana en {loc}', 'Café en {loc}', 'Mediodía en {loc}', 'Tarde tonta en {loc}', 'Sobremesa en {loc}', 'Hora punta en {loc}'],
+  'extra.title.venue.noche': ['Noche en {loc}', 'Última ronda en {loc}', 'Madrugada en {loc}', 'Cierre en {loc}', 'Fiesta en {loc}', 'La penúltima en {loc}'],
+  'extra.title.town.dia': ['Vuelta por el pueblo', 'Mañana de recados', 'Ruta del vermú', 'Paseo con sorpresa', 'Tarde de terraceo', 'Paseíto y lo que surja'],
+  'extra.title.town.noche': ['Ruta nocturna', 'De bar en bar', 'Noche larga', 'La vuelta a casa', 'Hasta que cierren', 'Sin hora de volver'],
+  'extra.intro.dia': [
+    'Otro día, otro escándalo. Ayer por {where} alguien se lio con {victim} y el grupo ya tiene el plano. A investigar. 🔎',
+    'Buenos días. Ayer, a plena luz del día, alguien del grupo se lio con {victim} por {where}. Hay pistas. Hay testigos. No hay vergüenza. ☀️',
+    'Nadie madruga para nada y aun así ayer alguien encontró tiempo para liarse con {victim} por {where}. Sospechosos: todos. 🕵️',
+    'Plan tranquilo por {where}, decían. Pues alguien acabó liándose con {victim}. Las pistas ya están en el grupo. 📲',
+  ],
+  'extra.intro.noche': [
+    'Anoche por {where} pasó lo de siempre: alguien acabó liándose con {victim}. Nadie se acuerda de nada, pero las pistas no mienten. 🌙',
+    'Mensaje de las 4:12 en el grupo: «ojo con lo que he visto». Luego, silencio. Anoche, por {where}, alguien se lio con {victim}. 🍸',
+    'Iba a ser una y acabaron siendo seis. Y por {where} alguien terminó con {victim}. Toca reconstruir la noche. 🥴',
+    'La noche empezó por {where} y terminó con alguien liándose con {victim}. El grupo exige nombres. 🔥',
+  ],
 };
 
 export default es;

@@ -183,8 +183,12 @@ interface ResultProps {
   wrong: number;
   achievements: string[];
   isCustom?: boolean;
+  /** Generated case: the daily shows the streak instead of a best time. */
+  extra?: 'daily' | 'random';
+  streak?: number;
   enRegion: string;
   hasNext: boolean;
+  nextLabel?: string;
   onNext: () => void;
   onShare: () => void;
   onView: () => void;
@@ -224,11 +228,18 @@ export function ResultDialog(p: ResultProps) {
           <span>{t('result.time')}</span>
           <b>{formatTime(p.ms)}</b>
         </div>
-        {!p.isCustom && (
+        {p.extra === 'daily' ? (
           <div>
-            <span>{t('result.best')}</span>
-            <b>{formatTime(p.best)}</b>
+            <span>{t('daily.streak')}</span>
+            <b>🔥 {p.streak ?? 1}</b>
           </div>
+        ) : (
+          !p.isCustom && (
+            <div>
+              <span>{t('result.best')}</span>
+              <b>{formatTime(p.best)}</b>
+            </div>
+          )
         )}
         <div>
           <span>{t('result.hints')}</span>
@@ -260,7 +271,7 @@ export function ResultDialog(p: ResultProps) {
       <div class="col-btns">
         {p.hasNext && (
           <button class="btn btn-primary btn-large" onClick={p.onNext}>
-            {t('result.next')} <Icon name="forward" size={18} stroke={2.6} />
+            {p.nextLabel ?? t('result.next')} <Icon name="forward" size={18} stroke={2.6} />
           </button>
         )}
         <button class="btn" onClick={p.onShare}>

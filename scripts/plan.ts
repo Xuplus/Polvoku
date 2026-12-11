@@ -7,7 +7,7 @@
  * people (only theme/ rules and lore), no gendered adjectives for people, and names via
  * placeholders: {victim}, {name:id}, {loc:id}. Intros never name the culprit.
  */
-import type { CaseSpec } from './genlib';
+import type { CaseSpec } from '../src/engine/genlib';
 import type { ClueType } from '../src/engine/types';
 
 /** Clue types every case may use from the start. */

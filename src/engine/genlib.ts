@@ -3,16 +3,16 @@
  * layout → objects/companions → cast check → placement with the planned culprit
  * → greedy true clues until unique → prune → rate.
  */
-import { clueWeight, greedyClues, isUnique, suggestClues } from '../src/engine/author';
-import { clueKey } from '../src/engine/clues';
-import { compile } from '../src/engine/constraints';
-import { enumerateTrueClues } from '../src/engine/enumerate';
-import { difficultyForTier, rate, type Rating } from '../src/engine/logic';
-import { buildModel, neighbors, type Model } from '../src/engine/model';
-import { pick, randInt } from '../src/engine/random';
-import { activeRules, ruleSatisfiable } from '../src/engine/rules';
-import { culpritsOf, placementToRecord, shuffle, solve } from '../src/engine/solver';
-import type { Theme } from '../src/engine/theme';
+import { clueWeight, greedyClues, isUnique, suggestClues } from './author';
+import { clueKey } from './clues';
+import { compile } from './constraints';
+import { enumerateTrueClues } from './enumerate';
+import { difficultyForTier, rate, type Rating } from './logic';
+import { buildModel, neighbors, type Model } from './model';
+import { pick, randInt } from './random';
+import { activeRules, ruleSatisfiable } from './rules';
+import { culpritsOf, placementToRecord, shuffle, solve } from './solver';
+import type { Theme } from './theme';
 import type {
   Cell,
   Clue,
@@ -24,7 +24,7 @@ import type {
   PuzzleRegion,
   Scale,
   TimeOfDay,
-} from '../src/engine/types';
+} from './types';
 
 export interface CaseSpec {
   id: string;

@@ -17,6 +17,7 @@ import { TabBar } from './components/Screen';
 import { setHapticsEnabled } from './ui/haptics';
 import { needsOnboarding, Onboarding, onOnboardingReset } from './ui/Onboarding';
 import { onUpdateAvailable } from './sw';
+import { DailyRoute, EndlessRoute } from './extra/routes';
 import { Achievements } from './screens/Achievements';
 import { Fichas } from './screens/Fichas';
 import { Home } from './screens/Home';
@@ -128,6 +129,12 @@ export function App() {
       break;
     case 'editor':
       screen = <EditorRoute />;
+      break;
+    case 'hoy':
+      screen = <DailyRoute />;
+      break;
+    case 'sinfin':
+      screen = <EndlessRoute difficulty={route[1] ?? 'easy'} />;
       break;
     default:
       screen = <Home />;

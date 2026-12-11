@@ -4,7 +4,7 @@ import { buildModel, cellLabel, colOf, rowOf } from '../../engine/model';
 import { activeRules } from '../../engine/rules';
 import { recordToPlacement } from '../../engine/solver';
 import { personName, regionPhrases, thingPhrases } from '../../engine/text';
-import { CLUE_TYPES, type ClueType, type Puzzle } from '../../engine/types';
+import { CLUE_TYPES, type ClueType, type Difficulty, type Puzzle } from '../../engine/types';
 import { en } from '../../i18n/grammar';
 import { getLang, lt, t, tv } from '../../i18n';
 import {
@@ -23,6 +23,7 @@ import {
   type BoardState,
   type SavedGame,
 } from '../../storage/progress';
+import { dailyStreak, recordDaily, recordEndless } from '../../storage/extra';
 import { ACHIEVEMENTS, achievementsForWin, fichasAchievement } from '../achievements';
 import {
   boardMatches,
@@ -42,7 +43,7 @@ import {
 import { Grid } from '../components/Grid';
 import { useApp } from '../context';
 import { nextPuzzleId } from '../data';
-import { formatTime } from '../format';
+import { formatDay, formatTime } from '../format';
 import { computeHint, type Hint } from '../hint';
 import { shareText } from '../platform';
 import { back, navigate } from '../router';
@@ -84,15 +85,21 @@ const freshGame = (): SavedGame => ({
   startedAt: Date.now(),
 });
 
+/** Generated cases: the case of the day, or an endless case of some difficulty. */
+export type ExtraInfo = { kind: 'daily'; date: string } | { kind: 'random'; difficulty: Difficulty; onAnother: () => void };
+
 interface Props {
   puzzle: Puzzle;
   /** Storage key (puzzle id, or custom-<hash>). */
   puzzleKey: string;
   isCustom?: boolean;
+  extra?: ExtraInfo;
   warning?: string;
 }
 
-export function Play({ puzzle, puzzleKey, isCustom, warning }: Props) {
+export function Play({ puzzle, puzzleKey, isCustom, extra, warning }: Props) {
+  /** One of the 40 story cases (progress, "next case", last played). */
+  const isStory = !isCustom && !extra;
   const { settings, setSettings, toast, confirm } = useApp();
   const theme = defaultTheme();
   const model = useMemo(() => buildModel(puzzle, theme), [puzzle]);
@@ -171,7 +178,7 @@ export function Play({ puzzle, puzzleKey, isCustom, warning }: Props) {
 
   // ---------------------------------------------------------------- intro sequence
   useEffect(() => {
-    if (!isCustom) {
+    if (isStory) {
       const p = loadProgress();
       p.lastPlayed = puzzle.id;
       saveProgress(p);
@@ -448,10 +455,16 @@ export function Play({ puzzle, puzzleKey, isCustom, warning }: Props) {
     haptic('success');
     let best = ms;
     let newBest = false;
-    if (!isCustom) {
+    if (isStory) {
       const r = recordWin(puzzle.id, ms, g.hintsUsed, g.wrongAccusations);
       best = r.progress.completed[puzzle.id].bestMs;
       newBest = r.newBest;
+    } else if (extra?.kind === 'daily') {
+      best = recordDaily(extra.date, { ms, hints: g.hintsUsed, wrong: g.wrongAccusations }).ms;
+    } else if (extra?.kind === 'random') {
+      const st = recordEndless(extra.difficulty, ms, g.hintsUsed === 0 && g.wrongAccusations === 0);
+      best = st.bestMs ?? ms;
+      newBest = st.solved > 1 && best === ms;
     }
     for (const id of legendary) {
       const log = loadLegendary(id);
@@ -459,7 +472,7 @@ export function Play({ puzzle, puzzleKey, isCustom, warning }: Props) {
       saveLegendary(id, log);
     }
     const achievements = unlockAchievements(
-      achievementsForWin({ puzzle, theme, ms, hints: g.hintsUsed, wrong: g.wrongAccusations, isCustom: !!isCustom }),
+      achievementsForWin({ puzzle, theme, ms, hints: g.hintsUsed, wrong: g.wrongAccusations, isCustom: !!isCustom, extra: extra?.kind }),
     );
     setOverlay({ kind: 'result', ms, best, newBest, achievements });
   };
@@ -528,7 +541,7 @@ export function Play({ puzzle, puzzleKey, isCustom, warning }: Props) {
     overlay?.kind === 'hint'
       ? { empty: overlay.hint.emptyCells, place: overlay.hint.place?.cell, mistakes: overlay.hint.mistakeCells }
       : null;
-  const next = isCustom ? null : nextPuzzleId(puzzle.id);
+  const next = isStory ? nextPuzzleId(puzzle.id) : null;
   const lifted = gestures.ghost?.person ?? null;
 
   // Status line: what a tap will do right now.
@@ -597,7 +610,8 @@ export function Play({ puzzle, puzzleKey, isCustom, warning }: Props) {
         <div class="navbar-title play-title">
           <div class="play-title-main">{title}</div>
           <div class="play-title-sub">
-            {model.time === 'noche' ? '🌙' : '☀️'} {t(`diff.${puzzle.difficulty}`)} · {N}×{N}
+            {extra?.kind === 'daily' ? `🗞️ ${t('daily.short')} · ` : extra ? '♾️ ' : model.time === 'noche' ? '🌙 ' : '☀️ '}
+            {t(`diff.${puzzle.difficulty}`)} · {N}×{N}
           </div>
         </div>
         <div class="navbar-side navbar-actions">
@@ -636,6 +650,8 @@ export function Play({ puzzle, puzzleKey, isCustom, warning }: Props) {
               flash={flash}
             />
           </div>
+        </div>
+        <div class="play-side">
           <div class={`status-line ${armed ? 'is-armed' : ''}`} role="status" aria-live="polite">
             {statusLine}
           </div>
@@ -648,7 +664,6 @@ export function Play({ puzzle, puzzleKey, isCustom, warning }: Props) {
             focusPeople={new Set(focus?.people ?? [])}
             handlers={gestures.trayHandlers}
           />
-        </div>
         <CluePanel
           model={model}
           board={board}
@@ -666,6 +681,7 @@ export function Play({ puzzle, puzzleKey, isCustom, warning }: Props) {
             setCluesExpanded(false);
           }}
         />
+        </div>
         {paused && (
           <div class="pause-cover">
             <div class="pause-card">
@@ -777,11 +793,27 @@ export function Play({ puzzle, puzzleKey, isCustom, warning }: Props) {
           wrong={game.wrongAccusations}
           achievements={overlay.achievements}
           isCustom={isCustom}
+          extra={extra?.kind}
+          streak={extra?.kind === 'daily' ? dailyStreak(extra.date) : undefined}
           enRegion={enRegion}
-          hasNext={!!next}
-          onNext={() => next && navigate(`play/${next}`, { replace: true })}
+          hasNext={!!next || extra?.kind === 'random'}
+          nextLabel={extra?.kind === 'random' ? t('extra.another') : undefined}
+          onNext={() => {
+            if (extra?.kind === 'random') extra.onAnother();
+            else if (next) navigate(`play/${next}`, { replace: true });
+          }}
           onShare={() => {
-            const txt = t('result.shareText', { victim: name(puzzle.victim), title, time: formatTime(overlay.ms) });
+            const txt =
+              extra?.kind === 'daily'
+                ? t('daily.shareText', {
+                    date: formatDay(extra.date),
+                    diff: t(`diff.${puzzle.difficulty}`),
+                    time: formatTime(overlay.ms),
+                    hints: game.hintsUsed,
+                    wrong: game.wrongAccusations,
+                    streak: dailyStreak(extra.date),
+                  })
+                : t('result.shareText', { victim: name(puzzle.victim), title, time: formatTime(overlay.ms) });
             shareText(txt).then((r) => r === 'copied' && toast(t('result.copied')));
           }}
           onView={() => setOverlay(null)}

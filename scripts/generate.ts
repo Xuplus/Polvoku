@@ -19,7 +19,7 @@ import type { ClueType, Puzzle, PuzzleIndex } from '../src/engine/types';
 import { CLUE_TYPES } from '../src/engine/types';
 import { verifyPuzzle } from '../src/engine/validate';
 import { hash } from '../src/i18n';
-import { castFits, generateCase, type CaseSpec, type GenContext } from './genlib';
+import { castFits, generateCase, type CaseSpec, type GenContext } from '../src/engine/genlib';
 import { loadPuzzles, loadThemeData, PUZZLE_DIR } from './load';
 import { BASE_TYPES, PLAN } from './plan';
 

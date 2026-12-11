@@ -1,10 +1,14 @@
+import { useEffect } from 'preact/hooks';
 import { defaultTheme } from '../../engine/defaultTheme';
+import { dailyDifficulty, localDate } from '../../engine/daily';
 import { DIFFICULTIES } from '../../engine/types';
 import { lt, t } from '../../i18n';
+import { cachedDaily, currentRandom, dailyStreak, loadExtraStats } from '../../storage/extra';
 import { loadGame, loadProgress } from '../../storage/progress';
 import { NavButton, Screen } from '../components/Screen';
 import { entry, puzzleIndex } from '../data';
-import { formatTime } from '../format';
+import { warmDaily } from '../extra/extra';
+import { formatDay, formatTime } from '../format';
 import { navigate } from '../router';
 import { Icon } from '../ui/icons';
 
@@ -20,6 +24,16 @@ export function Home() {
   const nextUp = resume ?? list.find((p) => !progress.completed[p.id]);
   const num = (id: string) => list.findIndex((p) => p.id === id) + 1;
   const locEmoji = (ids: string[]) => theme.locations.get(ids[0])?.emoji ?? '🔥';
+
+  // Case of the day and endless cases (generated on the device)
+  const today = localDate();
+  const extraStats = loadExtraStats();
+  const dailyDone = extraStats.daily[today];
+  const dailyPuzzle = cachedDaily(today);
+  const dailyGame = dailyPuzzle && !dailyDone ? loadGame(dailyPuzzle.id) : null;
+  const dailyGoing = !!dailyGame && (dailyGame.elapsedMs > 0 || Object.keys(dailyGame.board.placements).length > 0);
+  const streak = dailyStreak(today, extraStats);
+  useEffect(() => warmDaily(), []);
 
   return (
     <Screen
@@ -47,6 +61,47 @@ export function Home() {
           <span class="hero-emoji emoji" aria-hidden="true">{locEmoji(nextUp.locations)}</span>
         </button>
       )}
+      <section class="extra-section">
+        <button class={`daily-card ${dailyDone ? 'is-done' : ''}`} onClick={() => navigate('hoy')}>
+          <span class="daily-cal" aria-hidden="true">
+            <span class="daily-wd">{formatDay(today, { weekday: 'short' })}</span>
+            <span class="daily-d">{Number(today.slice(8))}</span>
+          </span>
+          <span class="daily-body">
+            <span class="daily-title">{t('daily.title')}</span>
+            <span class="daily-meta">
+              {t(`diff.${dailyDifficulty(today)}`)}
+              {dailyPuzzle ? ` · ${dailyPuzzle.size}×${dailyPuzzle.size}` : ''} ·{' '}
+              {dailyDone ? <b class="ok">✓ {formatTime(dailyDone.ms)}</b> : dailyGoing ? t('home.inProgress') : t('daily.new')}
+            </span>
+          </span>
+          {streak > 0 && (
+            <span class="daily-streak" aria-label={t('daily.streakN', { n: streak })}>
+              🔥 {streak}
+            </span>
+          )}
+          <Icon name="forward" size={18} stroke={2.6} class="daily-chev" />
+        </button>
+        <div class="endless">
+          <div class="endless-head">
+            <span>♾️ {t('extra.endless')}</span>
+            <span class="muted">{t('extra.endlessHint')}</span>
+          </div>
+          <div class="endless-row">
+            {DIFFICULTIES.map((d) => {
+              const cur = currentRandom(d);
+              const g = cur ? loadGame(cur.id) : null;
+              const going = !!g && !g.finished && (g.elapsedMs > 0 || Object.keys(g.board.placements).length > 0);
+              return (
+                <button key={d} class={`endless-chip level-${d}`} onClick={() => navigate(`sinfin/${d}`)}>
+                  <span class="endless-label">{t(`diff.${d}`)}</span>
+                  <span class="endless-count">{going ? t('home.inProgress') : t('extra.solvedN', { n: extraStats.endless[d]?.solved ?? 0 })}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
       {total === 0 && <p class="muted center">{t('home.empty')}</p>}
       {total > 0 && (
         <div class="home-progress">

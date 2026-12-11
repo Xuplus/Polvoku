@@ -1,9 +1,17 @@
+import { localDate } from '../../engine/daily';
 import { t } from '../../i18n';
+import { bestDailyStreak, dailyStreak, loadExtraStats } from '../../storage/extra';
 import { loadAchievements, loadProgress } from '../../storage/progress';
 import { ACHIEVEMENTS } from '../achievements';
 import { Screen } from '../components/Screen';
 import { puzzleIndex } from '../data';
-import { formatTime } from '../format';
+import { formatDay, formatTime } from '../format';
+
+/** The last seven days, oldest first, as YYYY-MM-DD. */
+function lastWeek(today: string): string[] {
+  const [y, m, d] = today.split('-').map(Number);
+  return Array.from({ length: 7 }, (_, i) => localDate(new Date(y, m - 1, d - 6 + i)));
+}
 
 export function Achievements() {
   const got = loadAchievements();
@@ -15,6 +23,12 @@ export function Achievements() {
   const best = done.length ? Math.min(...done.map((c) => c.bestMs)) : null;
   const avg = done.length ? done.reduce((s, c) => s + c.bestMs, 0) / done.length : null;
   // newest unlocks first, then locked ones in definition order
+  const extra = loadExtraStats();
+  const today = localDate();
+  const streak = dailyStreak(today, extra);
+  const bestStreak = bestDailyStreak(extra);
+  const dailyDays = Object.keys(extra.daily).length;
+  const endless = Object.values(extra.endless).reduce((n, e) => n + (e?.solved ?? 0), 0);
   const sorted = [...ACHIEVEMENTS].sort((a, b) => (got[b.id] ?? 0) - (got[a.id] ?? 0));
   return (
     <Screen title={t('ach.title')} large tabbed scrollKey="logros">
@@ -56,6 +70,36 @@ export function Achievements() {
           <div class="stat-tile">
             <b>{progress.wrongAccusations}</b>
             <span>{t('stats.wrong')}</span>
+          </div>
+        </div>
+
+        <h3 class="list-header">{t('daily.title')}</h3>
+        <div class="week-card">
+          <div class="week-strip">
+            {lastWeek(today).map((d) => (
+              <div key={d} class={`week-day ${extra.daily[d] ? 'is-done' : ''} ${d === today ? 'is-today' : ''}`}>
+                <span class="week-label">{formatDay(d, { weekday: 'narrow' })}</span>
+                <span class="week-dot">{extra.daily[d] ? '🔥' : ''}</span>
+              </div>
+            ))}
+          </div>
+          <div class="stats-grid">
+            <div class="stat-tile">
+              <b>{streak}</b>
+              <span>{t('stats.streak')}</span>
+            </div>
+            <div class="stat-tile">
+              <b>{bestStreak}</b>
+              <span>{t('stats.bestStreak')}</span>
+            </div>
+            <div class="stat-tile">
+              <b>{dailyDays}</b>
+              <span>{t('stats.dailyDays')}</span>
+            </div>
+            <div class="stat-tile">
+              <b>{endless}</b>
+              <span>{t('stats.endless')}</span>
+            </div>
           </div>
         </div>
 
