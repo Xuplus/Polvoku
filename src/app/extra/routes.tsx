@@ -8,7 +8,7 @@ import { clearGame, loadGame } from '../../storage/progress';
 import { Play } from '../play/Play';
 import { back } from '../router';
 import { Icon } from '../ui/icons';
-import { getDaily, getRandom } from './extra';
+import { getDaily, getRandom, prefetchRandom } from './extra';
 
 /** While a case is being made: a nav bar to leave, and some gossip to read. */
 function Making({ title, failed, onRetry }: { title: string; failed: boolean; onRetry: () => void }) {
@@ -88,6 +88,12 @@ export function EndlessRoute({ difficulty }: { difficulty: string }) {
   useEffect(() => {
     if (!puzzle) make(true);
   }, []);
+  // Once this case is on screen, quietly make the next one.
+  useEffect(() => {
+    if (!puzzle) return;
+    const id = setTimeout(() => prefetchRandom(d), 1500);
+    return () => clearTimeout(id);
+  }, [puzzle?.id]);
   const another = () => {
     if (puzzle) clearGame(puzzle.id);
     setPuzzle(null);

@@ -10,6 +10,8 @@ interface ExtraCases {
   daily: Record<string, Puzzle>;
   /** The case in progress for each difficulty. */
   random: Partial<Record<Difficulty, Puzzle>>;
+  /** Made ahead in the background, so «Otro caso» is instant. */
+  next?: Partial<Record<Difficulty, Puzzle>>;
 }
 
 export interface DailyResult {
@@ -52,6 +54,17 @@ export function currentRandom(difficulty: Difficulty): Puzzle | null {
 export function storeRandom(difficulty: Difficulty, puzzle: Puzzle) {
   const c = loadCases();
   c.random[difficulty] = puzzle;
+  saveCases(c);
+}
+
+export function nextRandom(difficulty: Difficulty): Puzzle | null {
+  return loadCases().next?.[difficulty] ?? null;
+}
+export function storeNextRandom(difficulty: Difficulty, puzzle: Puzzle | null) {
+  const c = loadCases();
+  c.next = { ...c.next };
+  if (puzzle) c.next[difficulty] = puzzle;
+  else delete c.next[difficulty];
   saveCases(c);
 }
 

@@ -5,7 +5,7 @@
 import { dailyDifficulty, dailyId, localDate, randomId } from '../../engine/daily';
 import type { Difficulty, Puzzle } from '../../engine/types';
 import { hash } from '../../i18n';
-import { cachedDaily, currentRandom, storeDaily, storeRandom } from '../../storage/extra';
+import { cachedDaily, currentRandom, nextRandom, storeDaily, storeNextRandom, storeRandom } from '../../storage/extra';
 import type { GenRequest } from './gen.worker';
 
 const inflight = new Map<string, Promise<Puzzle>>();
@@ -53,14 +53,36 @@ function randomSeed(): number {
   return a[0];
 }
 
-/** The endless case in progress for a difficulty, or a fresh one. */
+const prefetching = new Map<Difficulty, Promise<void>>();
+
+function makeRandom(difficulty: Difficulty): Promise<Puzzle> {
+  const seed = randomSeed();
+  return generate({ kind: 'random', id: randomId(difficulty, seed), difficulty, seed });
+}
+
+/** The endless case in progress for a difficulty, or a fresh one (the prefetched one if ready). */
 export async function getRandom(difficulty: Difficulty, fresh = false): Promise<Puzzle> {
   const current = currentRandom(difficulty);
   if (current && !fresh) return current;
-  const seed = randomSeed();
-  const puzzle = await generate({ kind: 'random', id: randomId(difficulty, seed), difficulty, seed });
+  let ahead = nextRandom(difficulty);
+  if (!ahead && prefetching.has(difficulty)) {
+    await prefetching.get(difficulty); // the next one is nearly done: wait for it instead of starting over
+    ahead = nextRandom(difficulty);
+  }
+  const puzzle = ahead ?? (await makeRandom(difficulty));
+  if (ahead) storeNextRandom(difficulty, null);
   storeRandom(difficulty, puzzle);
   return puzzle;
+}
+
+/** Makes the following endless case while this one is played. */
+export function prefetchRandom(difficulty: Difficulty) {
+  if (nextRandom(difficulty) || prefetching.has(difficulty)) return;
+  const job = makeRandom(difficulty)
+    .then((p) => storeNextRandom(difficulty, p))
+    .catch(() => {})
+    .finally(() => prefetching.delete(difficulty));
+  prefetching.set(difficulty, job);
 }
 
 export const hasRandom = (difficulty: Difficulty) => !!currentRandom(difficulty);
