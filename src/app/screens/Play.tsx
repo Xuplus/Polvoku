@@ -40,6 +40,7 @@ import { nextPuzzleId } from '../data';
 import { computeHint, type Hint } from '../hint';
 import { navigate } from '../router';
 import { FichaCard, sightingsText } from '../components/FichaCard';
+import { shareText } from '../platform';
 import { Grid } from '../components/Grid';
 import { Modal } from '../components/Modal';
 
@@ -511,7 +512,7 @@ export function Play({ puzzle, puzzleKey, isCustom, warning }: Props) {
               class="btn"
               onClick={() => {
                 const txt = t('result.shareText', { victim: personName(theme, puzzle.victim), title, time: formatTime(overlay.ms) });
-                navigator.clipboard?.writeText(txt).then(() => toast(t('result.copied')), () => {});
+                shareText(txt).then((r) => r === 'copied' && toast(t('result.copied')));
               }}
             >
               {t('result.share')}

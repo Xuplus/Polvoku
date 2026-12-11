@@ -1,0 +1,56 @@
+name: Android APK
+
+# Builds an installable test APK (offline WebView app, see android/) and attaches it to the
+# run as the "polvoku-apk" artifact. Runs on changes to the game or the Android project,
+# or by hand: Actions → Android APK → Run workflow.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'src/**'
+      - 'puzzles/**'
+      - 'theme/**'
+      - 'public/**'
+      - 'android/**'
+      - 'index.html'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'vite.config.ts'
+      - '.github/workflows/android.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run android:web
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build APK
+        working-directory: android
+        run: ./gradlew assembleRelease --console=plain
+      - name: Name the APK
+        run: |
+          v=$(node -p "require('./package.json').version")
+          mkdir -p out
+          cp android/app/build/outputs/apk/release/app-release.apk "out/polvoku-$v-${{ github.run_number }}.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: polvoku-apk
+          path: out/*.apk
+          if-no-files-found: error

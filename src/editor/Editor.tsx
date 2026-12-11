@@ -11,6 +11,7 @@ import { DAY_PALETTE, Grid, NIGHT_PALETTE, regionColors } from '../app/component
 import { Modal } from '../app/components/Modal';
 import { useApp } from '../app/context';
 import { loadPuzzle, puzzleIndex } from '../app/data';
+import { isAndroidApp, saveTextFile } from '../app/platform';
 import { navigate } from '../app/router';
 import { SOLUTION_CAP, type Analysis } from './analysis';
 import { ClueForm } from './ClueForm';
@@ -41,12 +42,7 @@ const TINT_CANDIDATE = 'rgba(90, 200, 255, 0.38)';
 const TINT_SELECTED = 'rgba(255, 79, 139, 0.35)';
 
 function download(name: string, data: unknown) {
-  const blob = new Blob([JSON.stringify(data, null, 2) + '\n'], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = name;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  return saveTextFile(name, JSON.stringify(data, null, 2) + '\n');
 }
 
 /** Edits the Spanish text of a localized field (the editor writes Spanish). */
@@ -432,7 +428,8 @@ export function Editor() {
         <Modal onClose={() => setMenu(false)} label={t('editor.menu')}>
           <div class="col-btns">
             <button class="btn btn-primary" onClick={playtest}>▶️ {t('editor.playtest')}</button>
-            <button class="btn" onClick={share}>🔗 {t('editor.share')}</button>
+            {/* in the Android app a link would point at the app's internal address: useless to others */}
+            {!isAndroidApp() && <button class="btn" onClick={share}>🔗 {t('editor.share')}</button>}
             <button class="btn" onClick={doExport}>💾 {t('editor.export')}</button>
             <button class="btn" onClick={() => fileRef.current?.click()}>📂 {t('editor.import')}</button>
             <button class="btn" onClick={startNew}>🆕 {t('editor.new')}</button>

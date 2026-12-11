@@ -12,7 +12,8 @@ export function onUpdateAvailable(fn: Listener): () => void {
 }
 
 export function registerServiceWorker() {
-  if (!import.meta.env.PROD || !('serviceWorker' in navigator)) return;
+  // Not in dev, and not in the Android app build (its files are already local).
+  if (!import.meta.env.PROD || import.meta.env.MODE === 'android' || !('serviceWorker' in navigator)) return;
   window.addEventListener('load', () => {
     navigator.serviceWorker
       .register('./sw.js')

@@ -203,17 +203,21 @@ dominio). En Ajustes puedes exportar/importar el progreso como JSON.
 
 ## Despliegue
 
-### GitHub Pages (ahora)
+### GitHub Pages (cuando quieras publicarla)
+
+Ahora mismo **no se publica nada**: para probar en el móvil está el APK (ver «Android» más abajo).
+El workflow `.github/workflows/deploy.yml` solo se lanza a mano, para que un push no la haga pública.
 
 1. En el repo: *Settings → Pages → Build and deployment → Source: GitHub Actions*.
-   (En un repo **privado**, Pages necesita un plan de pago; si no, hazlo público.)
-2. Crea la rama `main` (o fusiona en ella) y haz push. El workflow `.github/workflows/deploy.yml`
-   instala, pasa typecheck + tests + `validate`, construye y publica. También se puede lanzar a mano
-   desde *Actions → Deploy a GitHub Pages → Run workflow*.
+   (En un repo **privado**, Pages necesita un plan de pago y la web queda pública igualmente.)
+2. *Actions → Deploy a GitHub Pages → Run workflow*. Instala, pasa typecheck + tests + `validate`,
+   construye y publica. Si prefieres que publique en cada push a `main`, añade
+   `push: { branches: [main] }` en su `on:`.
 3. Queda en `https://<usuario>.github.io/<repo>/`.
 
 Otros workflows:
 - `ci.yml`: tests y build en cualquier otra rama y en PRs.
+- `android.yml`: construye el APK de prueba y lo deja como artefacto (ver «Android»).
 - `regenerate.yml`: *Actions → Regenerar casos → Run workflow*. Rehace los casos que hayan quedado
   inválidos tras editar `theme/` y hace commit en la misma rama. Útil si editas desde el móvil.
 
@@ -240,11 +244,32 @@ npm run build
 - El servidor solo tiene que servir ficheros estáticos. Para `/editor` sin barra final, la mayoría
   de servidores redirigen a `/editor/` solos.
 
-### Android (más adelante)
+### Android: APK para probar (sin publicar nada)
 
-El manifest ya está listo para envolverlo como TWA con Bubblewrap
-(`npx @bubblewrap/cli init --manifest https://elnuevos.es/polvoku/manifest.webmanifest`).
-Hará falta publicar `/.well-known/assetlinks.json` en la raíz del dominio.
+`android/` es una app mínima (una Activity con un WebView) que lleva dentro el build del juego.
+Funciona sin conexión y no necesita que la web esté publicada en ningún sitio.
+
+- **Descargar**: GitHub → *Actions* → **Android APK** → la última ejecución → artefacto
+  `polvoku-apk` (un .zip con el .apk dentro). Se genera solo cuando cambia el juego o la carpeta
+  `android/`, o a mano con *Run workflow*.
+- **Instalar**: abre el .apk en el móvil y permite «instalar apps desconocidas» para la app con la
+  que lo abras (Archivos, Chrome…). Las versiones nuevas se instalan encima sin perder el progreso.
+- **En local**: JDK 17+ y el Android SDK (vale el de Android Studio). Si no usas Android Studio,
+  crea `android/local.properties` con `sdk.dir=/ruta/al/sdk`. Luego `npm run android:apk` y el
+  APK queda en `android/app/build/outputs/apk/release/app-release.apk`.
+- **Progreso**: la app guarda el suyo aparte del navegador. Para pasarlo de uno a otro: Ajustes →
+  Exportar en uno e Importar en el otro (en la app abre el diálogo de «Guardar como»).
+- **Firma**: `android/polvoku-test.keystore` es una clave **de prueba** subida a propósito (la
+  contraseña está en `android/app/build.gradle.kts`) para que cualquier build, local o de CI,
+  actualice la anterior. Para Google Play hay que crear una clave nueva y guardarla fuera del repo.
+- **Depurar**: `cd android && ./gradlew assembleDebug` crea una variante aparte
+  (`es.elnuevos.polvoku.debug`) que se puede inspeccionar desde `chrome://inspect`.
+- En la app, compartir el resultado abre el menú de compartir de Android (WhatsApp, etc.). El
+  enlace para jugar un caso del editor no aparece: solo tiene sentido con la web publicada.
+
+Más adelante, con la web publicada en `elnuevos.es/polvoku/`, el manifest también sirve para una
+TWA con Bubblewrap (`npx @bubblewrap/cli init --manifest https://elnuevos.es/polvoku/manifest.webmanifest`),
+que necesita `/.well-known/assetlinks.json` en la raíz del dominio.
 
 ## Licencia y contenido
 

@@ -4,6 +4,7 @@ import { LANGS, t } from '../../i18n';
 import { exportProgress, importProgress, resetProgress } from '../../storage/storage';
 import type { Settings as SettingsT } from '../../storage/progress';
 import { useApp } from '../context';
+import { saveTextFile } from '../platform';
 import { back } from '../router';
 
 const LANG_NAMES: Record<Lang, string> = { es: 'Español', en: 'English (parcial)' };
@@ -14,13 +15,9 @@ export function Settings() {
   const toggle = (key: keyof SettingsT) => (e: Event) =>
     setSettings({ ...settings, [key]: (e.target as HTMLInputElement).checked });
 
-  const doExport = () => {
-    const blob = new Blob([JSON.stringify(exportProgress(), null, 2)], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `polvoku-progreso-${new Date().toISOString().slice(0, 10)}.json`;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  const doExport = async () => {
+    const name = `polvoku-progreso-${new Date().toISOString().slice(0, 10)}.json`;
+    if (await saveTextFile(name, JSON.stringify(exportProgress(), null, 2))) toast(t('toast.saved'));
   };
   const doImport = async (e: Event) => {
     const file = (e.target as HTMLInputElement).files?.[0];

@@ -11,7 +11,9 @@ UI y contenido en español; capa i18n preparada para inglés.
 - `npm run validate` — valida `theme/*.json` y `puzzles/*.json` con la config actual.
 - `npm run generate` — regenera los 40 casos (sembrado y reproducible). `-- --only-invalid` rehace solo los rotos; `-- --only p07` uno concreto.
 - `npm run build` — build estático en `dist/` (incluye `sw.js` generado).
-- `npm run icons` — regenera los PNG de `public/icons/` (usa el Chromium de Playwright).
+- `npm run icons` — regenera los PNG de `public/icons/` y el icono de Android (usa el Chromium de Playwright).
+- `npm run android:web` — build del juego para la app (`--mode android`, sin service worker) en `android/app/src/main/assets/www/`.
+- `npm run android:apk` — lo anterior + `./gradlew assembleRelease` (necesita JDK 17+ y Android SDK). En CI: workflow «Android APK».
 
 ## Estructura
 - `theme/` — config editable (cast, victims, companions, locations, objects). Es el **único** sitio con nombres reales.
@@ -23,6 +25,7 @@ UI y contenido en español; capa i18n preparada para inglés.
   - `author.ts` sugiere pistas y elige pistas greedy + poda (lo usan el editor y el generador). `random.ts`: PRNG sembrado.
 - `src/app/` — app de jugador (Preact). `src/editor/` — editor (carga diferida; `analysis.ts` corre en `analysis.worker.ts`; `draft.ts` reforma borradores).
 - `src/storage/` — `localStorage` con prefijo `polvoku:v1:`; export/import y migraciones.
+- `android/` — app Android mínima (Activity + WebView + `WebViewAssetLoader`) que empaqueta el build; puente nativo `PolvokuAndroid` (guardar ficheros, compartir). `polvoku-test.keystore` es una clave de prueba a propósito.
 - `scripts/` — CLI en Node con `tsx`. `plan.ts` = los 40 casos (curva, culpables, títulos, intros); `genlib.ts` = generador; `sw-plugin.ts` + `sw-template.js` = service worker generado en el build.
 
 ## Reglas que no se pueden romper
@@ -43,6 +46,7 @@ Las plantillas evitan concordancias de género de personas (no sabemos el géner
 ## Convenciones
 - TypeScript estricto. Componentes Preact funcionales con hooks.
 - Comentarios y mensajes de commit en inglés o español, pero el texto de UI siempre vía `t()`/`lt()`.
+- Lo que dependa de plataforma (descargas, compartir) pasa por `src/app/platform.ts`: puente Android si existe, API web si no.
 - Cambios en la config → `npm test` (detecta casos obsoletos) → si falla, `npm run generate -- --only-invalid`.
 - `npm run generate` es reproducible: dos ejecuciones seguidas no cambian nada. Si tocas el generador, regenera todo y revisa `puzzles/distribution.md` (balance y avisos).
 - Las intros nunca nombran al culpable (salvo legendarios); el test lo comprueba.

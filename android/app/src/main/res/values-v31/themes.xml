@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Polvoku" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/polvoku_bg</item>
+        <item name="android:colorBackground">@color/polvoku_bg</item>
+        <item name="android:statusBarColor">@color/polvoku_bg</item>
+        <item name="android:navigationBarColor">@color/polvoku_bg</item>
+        <item name="android:colorAccent">#ff4f8b</item>
+        <item name="android:windowSplashScreenBackground">@color/polvoku_bg</item>
+    </style>
+</resources>

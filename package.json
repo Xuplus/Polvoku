@@ -13,7 +13,9 @@
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "validate": "tsx scripts/validate.ts",
     "generate": "tsx scripts/generate.ts",
-    "icons": "tsx scripts/make-icons.ts"
+    "icons": "tsx scripts/make-icons.ts",
+    "android:web": "vite build --mode android --outDir android/app/src/main/assets/www --emptyOutDir",
+    "android:apk": "npm run android:web && cd android && ./gradlew assembleRelease"
   },
   "dependencies": {
     "fflate": "^0.8.4",

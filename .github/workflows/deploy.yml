@@ -1,8 +1,7 @@
 name: Deploy a GitHub Pages
 
+# Manual only: the site is not public for now (see README, "Despliegue").
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:

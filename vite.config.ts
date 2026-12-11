@@ -5,12 +5,13 @@ import { serviceWorker } from './scripts/sw-plugin.ts';
 
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { version: string };
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   base: './',
   define: {
     __APP_VERSION__: JSON.stringify(pkg.version),
   },
-  plugins: [serviceWorker()],
+  // `--mode android` builds the copy bundled in the Android app: no service worker there.
+  plugins: mode === 'android' ? [] : [serviceWorker()],
   build: {
     target: 'es2022',
     sourcemap: false,
@@ -22,4 +23,4 @@ export default defineConfig({
     include: ['tests/**/*.test.ts'],
     testTimeout: 60_000,
   },
-});
+}));
