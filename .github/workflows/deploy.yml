@@ -1,7 +1,13 @@
 name: Deploy a GitHub Pages
 
-# Manual only: the site is not public for now (see README, "Despliegue").
+# Publishes on every push to the default branch (and on demand from Actions).
+# Needs Settings → Pages → Source: GitHub Actions (see README, "Despliegue").
 on:
+  push:
+    branches: [claude/magical-bell-45u7o5]
+    paths-ignore:
+      - 'android/**'
+      - '**.md'
   workflow_dispatch:
 
 permissions:

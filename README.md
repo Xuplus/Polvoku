@@ -230,17 +230,21 @@ dominio). En Ajustes puedes exportar/importar el progreso como JSON.
 
 ## Despliegue
 
-### GitHub Pages (cuando quieras publicarla)
+### GitHub Pages
 
-Ahora mismo **no se publica nada**: para probar en el móvil está el APK (ver «Android» más abajo).
-El workflow `.github/workflows/deploy.yml` solo se lanza a mano, para que un push no la haga pública.
+La web se publica en **https://xuplus.github.io/Polvoku/** con `.github/workflows/deploy.yml`, que se
+lanza en cada push a la rama por defecto (`claude/magical-bell-45u7o5`) y a mano desde
+*Actions → Deploy a GitHub Pages → Run workflow*. Instala, pasa typecheck + tests + `validate`, construye y
+publica. Los cambios que solo tocan `android/` o ficheros `.md` no la vuelven a publicar.
 
-1. En el repo: *Settings → Pages → Build and deployment → Source: GitHub Actions*.
-   (En un repo **privado**, Pages necesita un plan de pago y la web queda pública igualmente.)
-2. *Actions → Deploy a GitHub Pages → Run workflow*. Instala, pasa typecheck + tests + `validate`,
-   construye y publica. Si prefieres que publique en cada push a `main`, añade
-   `push: { branches: [main] }` en su `on:`.
-3. Queda en `https://<usuario>.github.io/<repo>/`.
+Configuración (una sola vez, en GitHub):
+1. *Settings → Pages → Build and deployment → Source: **GitHub Actions***.
+2. Si el job `deploy` falla con «Branch … is not allowed to deploy to github-pages due to environment
+   protection rules»: *Settings → Environments → github-pages → Deployment branches and tags* y añade
+   `claude/magical-bell-45u7o5` (o elige «No restriction»).
+3. *Actions → Deploy a GitHub Pages → Run workflow* (o cualquier push) para la primera publicación.
+
+Si cambias la rama por defecto (p. ej. a `main`), cambia también `branches:` en el `on: push` del workflow.
 
 Otros workflows:
 - `ci.yml`: tests y build en cualquier otra rama y en PRs.
