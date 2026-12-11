@@ -10,21 +10,43 @@ import type { GenRequest } from './gen.worker';
 
 const inflight = new Map<string, Promise<Puzzle>>();
 
-function generate(req: GenRequest): Promise<Puzzle> {
-  const running = inflight.get(req.id);
-  if (running) return running;
-  const job = new Promise<Puzzle>((resolve, reject) => {
-    const w = new Worker(new URL('./gen.worker.ts', import.meta.url), { type: 'module' });
+/** Last resort when workers aren't available: same generator on the main thread (blocks a moment). */
+async function generateHere(req: GenRequest): Promise<Puzzle> {
+  const [{ buildExtra }, { defaultTheme }] = await Promise.all([import('../../engine/extra'), import('../../engine/defaultTheme')]);
+  await new Promise((r) => setTimeout(r, 50)); // let the "making the case" screen paint first
+  const res = buildExtra(defaultTheme(), req.kind, req.id, req.difficulty, req.seed);
+  if (!res) throw new Error('generation failed');
+  return res.puzzle;
+}
+
+function inWorker(req: GenRequest): Promise<Puzzle> {
+  return new Promise<Puzzle>((resolve, reject) => {
+    let w: Worker;
+    try {
+      w = new Worker(new URL('./gen.worker.ts', import.meta.url), { type: 'module' });
+    } catch (err) {
+      reject(Object.assign(new Error(String(err)), { noWorker: true }));
+      return;
+    }
     w.onmessage = (e: MessageEvent<{ ok: boolean; puzzle?: Puzzle; error?: string }>) => {
       w.terminate();
       e.data.ok && e.data.puzzle ? resolve(e.data.puzzle) : reject(new Error(e.data.error ?? 'generation failed'));
     };
+    // The script didn't load or crashed: try on the main thread instead.
     w.onerror = (e) => {
       w.terminate();
-      reject(new Error(e.message));
+      reject(Object.assign(new Error(e.message), { noWorker: true }));
     };
     w.postMessage(req);
-  }).finally(() => inflight.delete(req.id));
+  });
+}
+
+function generate(req: GenRequest): Promise<Puzzle> {
+  const running = inflight.get(req.id);
+  if (running) return running;
+  const job = inWorker(req)
+    .catch((err: Error & { noWorker?: boolean }) => (err.noWorker ? generateHere(req) : Promise.reject(err)))
+    .finally(() => inflight.delete(req.id));
   inflight.set(req.id, job);
   return job;
 }
@@ -38,11 +60,6 @@ export async function getDaily(date = localDate()): Promise<Puzzle> {
   const puzzle = await generate({ kind: 'daily', id: dailyId(date), difficulty: dailyDifficulty(date), seed: hash(`polvoku-daily:${date}`) });
   storeDaily(date, puzzle);
   return puzzle;
-}
-
-/** Starts making today's case in the background (Home calls it so the tap is instant). */
-export function warmDaily() {
-  if (!cachedDaily(localDate())) getDaily().catch(() => {});
 }
 
 export const hasDaily = (date = localDate()) => !!cachedDaily(date);

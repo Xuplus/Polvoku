@@ -1,4 +1,4 @@
-import { useEffect } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import { defaultTheme } from '../../engine/defaultTheme';
 import { dailyDifficulty, localDate } from '../../engine/daily';
 import { DIFFICULTIES } from '../../engine/types';
@@ -7,7 +7,7 @@ import { cachedDaily, currentRandom, dailyStreak, loadExtraStats } from '../../s
 import { loadGame, loadProgress } from '../../storage/progress';
 import { NavButton, Screen } from '../components/Screen';
 import { entry, puzzleIndex } from '../data';
-import { warmDaily } from '../extra/extra';
+import { getDaily } from '../extra/extra';
 import { formatDay, formatTime } from '../format';
 import { navigate } from '../router';
 import { Icon } from '../ui/icons';
@@ -33,7 +33,11 @@ export function Home() {
   const dailyGame = dailyPuzzle && !dailyDone ? loadGame(dailyPuzzle.id) : null;
   const dailyGoing = !!dailyGame && (dailyGame.elapsedMs > 0 || Object.keys(dailyGame.board.placements).length > 0);
   const streak = dailyStreak(today, extraStats);
-  useEffect(() => warmDaily(), []);
+  // Make today's case in the background so the tap is instant; show its size when ready.
+  const [, refresh] = useState(0);
+  useEffect(() => {
+    if (!dailyPuzzle) getDaily(today).then(() => refresh((n) => n + 1), () => {});
+  }, []);
 
   return (
     <Screen
