@@ -23,10 +23,16 @@ UI y contenido en español; capa i18n preparada para inglés.
   - `solver.ts` cuenta soluciones (backtracking + propagación). `logic.ts` resuelve paso a paso por niveles (pistas del Chivato y dificultad).
   - `text.ts` genera todas las frases desde estructuras + plantillas de `src/i18n/`.
   - `author.ts` sugiere pistas y elige pistas greedy + poda (lo usan el editor y el generador). `random.ts`: PRNG sembrado.
-- `src/app/` — app de jugador (Preact). `src/editor/` — editor (carga diferida; `analysis.ts` corre en `analysis.worker.ts`; `draft.ts` reforma borradores).
+  - `genlib.ts` = generador «solución primero» (lo usan `scripts/generate.ts` y la app). `extra.ts` planifica casos generados en el dispositivo (caso del día, sin fin); `daily.ts` = fechas/ids (ligero, para pantallas).
+- `src/app/` — app de jugador (Preact).
+  - `play/` = pantalla de juego: `Play.tsx` (estado, historial, flujo), `gestures.ts` (tocar/arrastrar/mantener en plano y bandeja), `Tray.tsx`, `CluePanel.tsx`, `sheets.tsx` (hojas y diálogos), `focus.ts` (qué resalta cada pista).
+  - `ui/` = capa «app»: `shell.ts` (sin zoom/selección/rebote, toque rápido, atrás de Android vía `window.__polvokuBack`), `backstack.ts` (Escape/atrás cierran lo último abierto), `haptics.ts`, `icons.tsx`, `Onboarding.tsx`.
+  - `components/Screen.tsx` = barra de navegación con título grande + tab bar; `Modal.tsx` = hojas/diálogos/alertas (`useAlerts`, nunca `confirm()` del navegador).
+  - `extra/` = caso del día y sin fin (`gen.worker.ts` genera, `routes.tsx` pantallas `#/hoy` y `#/sinfin/<dificultad>`).
+- `src/editor/` — editor (carga diferida; `analysis.ts` corre en `analysis.worker.ts`; `draft.ts` reforma borradores).
 - `src/storage/` — `localStorage` con prefijo `polvoku:v1:`; export/import y migraciones.
 - `android/` — app Android mínima (Activity + WebView + `WebViewAssetLoader`) que empaqueta el build; puente nativo `PolvokuAndroid` (guardar ficheros, compartir). `polvoku-test.keystore` es una clave de prueba a propósito.
-- `scripts/` — CLI en Node con `tsx`. `plan.ts` = los 40 casos (curva, culpables, títulos, intros); `genlib.ts` = generador; `sw-plugin.ts` + `sw-template.js` = service worker generado en el build.
+- `scripts/` — CLI en Node con `tsx`. `plan.ts` = los 40 casos (curva, culpables, títulos, intros); el generador vive en `src/engine/genlib.ts`; `sw-plugin.ts` + `sw-template.js` = service worker generado en el build.
 
 ## Reglas que no se pueden romper
 - Todo puzzle publicado: 1 solución exacta, 1 culpable exacto, pistas verdaderas, reglas personales actuales cumplidas, ≤1 discoteca (solo de noche). El test `tests/puzzles.test.ts` lo comprueba.
@@ -42,6 +48,13 @@ Humor de grupo de WhatsApp entre adultos: pícaro, jerga de España, insinuació
 No inventar datos personales de gente real: usar solo `rules` y `lore` de `theme/cast.json`.
 Donde encajaría un chiste personal sin lore, bromear sobre la situación y dejar `// TODO lore`.
 Las plantillas evitan concordancias de género de personas (no sabemos el género de cada uno).
+
+## UX (tratarla como app, no como web)
+- Nada de zoom, selección de texto, menú contextual ni rebote: lo instala `src/app/ui/shell.ts`. No añadir `user-select`/`touch-action` que lo rompan.
+- Toques en el plano por gestos propios (`play/gestures.ts`); botones normales con `onClick` (el toque rápido de `shell.ts` los dispara al levantar el dedo).
+- Todo lo que se abre (hoja, diálogo, modo) registra su cierre en `backstack.ts` para que Escape y el atrás de Android lo cierren.
+- Confirmaciones con `confirm()` de `useApp()` (alerta propia), vibración con `haptic()`.
+- Cada pantalla: `Screen` (o `navbar` propio) + contenido en `.scroll`; nunca scroll del `body`.
 
 ## Convenciones
 - TypeScript estricto. Componentes Preact funcionales con hooks.

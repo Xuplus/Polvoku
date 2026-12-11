@@ -22,8 +22,35 @@ con alguien de fuera y toca averiguar **quién** y **dónde**.
 - Las reglas de las Fichas valen siempre, aunque no aparezcan como pista.
 - Cuando el plano esté completo: **¡Pillado!** y señala al culpable.
 
-Controles: toca una casilla para colocar a alguien; mantén pulsado para marcar ✕.
-En el selector también hay notas a lápiz.
+Controles (pensados para el dedo):
+
+| Gesto | Qué hace |
+|---|---|
+| Toca a alguien abajo y luego una casilla | Lo coloca (o lo mueve). Tocar su casilla otra vez lo quita. |
+| Arrastra a alguien (de abajo o del plano) | Lo coloca o lo mueve; suéltalo fuera del plano para quitarlo. |
+| Toca una casilla vacía | Pone/quita ✕. Arrastra desde una vacía para tachar varias de golpe. |
+| Mantén pulsada una casilla | Hoja con todo: quién cabe, notas a lápiz, ✕, vaciar. |
+| Mantén pulsada a alguien abajo | Su ficha (reglas personales). |
+| Toca una pista | Resalta en el plano las casillas y personas de las que habla. Toca el círculo para tacharla. |
+| ✏️ Notas | Con alguien elegido, tocar casillas apunta notas en vez de colocar. |
+
+La línea encima de la gente dice siempre qué hará el siguiente toque. Hay deshacer/rehacer,
+pausa (toca el cronómetro) y el Chivato. Con teclado: flechas, 1–9, Intro, X, N, U, H, Ctrl+Z.
+
+## Caso del día y Sin fin
+
+Además de los 40 casos de la historia, el juego fabrica casos en el propio móvil con el mismo
+generador (en un worker, sin conexión):
+
+- **Caso del día**: uno por fecha y sembrado con la fecha, así que todo el grupo tiene el mismo
+  caso el mismo día (con la misma versión de la app). La dificultad va por día de la semana:
+  lunes y martes fácil, miércoles y jueves media, viernes y sábado difícil, domingo experto.
+  Cuenta rachas y deja copiar el resultado para pegarlo en el grupo.
+- **Sin fin**: un caso nuevo de la dificultad que elijas, y otro al terminar.
+
+Los casos generados cumplen las mismas reglas que los publicados (una solución, un culpable,
+≤1 discoteca y solo de noche…), sin Alberto, y se guardan aparte del progreso de la historia
+(`polvoku:v1:extraCases`, `polvoku:v1:extraStats`).
 
 ## Desarrollo
 
@@ -129,7 +156,7 @@ npm run generate -- --only p07         # rehace un caso
 npm run generate -- --seed 2024        # cambia la semilla global
 ```
 
-El generador (`scripts/generate.ts` + `scripts/genlib.ts`) trabaja «solución primero», caso a caso
+El generador (`scripts/generate.ts` + `src/engine/genlib.ts`) trabaja «solución primero», caso a caso
 según `scripts/plan.ts`:
 
 1. Lee del plan la hora, la escala, los sitios, la víctima y el culpable.

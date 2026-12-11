@@ -50,7 +50,7 @@ export function FichaCard({ theme, id, hidden, stats, isNew, compact }: Props) {
         ) : (
           !theme.isVictim(id) && !legendary && <p class="ficha-rule muted">{t('fichas.noRules')}</p>
         )}
-        {!compact && (ch.lore ?? []).filter((l) => !texts.includes(l)).map((l) => <p class="ficha-lore" key={l}>{l}</p>)}
+        {!compact && (ch.lore ?? []).filter((l) => !texts.some((x) => x.includes(l))).map((l) => <p class="ficha-lore" key={l}>{l}</p>)}
         {stats?.map((s) => (
           <p class="ficha-stat" key={s}>{s}</p>
         ))}

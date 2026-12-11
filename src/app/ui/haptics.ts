@@ -29,9 +29,40 @@ export function haptic(kind: HapticKind = 'light') {
       /* older app build: fall through */
     }
   }
+  if (typeof navigator.vibrate === 'function') {
+    try {
+      navigator.vibrate(PATTERNS[kind]);
+    } catch {
+      /* not allowed before a user gesture */
+    }
+    return;
+  }
+  if (isIOS()) {
+    iosTick();
+    if (kind === 'warning' || kind === 'error') setTimeout(iosTick, 110);
+  }
+}
+
+// iOS Safari has no Vibration API, but since iOS 18 toggling a native switch gives a
+// system haptic tick. A hidden one, toggled through its label, stands in for it.
+let iosSwitch: HTMLLabelElement | null = null;
+const isIOS = () =>
+  /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+function iosTick() {
   try {
-    navigator.vibrate?.(PATTERNS[kind]);
+    if (!iosSwitch) {
+      iosSwitch = document.createElement('label');
+      iosSwitch.setAttribute('aria-hidden', 'true');
+      iosSwitch.style.cssText = 'position:fixed;left:-99px;top:0;width:1px;height:1px;opacity:0;pointer-events:none;overflow:hidden';
+      const input = document.createElement('input');
+      input.type = 'checkbox';
+      input.tabIndex = -1;
+      input.setAttribute('switch', '');
+      iosSwitch.appendChild(input);
+      document.body.appendChild(iosSwitch);
+    }
+    iosSwitch.click();
   } catch {
-    /* not allowed before a user gesture */
+    /* no haptics then */
   }
 }

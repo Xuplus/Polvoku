@@ -532,7 +532,11 @@ export function Play({ puzzle, puzzleKey, isCustom, extra, warning }: Props) {
     .map((l) => theme.locations.get(l))
     .filter(Boolean)
     .map((l) => `${l!.emoji} ${l!.name}`);
-  const introduces = puzzle.introduces
+  const introduces = extra
+    ? extra.kind === 'daily'
+      ? `🗞️ ${t('daily.title')} · ${formatDay(extra.date, { weekday: 'long', day: 'numeric', month: 'long' })} · ${t(`diff.${puzzle.difficulty}`)}`
+      : `♾️ ${t('extra.endless')} · ${t(`diff.${puzzle.difficulty}`)}`
+    : puzzle.introduces
     ? CLUE_TYPES.includes(puzzle.introduces as ClueType)
       ? t('play.introduces.clue', { what: t(`clueName.${puzzle.introduces}`) })
       : t('play.introduces.character', { what: personName(theme, puzzle.introduces) })

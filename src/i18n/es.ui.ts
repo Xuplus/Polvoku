@@ -237,6 +237,7 @@ const ui: Record<string, string | string[]> = {
     'Toca una casilla vacía para tacharla (✕) y arrastra el dedo para tachar varias de golpe. Con «Notas» apuntas a lápiz quién podría estar. Mantén pulsada una casilla para ver todas las opciones.',
     'Toca una pista para ver en el plano de qué habla. Toca su número para tacharla cuando ya la hayas usado.',
     'Con todo el mundo colocado, pulsa «¡Pillado!» y señala al culpable. Si fallas, te toca pedir perdón.',
+    'Cada día hay un «Caso del día», el mismo para todo el grupo: compara tiempos y no pierdas la racha 🔥. En «Sin fin» tienes casos nuevos siempre que quieras.',
   ],
   'clueName.inRegion': 'en una zona',
   'clueName.notInRegion': 'no en una zona',

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="polvoku_bg">#120f1c</color>
+    <color name="polvoku_bg">#100c1a</color>
     <style name="Theme.Polvoku" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/polvoku_bg</item>
         <item name="android:colorBackground">@color/polvoku_bg</item>

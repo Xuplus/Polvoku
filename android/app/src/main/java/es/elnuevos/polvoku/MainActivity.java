@@ -39,7 +39,7 @@ public class MainActivity extends Activity {
     private static final String START_URL = "https://" + HOST + "/assets/www/index.html";
     private static final int REQ_OPEN = 1;
     private static final int REQ_SAVE = 2;
-    private static final int BG = 0xFF120F1C;
+    private static final int BG = 0xFF100C1A;
 
     private WebView web;
     private ValueCallback<Uri[]> openCallback;
