@@ -733,7 +733,7 @@ export function Play({ puzzle, puzzleKey, isCustom, extra, warning }: Props) {
       </nav>
 
       {gestures.ghost && (
-        <div class="drag-ghost" style={{ transform: `translate(${gestures.ghost.x}px, ${gestures.ghost.y}px)` }} aria-hidden="true">
+        <div class="drag-ghost" ref={gestures.ghostRef} aria-hidden="true">
           <span class="emoji">{emoji(gestures.ghost.person)}</span>
         </div>
       )}

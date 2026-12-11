@@ -34,8 +34,6 @@ export interface GestureOptions {
 
 export interface Ghost {
   person: string;
-  x: number;
-  y: number;
 }
 
 const LONG_MS = 460;
@@ -71,7 +69,18 @@ function path(N: number, a: number, b: number): number[] {
 export function useGestures(o: GestureOptions) {
   const g = useRef<G | null>(null);
   const suppressClick = useRef(false);
+  // The dragged token follows the finger through a direct style update, not state, so a
+  // drag doesn't re-render the whole play screen on every pointer move.
   const [ghost, setGhost] = useState<Ghost | null>(null);
+  const ghostPos = useRef({ x: 0, y: 0 });
+  const ghostEl = useRef<HTMLElement | null>(null);
+  const placeGhost = () => {
+    if (ghostEl.current) ghostEl.current.style.transform = `translate3d(${ghostPos.current.x}px, ${ghostPos.current.y}px, 0)`;
+  };
+  const ghostRef = (el: HTMLElement | null) => {
+    ghostEl.current = el;
+    placeGhost();
+  };
   const [dropTarget, setDropTarget] = useState<number | null>(null);
   const [pressed, setPressed] = useState<number | null>(null);
   const opts = useRef(o);
@@ -127,7 +136,8 @@ export function useGestures(o: GestureOptions) {
     s.person = person;
     suppressClick.current = true;
     opts.current.onDragStart(person);
-    setGhost({ person, x, y });
+    ghostPos.current = { x, y };
+    setGhost({ person });
     setDropTarget(cellAt(x, y));
   };
 
@@ -162,8 +172,9 @@ export function useGestures(o: GestureOptions) {
       for (const cell of s.last === null ? [c] : path(opts.current.N, s.last, c)) opts.current.onPaintCell(cell, s.mark);
       s.last = c;
     } else if (s.kind === 'drag') {
-      setGhost({ person: s.person!, x, y });
-      setDropTarget(cellAt(x, y));
+      ghostPos.current = { x, y };
+      placeGhost();
+      setDropTarget(cellAt(x, y)); // re-renders only when the cell changes
     }
   };
 
@@ -212,5 +223,5 @@ export function useGestures(o: GestureOptions) {
     },
   });
 
-  return { boardHandlers, trayHandlers, ghost, dropTarget, pressed, dragging: () => g.current?.kind === 'drag' };
+  return { boardHandlers, trayHandlers, ghost, ghostRef, dropTarget, pressed, dragging: () => g.current?.kind === 'drag' };
 }
