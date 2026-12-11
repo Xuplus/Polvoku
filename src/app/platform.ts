@@ -8,6 +8,8 @@ interface AndroidBridge {
   share(text: string): void;
   /** System haptic feedback (newer app builds only). */
   haptic?(kind: string): void;
+  /** FLAG_KEEP_SCREEN_ON on the activity (newer app builds only). */
+  keepScreenOn?(on: boolean): void;
 }
 
 declare global {
@@ -69,4 +71,50 @@ export async function shareText(text: string): Promise<'shared' | 'copied' | 'fa
   } catch {
     return 'failed';
   }
+}
+
+// ------------------------------------------------------------------ keep the screen on
+
+let wantAwake = false;
+let wakeLock: { release: () => Promise<void> } | null = null;
+let acquiring = false;
+
+async function acquireWakeLock() {
+  const wl = (navigator as Navigator & { wakeLock?: { request: (t: 'screen') => Promise<{ release: () => Promise<void>; addEventListener: (e: string, f: () => void) => void }> } }).wakeLock;
+  if (!wl || wakeLock || acquiring || document.visibilityState !== 'visible') return;
+  acquiring = true;
+  try {
+    const lock = await wl.request('screen');
+    lock.addEventListener('release', () => {
+      if (wakeLock === lock) wakeLock = null;
+    });
+    wakeLock = lock;
+    if (!wantAwake) releaseWakeLock();
+  } catch {
+    // Not allowed (battery saver, iframe…): the screen just sleeps as usual.
+  } finally {
+    acquiring = false;
+  }
+}
+
+function releaseWakeLock() {
+  const lock = wakeLock;
+  wakeLock = null;
+  lock?.release().catch(() => {});
+}
+
+if (typeof document !== 'undefined')
+  document.addEventListener('visibilitychange', () => {
+    // The browser drops the lock when the page is hidden; take it again on return.
+    if (wantAwake && document.visibilityState === 'visible' && !androidBridge()?.keepScreenOn) acquireWakeLock();
+  });
+
+/** Keeps the screen from dimming while true (the Android app's window flag, else the Wake Lock API). */
+export function keepScreenOn(on: boolean) {
+  if (on === wantAwake) return;
+  wantAwake = on;
+  const bridge = androidBridge();
+  if (bridge?.keepScreenOn) return bridge.keepScreenOn(on);
+  if (on) acquireWakeLock();
+  else releaseWakeLock();
 }

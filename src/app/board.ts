@@ -8,13 +8,30 @@ export function personAt(board: BoardState, cell: number): string | null {
   return null;
 }
 
-export function place(board: BoardState, person: string, cell: number): BoardState {
+export interface PlaceOptions {
+  /**
+   * Board size. When given, pencil notes that no longer make sense are tidied up too:
+   * everything in the placed person's row and column, and that person's notes anywhere else.
+   */
+  tidyN?: number;
+}
+
+export function place(board: BoardState, person: string, cell: number, opts: PlaceOptions = {}): BoardState {
   const placements = { ...board.placements };
   for (const [id, c] of Object.entries(placements)) if (c === cell) delete placements[id];
   placements[person] = cell;
   const marks = { ...board.marks };
   delete marks[cell];
-  return { ...board, placements, marks };
+  const N = opts.tidyN;
+  const notes: BoardState['notes'] = {};
+  for (const [k, ids] of Object.entries(board.notes)) {
+    const c = Number(k);
+    if (c === cell) continue;
+    if (N && (Math.floor(c / N) === Math.floor(cell / N) || c % N === cell % N)) continue;
+    const keep = N ? ids.filter((id) => id !== person) : ids;
+    if (keep.length) notes[c] = keep;
+  }
+  return { ...board, placements, marks, notes };
 }
 
 export function unplace(board: BoardState, person: string): BoardState {
@@ -33,37 +50,94 @@ export function clearCell(board: BoardState, cell: number): BoardState {
   return { ...board, placements, marks, notes };
 }
 
-export function toggleMark(board: BoardState, cell: number): BoardState {
-  if (personAt(board, cell)) return board;
-  const marks = { ...board.marks };
-  if (marks[cell]) delete marks[cell];
-  else marks[cell] = true;
-  return { ...board, marks };
+/** Notes without the given cells (a crossed-out cell keeps no notes). */
+function dropNotes(notes: BoardState['notes'], cells: number[]): BoardState['notes'] {
+  if (!cells.some((c) => notes[c])) return notes;
+  const out = { ...notes };
+  for (const c of cells) delete out[c];
+  return out;
 }
 
-/** Sets or clears ✕ on one empty cell (used while dragging across cells). */
+export function toggleMark(board: BoardState, cell: number): BoardState {
+  if (personAt(board, cell)) return board;
+  return setMark(board, cell, !board.marks[cell]);
+}
+
+/** Sets or clears ✕ on one empty cell (used while dragging across cells). Crossing a cell wipes its notes. */
 export function setMark(board: BoardState, cell: number, on: boolean): BoardState {
   if (personAt(board, cell) || !!board.marks[cell] === on) return board;
   const marks = { ...board.marks };
   if (on) marks[cell] = true;
   else delete marks[cell];
-  return { ...board, marks };
+  return { ...board, marks, notes: on ? dropNotes(board.notes, [cell]) : board.notes };
 }
 
 export function setMarks(board: BoardState, cells: number[]): BoardState {
   const marks = { ...board.marks };
-  for (const c of cells) if (!personAt(board, c)) marks[c] = true;
-  return { ...board, marks };
+  const crossed = cells.filter((c) => !personAt(board, c));
+  for (const c of crossed) marks[c] = true;
+  return { ...board, marks, notes: dropNotes(board.notes, crossed) };
 }
 
+/** Removes every ✕ (one undo step). */
+export function clearMarks(board: BoardState): BoardState {
+  return Object.keys(board.marks).length ? { ...board, marks: {} } : board;
+}
+
+/** Removes every pencil note (one undo step). */
+export function clearNotes(board: BoardState): BoardState {
+  return Object.keys(board.notes).length ? { ...board, notes: {} } : board;
+}
+
+/**
+ * Cells crossed out automatically: every open, empty cell in the row or column of someone
+ * on the board. Derived from the placements, so it follows people around and is never saved.
+ * `except` leaves one person out (the one being dragged).
+ */
+export function autoCrossed(model: Model, board: BoardState, except?: string | null): Set<number> {
+  const N = model.N;
+  const rows = new Set<number>(),
+    cols = new Set<number>(),
+    taken = new Set<number>();
+  for (const [id, c] of Object.entries(board.placements)) {
+    taken.add(c);
+    if (id === except) continue;
+    rows.add(Math.floor(c / N));
+    cols.add(c % N);
+  }
+  const out = new Set<number>();
+  for (let c = 0; c < model.C; c++)
+    if (!model.blocked[c] && !taken.has(c) && (rows.has(Math.floor(c / N)) || cols.has(c % N))) out.add(c);
+  return out;
+}
+
+/** Who closes this cell's row or column (row first), for explaining an automatic ✕. */
+export function crossedBy(model: Model, board: BoardState, cell: number): { person: string; line: 'row' | 'col' } | null {
+  const N = model.N;
+  let col: string | null = null;
+  for (const [id, c] of Object.entries(board.placements)) {
+    if (c === cell) continue;
+    if (Math.floor(c / N) === Math.floor(cell / N)) return { person: id, line: 'row' };
+    if (c % N === cell % N) col ??= id;
+  }
+  return col ? { person: col, line: 'col' } : null;
+}
+
+/** Pencils a person in or out of a cell. Pencilling someone into a crossed cell lifts the ✕. */
 export function toggleNote(board: BoardState, cell: number, person: string): BoardState {
   const notes = { ...board.notes };
   const cur = new Set(notes[cell] ?? []);
-  if (cur.has(person)) cur.delete(person);
-  else cur.add(person);
+  const adding = !cur.has(person);
+  if (adding) cur.add(person);
+  else cur.delete(person);
   if (cur.size) notes[cell] = [...cur];
   else delete notes[cell];
-  return { ...board, notes };
+  let marks = board.marks;
+  if (adding && marks[cell]) {
+    marks = { ...marks };
+    delete marks[cell];
+  }
+  return { ...board, notes, marks };
 }
 
 export function toggleStruck(board: BoardState, clue: number): BoardState {

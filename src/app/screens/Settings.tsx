@@ -77,9 +77,17 @@ export function Settings() {
       <div class="content">
         <h3 class="list-header">{t('settings.game')}</h3>
         <div class="list-group">
+          <SwitchRow icon="grid" color="ic-violet" label={t('settings.autoCross')} hint={t('settings.autoCrossHint')} checked={settings.autoCross} onChange={set('autoCross')} />
+          <SwitchRow icon="warn" color="ic-orange" label={t('settings.checkClues')} hint={t('settings.checkCluesHint')} checked={settings.checkClues} onChange={set('checkClues')} />
           <SwitchRow icon="eye" color="ic-red" label={t('settings.checkMistakes')} hint={t('settings.checkMistakesHint')} checked={settings.checkMistakes} onChange={set('checkMistakes')} />
-          <SwitchRow icon="grid" color="ic-violet" label={t('settings.autoShade')} checked={settings.autoShade} onChange={set('autoShade')} />
           <SwitchRow icon="book" color="ic-blue" label={t('settings.showFormal')} checked={settings.showFormal} onChange={set('showFormal')} />
+        </div>
+        <p class="list-footer">{t('settings.helpersHint')}</p>
+
+        <h3 class="list-header">{t('settings.device')}</h3>
+        <div class="list-group">
+          <SwitchRow icon="timer" color="ic-gray" label={t('settings.showTimer')} checked={settings.showTimer} onChange={set('showTimer')} />
+          <SwitchRow icon="sun" color="ic-gold" label={t('settings.keepAwake')} hint={t('settings.keepAwakeHint')} checked={settings.keepAwake} onChange={set('keepAwake')} />
           <SwitchRow icon="sparkles" color="ic-pink" label={t('settings.haptics')} checked={settings.haptics} onChange={set('haptics')} />
         </div>
 

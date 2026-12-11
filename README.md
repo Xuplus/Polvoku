@@ -28,11 +28,24 @@ Controles (pensados para el dedo):
 |---|---|
 | Toca a alguien abajo y luego una casilla | Lo coloca (o lo mueve). Tocar su casilla otra vez lo quita. |
 | Arrastra a alguien (de abajo o del plano) | Lo coloca o lo mueve; suéltalo fuera del plano para quitarlo. |
-| Toca una casilla vacía | Pone/quita ✕. Arrastra desde una vacía para tachar varias de golpe. |
+| Toca una casilla vacía | Pone/quita ✕ (y borra sus notas). Arrastra desde una vacía para tachar varias de golpe. |
 | Mantén pulsada una casilla | Hoja con todo: quién cabe, notas a lápiz, ✕, vaciar. |
 | Mantén pulsada a alguien abajo | Su ficha (reglas personales). |
 | Toca una pista | Resalta en el plano las casillas y personas de las que habla. Toca el círculo para tacharla. |
-| ✏️ Notas | Con alguien elegido, tocar casillas apunta notas en vez de colocar. |
+| ✏️ Notas | Con alguien elegido, tocar casillas apunta notas en vez de colocar. Sin nadie elegido, tocar una casilla abre su hoja para apuntar a varios. |
+| ⋯ Menú | Borrar todas las ✕ o todas las notas (se puede deshacer), avisos y errores. |
+
+Ayudas (todas se pueden apagar en Ajustes):
+- **✕ automáticas**: al colocar a alguien se tachan su fila y su columna. No se guardan como ✕: salen de
+  quién está colocado, así que se mueven con la persona (y desaparecen mientras la arrastras). Tocar una
+  dice quién la provoca. Colocar también borra las notas de esa fila y columna y las de esa persona.
+- **Avisar si algo no cuadra**: si lo colocado ya contradice una pista, una ficha o la regla del culpable,
+  la pista se marca en naranja ⚠️ (y la persona en el plano y abajo). No mira la solución, solo lo escrito
+  (`src/engine/check.ts`). «Marcar errores», en cambio, sí compara con la solución.
+- **Con alguien en la mano**: se oscurecen las casillas donde no puede ir, se resaltan sus notas y sus
+  pistas (las demás se atenúan).
+- **Pantalla encendida** mientras juegas (se apaga tras 5 min sin tocar, en pausa o al terminar) y
+  cronómetro que se puede ocultar.
 
 La línea encima de la gente dice siempre qué hará el siguiente toque. Hay deshacer/rehacer,
 pausa (toca el cronómetro) y el Chivato. Con teclado: flechas, 1–9, Intro, X, N, U, H, Ctrl+Z.

@@ -7,24 +7,36 @@ export interface Settings {
   lang: Lang;
   /** Highlight wrong placements while playing. */
   checkMistakes: boolean;
-  /** Shade the row and column of placed people. */
-  autoShade: boolean;
+  /** Cross out the row and column of placed people (and tidy their notes). */
+  autoCross: boolean;
+  /** Warn when the placements break a clue or a personal rule. */
+  checkClues: boolean;
   /** Show the short formal version under each clue. */
   showFormal: boolean;
   /** Vibrate on long press. */
   haptics: boolean;
+  /** Show the running time in the play screen. */
+  showTimer: boolean;
+  /** Keep the screen on while a case is being played. */
+  keepAwake: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
   lang: 'es',
   checkMistakes: false,
-  autoShade: true,
+  autoCross: true,
+  checkClues: true,
   showFormal: true,
   haptics: true,
+  showTimer: true,
+  keepAwake: true,
 };
 
 export function loadSettings(): Settings {
-  return { ...DEFAULT_SETTINGS, ...read<Partial<Settings>>('settings', {}) };
+  const stored = read<Partial<Settings> & { autoShade?: boolean }>('settings', {});
+  // 0.2.x had "shade the row and column"; "cross them out" took its place.
+  const { autoShade, ...rest } = stored;
+  return { ...DEFAULT_SETTINGS, ...(autoShade !== undefined && rest.autoCross === undefined ? { autoCross: autoShade } : {}), ...rest };
 }
 export function saveSettings(s: Settings) {
   write('settings', s);

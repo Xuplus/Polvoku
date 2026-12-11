@@ -16,6 +16,8 @@ interface CellSheetProps {
   cell: number;
   model: Model;
   board: BoardState;
+  /** Why the cell is crossed out automatically, if it is. */
+  crossNote?: string | null;
   onClose: () => void;
   onPlace: (id: string) => void;
   onToggleNote: (id: string) => void;
@@ -23,7 +25,7 @@ interface CellSheetProps {
   onClear: () => void;
 }
 
-export function CellSheet({ cell, model: m, board, onClose, onPlace, onToggleNote, onToggleMark, onClear }: CellSheetProps) {
+export function CellSheet({ cell, model: m, board, crossNote, onClose, onPlace, onToggleNote, onToggleMark, onClear }: CellSheetProps) {
   const theme = m.theme;
   const region = regionPhrases(theme, m.puzzle.regions[m.regionOf[cell]]).name;
   const obj = m.objectAt[cell];
@@ -44,6 +46,7 @@ export function CellSheet({ cell, model: m, board, onClose, onPlace, onToggleNot
       ) : (
         <>
           {obj && <p class="sheet-note">{t('picker.on', { what: `${obj.emoji} ${thingPhrases(theme, m.puzzle, { object: obj.id }).thing}` })}</p>}
+          {crossNote && !occupant && <p class="sheet-note sheet-note-cross">✕ {crossNote}</p>}
           <h4 class="sheet-section">{t('picker.place')}</h4>
           <div class="pick-grid">
             {m.people.map((id) => {
@@ -62,7 +65,7 @@ export function CellSheet({ cell, model: m, board, onClose, onPlace, onToggleNot
               );
             })}
           </div>
-          {!occupant && (
+          {!occupant && !crossNote && !board.marks[cell] && (
             <>
               <h4 class="sheet-section">{t('picker.notesTitle')}</h4>
               <div class="note-chips">
@@ -75,7 +78,7 @@ export function CellSheet({ cell, model: m, board, onClose, onPlace, onToggleNot
             </>
           )}
           <div class="sheet-actions">
-            {!occupant && (
+            {!occupant && (!crossNote || board.marks[cell]) && (
               <button class="btn" onClick={onToggleMark}>
                 <Icon name="cross" size={18} /> {board.marks[cell] ? t('picker.unmark') : t('picker.mark')}
               </button>
@@ -127,6 +130,8 @@ export function HintSheet({ hint, used, onApply, onClose }: { hint: Hint; used: 
 interface AccuseProps {
   puzzle: Puzzle;
   model: Model;
+  /** The player's board: friends it puts in the victim's zone get a tag. */
+  board?: BoardState;
   message?: string;
   wrong?: boolean;
   boardWrong?: boolean;
@@ -135,9 +140,13 @@ interface AccuseProps {
   onClose: () => void;
 }
 
-export function AccuseSheet({ puzzle, model: m, message, boardWrong, onAccuse, onRetry, onClose }: AccuseProps) {
+export function AccuseSheet({ puzzle, model: m, board, message, boardWrong, onAccuse, onRetry, onClose }: AccuseProps) {
   const theme = m.theme;
   const victim = theme.characters.get(puzzle.victim);
+  // Read off the player's own board (not the solution): who shares the victim's zone there.
+  const vCell = board?.placements[puzzle.victim];
+  const withVictim = (id: string) =>
+    vCell !== undefined && board!.placements[id] !== undefined && m.regionOf[board!.placements[id]] === m.regionOf[vCell];
   return (
     <Modal variant="sheet" className="accuse-sheet" onClose={onClose} title={t('accuse.title', { victim: personName(theme, puzzle.victim) })}>
       {message ? (
@@ -159,9 +168,10 @@ export function AccuseSheet({ puzzle, model: m, message, boardWrong, onAccuse, o
           </div>
           <div class="accuse-grid">
             {puzzle.friends.map((id) => (
-              <button key={id} class="accuse-btn" onClick={() => onAccuse(id)}>
+              <button key={id} class={`accuse-btn ${withVictim(id) ? 'is-with' : ''}`} onClick={() => onAccuse(id)}>
                 <span class="emoji accuse-emoji">{theme.characters.get(id)?.emoji}</span>
                 <span class="accuse-name">{personName(theme, id)}</span>
+                {withVictim(id) && <span class="accuse-tag">{t('accuse.withVictim', { victim: victim?.emoji ?? '💋' })}</span>}
               </button>
             ))}
           </div>
@@ -291,6 +301,13 @@ export function ResultDialog(p: ResultProps) {
 interface MenuProps {
   checkMistakes: boolean;
   onCheckMistakes: (v: boolean) => void;
+  checkClues: boolean;
+  onCheckClues: (v: boolean) => void;
+  /** How many ✕ and noted cells there are (to offer clearing them). */
+  marks: number;
+  notes: number;
+  onClearMarks: () => void;
+  onClearNotes: () => void;
   onIntro: () => void;
   onRules: () => void;
   onFichas: () => void;
@@ -306,6 +323,10 @@ export function MenuSheet(p: MenuProps) {
           <Icon name="chat" class="list-icon" /> <span class="list-label">{t('play.showIntro')}</span>
         </button>
         <label class="list-row">
+          <Icon name="warn" class="list-icon" /> <span class="list-label">{t('play.checkClues')}</span>
+          <input type="checkbox" class="switch" checked={p.checkClues} onChange={(e) => p.onCheckClues((e.target as HTMLInputElement).checked)} />
+        </label>
+        <label class="list-row">
           <Icon name="eye" class="list-icon" /> <span class="list-label">{t('play.checkMistakes')}</span>
           <input type="checkbox" class="switch" checked={p.checkMistakes} onChange={(e) => p.onCheckMistakes((e.target as HTMLInputElement).checked)} />
         </label>
@@ -318,6 +339,17 @@ export function MenuSheet(p: MenuProps) {
           <Icon name="forward" size={18} class="list-chevron" />
         </button>
       </div>
+      <div class="list-group">
+        <button class="list-row" onClick={p.onClearMarks} disabled={!p.marks}>
+          <Icon name="cross" class="list-icon" /> <span class="list-label">{t('play.clearMarks')}</span>
+          {p.marks > 0 && <span class="list-value">{p.marks}</span>}
+        </button>
+        <button class="list-row" onClick={p.onClearNotes} disabled={!p.notes}>
+          <Icon name="eraser" class="list-icon" /> <span class="list-label">{t('play.clearNotes')}</span>
+          {p.notes > 0 && <span class="list-value">{p.notes}</span>}
+        </button>
+      </div>
+      <p class="list-footer">{t('play.clearHint')}</p>
       <div class="list-group">
         <button class="list-row list-destructive" onClick={p.onRestart}>
           <Icon name="restart" class="list-icon" /> <span class="list-label">{t('play.restart')}</span>

@@ -22,8 +22,13 @@ interface Props {
   board: BoardState;
   /** Keyboard cursor / last touched cell. */
   selected?: number | null;
-  autoShade?: boolean;
+  /** Cells crossed out automatically (row/column of someone placed). */
+  autoCross?: Set<number> | null;
+  /** Cells the picked-up person can't go to (dimmed so the free ones stand out). */
+  unavailable?: Set<number> | null;
   wrong?: Set<number>;
+  /** People whose position breaks a clue or a rule. */
+  warnPeople?: Set<string>;
   /** Tokens breaking "one per row and column". */
   conflicts?: Set<number>;
   highlight?: GridHighlight | null;
@@ -121,7 +126,7 @@ function usePress(onTap?: (c: number) => void, onLong?: (c: number) => void) {
 }
 
 export function Grid(props: Props) {
-  const { model: m, board, selected, autoShade, wrong, conflicts, highlight, legendary, editor, cellTint, armed, lifted, dropTarget, pressed, focus, flash } = props;
+  const { model: m, board, selected, autoCross, unavailable, wrong, warnPeople, conflicts, highlight, legendary, editor, cellTint, armed, lifted, dropTarget, pressed, focus, flash } = props;
   const night = m.time === 'noche';
   const palette = night ? NIGHT_PALETTE : DAY_PALETTE;
   const colors = useMemo(() => regionColors(m), [m]);
@@ -157,14 +162,6 @@ export function Grid(props: Props) {
   const occupant = new Map<number, string>();
   for (const [id, c] of Object.entries(board.placements)) occupant.set(c, id);
 
-  const shadeRows = new Set<number>(),
-    shadeCols = new Set<number>();
-  if (autoShade)
-    for (const c of Object.values(board.placements)) {
-      shadeRows.add(rowOf(N, c));
-      shadeCols.add(colOf(N, c));
-    }
-
   const borders: string[] = [];
   for (let c = 0; c < m.C; c++) {
     const [x, y] = xy(c);
@@ -196,6 +193,8 @@ export function Grid(props: Props) {
       const max = Math.max(3, Math.floor((best.run * S - 10) / (labelSize * 0.62)));
       return { cell: best.cell, text: [...text].length > max ? [...text].slice(0, max - 1).join('') + '…' : text };
     });
+
+  const labelCells = new Set(labels.map((l) => l.cell));
 
   const objectRects = m.puzzle.objects.map((o, i) => {
     const rows = o.cells.map((c) => c[0]),
@@ -241,14 +240,6 @@ export function Grid(props: Props) {
           const [x, y] = xy(c);
           return <rect key={`f${c}`} x={x} y={y} width={S} height={S} fill={palette[colors[m.regionOf[c]] % palette.length]} />;
         })}
-        {Array.from({ length: m.C }, (_, c) => {
-          const r = rowOf(N, c),
-            k = colOf(N, c);
-          const shaded = !occupant.has(c) && (shadeRows.has(r) || shadeCols.has(k));
-          if (!shaded) return null;
-          const [x, y] = xy(c);
-          return <rect key={`s${c}`} x={x} y={y} width={S} height={S} class="cell-shade" />;
-        })}
         {cellTint &&
           [...cellTint].map(([c, color]) => {
             const [x, y] = xy(c);
@@ -290,6 +281,24 @@ export function Grid(props: Props) {
         })}
         <path d={thin.join('')} class="grid-thin" />
         <path d={borders.join('')} class="grid-border" />
+        {unavailable && !focusCells && unavailable.size > 0 && (
+          <path
+            class="armed-dim"
+            d={[...unavailable]
+              .map((c) => {
+                const [x, y] = xy(c);
+                return `M${x} ${y}h${S}v${S}h${-S}z`;
+              })
+              .join('')}
+          />
+        )}
+        {!editor &&
+          autoCross &&
+          [...autoCross].map((c) => {
+            if (board.marks[c]) return null;
+            const [x, y] = xy(c);
+            return <path key={`a${c}`} d={`M${x + 33} ${y + 33}L${x + 67} ${y + 67}M${x + 67} ${y + 33}L${x + 33} ${y + 67}`} class="mark-x mark-auto" />;
+          })}
         {!editor &&
           Object.keys(board.marks).map((k) => {
             const c = Number(k);
@@ -299,20 +308,23 @@ export function Grid(props: Props) {
         {!editor &&
           Object.entries(board.notes).map(([k, ids]) => {
             const c = Number(k);
-            if (occupant.has(c)) return null;
+            if (occupant.has(c) || board.marks[c] || autoCross?.has(c)) return null;
             const [x, y] = xy(c);
-            return ids.slice(0, 9).map((id, i) => (
-              <text
-                key={`n${c}${id}`}
-                x={x + 20 + (i % 3) * 30}
-                y={y + 34 + Math.floor(i / 3) * 28}
-                text-anchor="middle"
-                font-size="24"
-                class="emoji note"
-              >
-                {theme.characters.get(id)?.emoji ?? '•'}
-              </text>
-            ));
+            // In the cell carrying the zone's name, notes start below it (room for two rows).
+            const dy = labelCells.has(c) && ids.length <= 6 ? labelSize : 0;
+            return ids.slice(0, 9).map((id, i) => {
+              const nx = x + 20 + (i % 3) * 30,
+                ny = y + 34 + dy + Math.floor(i / 3) * 28;
+              const mine = armed === id;
+              return (
+                <g key={`n${c}${id}`} class={`note ${armed ? (mine ? 'note-on' : 'note-off') : ''}`}>
+                  {mine && <circle cx={nx} cy={ny - 8} r="15" class="note-ring" />}
+                  <text x={nx} y={ny} text-anchor="middle" font-size="24" class="emoji">
+                    {theme.characters.get(id)?.emoji ?? '•'}
+                  </text>
+                </g>
+              );
+            });
           })}
         {focusCells && (
           <path
@@ -355,12 +367,14 @@ export function Grid(props: Props) {
           const isVictim = id === m.puzzle.victim;
           const shiny = legendary?.has(id);
           const bad = wrong?.has(c) || conflicts?.has(c);
+          const warn = !bad && warnPeople?.has(id);
           const name = ch?.name ?? id;
           const cls = [
             'token',
             isVictim && 'token-victim',
             shiny && 'token-shiny',
             bad && 'token-wrong',
+            warn && 'token-warn',
             armed === id && 'token-armed',
             lifted === id && 'token-lifted',
             focusPeople.has(id) && 'token-focus',

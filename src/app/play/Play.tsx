@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import { defaultTheme } from '../../engine/defaultTheme';
 import { buildModel, cellLabel, colOf, rowOf } from '../../engine/model';
+import { brokenConstraints, sourceKey } from '../../engine/check';
+import { compile } from '../../engine/constraints';
 import { activeRules } from '../../engine/rules';
 import { recordToPlacement } from '../../engine/solver';
 import { personName, regionPhrases, thingPhrases } from '../../engine/text';
@@ -26,9 +28,14 @@ import {
 import { dailyStreak, recordDaily, recordEndless } from '../../storage/extra';
 import { ACHIEVEMENTS, achievementsForWin, fichasAchievement } from '../achievements';
 import {
+  autoCrossed,
   boardMatches,
+  boardPositions,
   clearCell,
+  clearMarks,
+  clearNotes,
   conflictCells,
+  crossedBy,
   isFull,
   personAt,
   place,
@@ -45,7 +52,7 @@ import { useApp } from '../context';
 import { nextPuzzleId } from '../data';
 import { formatDay, formatTime } from '../format';
 import { computeHint, type Hint } from '../hint';
-import { shareText } from '../platform';
+import { keepScreenOn, shareText } from '../platform';
 import { back, navigate } from '../router';
 import { pushBack } from '../ui/backstack';
 import { haptic } from '../ui/haptics';
@@ -76,6 +83,9 @@ type Overlay =
   | { kind: 'result'; ms: number; best: number; newBest: boolean; achievements: string[] }
   | { kind: 'ficha'; id: string }
   | { kind: 'menu' };
+
+/** Screen may sleep again after this long without a touch. */
+const IDLE_MS = 5 * 60_000;
 
 const freshGame = (): SavedGame => ({
   board: emptyBoard(),
@@ -249,6 +259,29 @@ export function Play({ puzzle, puzzleKey, isCustom, extra, warning }: Props) {
   }, [puzzleKey]);
   useEffect(() => (paused ? pushBack(() => setPaused(false)) : undefined), [paused]);
 
+  // ---------------------------------------------------------------- keep the screen on
+  // While playing, the screen stays on (thinking without touching it is the whole game),
+  // but not forever: after a few idle minutes it may sleep again until the next touch.
+  const [idle, setIdle] = useState(false);
+  useEffect(() => {
+    let last = Date.now();
+    const poke = () => {
+      last = Date.now();
+      setIdle(false);
+    };
+    const id = window.setInterval(() => Date.now() - last > IDLE_MS && setIdle(true), 15_000);
+    window.addEventListener('pointerdown', poke, true);
+    window.addEventListener('keydown', poke, true);
+    return () => {
+      window.clearInterval(id);
+      window.removeEventListener('pointerdown', poke, true);
+      window.removeEventListener('keydown', poke, true);
+    };
+  }, []);
+  const awake = settings.keepAwake && !game.finished && !introActive && !paused && !idle;
+  useEffect(() => keepScreenOn(awake), [awake]);
+  useEffect(() => () => keepScreenOn(false), []);
+
   // ---------------------------------------------------------------- board actions
   const board = game.board;
   const finished = !!game.finished;
@@ -274,12 +307,24 @@ export function Play({ puzzle, puzzleKey, isCustom, extra, warning }: Props) {
   };
   const clearFocus = () => focusKey && setFocusKey(null);
 
+  /** Placing tidies the notes in that row and column when automatic ✕ are on. */
+  const placeOpts = () => ({ tidyN: settings.autoCross ? N : undefined });
   const placePerson = (id: string, cell: number) => {
     const prev = personAt(gameRef.current.board, cell);
-    if (update((b) => place(b, id, cell))) {
+    if (update((b) => place(b, id, cell, placeOpts()))) {
       haptic('light');
       if (prev && prev !== id) say(t('play.status.replaced', { name: `${emoji(prev)} ${name(prev)}` }));
     }
+  };
+
+  /** Is this cell crossed out automatically right now (row/column of someone placed)? */
+  const autoCrossedNow = (cell: number) => settings.autoCross && autoCrossed(model, gameRef.current.board).has(cell);
+  /** Says who closes the row or column of an automatically crossed cell. */
+  const explainCross = (cell: number) => {
+    const by = crossedBy(model, gameRef.current.board, cell);
+    if (!by) return;
+    haptic('selection');
+    say(t(by.line === 'row' ? 'play.status.crossRow' : 'play.status.crossCol', { name: `${emoji(by.person)} ${name(by.person)}` }));
   };
 
   const tapCell = (cell: number) => {
@@ -292,6 +337,7 @@ export function Play({ puzzle, puzzleKey, isCustom, extra, warning }: Props) {
     if (armed) {
       if (notesMode) {
         if (occ) return rejectCell(cell);
+        if (autoCrossedNow(cell)) return explainCross(cell);
         update((bb) => toggleNote(bb, cell, armed));
         haptic('selection');
         return;
@@ -308,6 +354,13 @@ export function Play({ puzzle, puzzleKey, isCustom, extra, warning }: Props) {
       haptic('selection');
       return;
     }
+    if (notesMode) {
+      // Notes with nobody picked: open the cell to pencil in several people at once.
+      haptic('medium');
+      setOverlay({ kind: 'cell', cell });
+      return;
+    }
+    if (autoCrossedNow(cell) && !b.marks[cell]) return explainCross(cell);
     update((bb) => toggleMark(bb, cell));
     haptic('selection');
   };
@@ -325,7 +378,7 @@ export function Play({ puzzle, puzzleKey, isCustom, extra, warning }: Props) {
     enabled: () => !finished,
     occupantAt: (c) => personAt(gameRef.current.board, c),
     canPaint: (c) => !armed && !model.blocked[c] && !personAt(gameRef.current.board, c),
-    markedAt: (c) => !!gameRef.current.board.marks[c],
+    markedAt: (c) => !!gameRef.current.board.marks[c] || autoCrossedNow(c),
     onTapCell: tapCell,
     onLongPressCell: (cell) => {
       if (finished) return;
@@ -345,7 +398,8 @@ export function Play({ puzzle, puzzleKey, isCustom, extra, warning }: Props) {
       haptic('selection');
     },
     onPaintCell: (cell, mark) => {
-      if (model.blocked[cell]) return;
+      // Cells already crossed automatically don't get a manual ✕ on top.
+      if (model.blocked[cell] || (mark && autoCrossedNow(cell))) return;
       if (update((b) => setMark(b, cell, mark), false)) haptic('selection');
     },
     onPaintEnd: () => {},
@@ -372,9 +426,45 @@ export function Play({ puzzle, puzzleKey, isCustom, extra, warning }: Props) {
   });
 
   // ---------------------------------------------------------------- derived
+  const lifted = gestures.ghost?.person ?? null;
   const full = isFull(model, board);
   const wrong = settings.checkMistakes ? wrongCells(model, board, solution) : undefined;
   const conflicts = conflictCells(model, board);
+  /** Automatic ✕; while dragging someone, their own row and column open up again. */
+  const crossed = useMemo(
+    () => (settings.autoCross && !finished ? autoCrossed(model, board, lifted) : null),
+    [board, settings.autoCross, lifted, finished],
+  );
+  /** Picked-up person: cells they can't go to (crossed, taken or closed by someone else). */
+  const unavailable = useMemo(() => {
+    if (!armed || finished) return null;
+    const closed = settings.autoCross ? autoCrossed(model, board, armed) : new Set<number>();
+    const out = new Set<number>();
+    for (let c = 0; c < model.C; c++) {
+      const occ = personAt(board, c);
+      if (model.blocked[c] || board.marks[c] || closed.has(c) || (occ && occ !== armed)) out.add(c);
+    }
+    return out;
+  }, [armed, board, settings.autoCross, finished]);
+  /** Clues and personal rules the placements already contradict. */
+  const constraints = useMemo(() => compile(model), [model]);
+  const broken = useMemo(
+    () => (settings.checkClues && !finished ? brokenConstraints(model, constraints, boardPositions(model, board)) : []),
+    [board.placements, settings.checkClues, finished, constraints],
+  );
+  const brokenKeys = useMemo(() => new Set(broken.map((b) => sourceKey(model, b.source))), [broken]);
+  const warnPeople = useMemo(() => new Set(broken.flatMap((b) => b.people.map((p) => people[p]))), [broken]);
+  const prevBroken = useRef<Set<string>>(brokenKeys);
+  useEffect(() => {
+    const fresh = broken.find((b) => !prevBroken.current.has(sourceKey(model, b.source)));
+    prevBroken.current = brokenKeys;
+    if (!fresh) return;
+    const src = fresh.source;
+    haptic('warning');
+    if (src.kind === 'clue') say(t('play.status.brokenClue', { n: src.index + 1 }));
+    else if (src.kind === 'rule') say(t('play.status.brokenRule', { name: `${emoji(people[src.person])} ${name(people[src.person])}` }));
+    else say(t('play.status.brokenCulprit'));
+  }, [brokenKeys]);
   const focus: Focus | null = useMemo(() => {
     if (!focusKey) return null;
     if (focusKey.startsWith('c')) {
@@ -413,7 +503,7 @@ export function Play({ puzzle, puzzleKey, isCustom, extra, warning }: Props) {
   const applyHint = (h: Hint) => {
     update((b) => {
       let nb = b;
-      if (h.place) nb = place(nb, h.place.person, h.place.cell);
+      if (h.place) nb = place(nb, h.place.person, h.place.cell, placeOpts());
       if (h.emptyCells.length) nb = setMarks(nb, h.emptyCells);
       return nb;
     });
@@ -546,7 +636,6 @@ export function Play({ puzzle, puzzleKey, isCustom, extra, warning }: Props) {
       ? { empty: overlay.hint.emptyCells, place: overlay.hint.place?.cell, mistakes: overlay.hint.mistakeCells }
       : null;
   const next = isStory ? nextPuzzleId(puzzle.id) : null;
-  const lifted = gestures.ghost?.person ?? null;
 
   // Status line: what a tap will do right now.
   let statusLine;
@@ -625,7 +714,7 @@ export function Play({ puzzle, puzzleKey, isCustom, extra, warning }: Props) {
             aria-label={paused ? t('play.resume') : t('play.pause')}
           >
             <Icon name={paused ? 'play' : 'pause'} size={13} stroke={3} filled={paused} />
-            <span>{formatTime(game.elapsedMs)}</span>
+            {settings.showTimer && <span>{formatTime(game.elapsedMs)}</span>}
           </button>
           <button class="nav-btn" onClick={() => setOverlay({ kind: 'menu' })} aria-label={t('play.menu')}>
             <Icon name="more" size={24} />
@@ -642,8 +731,10 @@ export function Play({ puzzle, puzzleKey, isCustom, extra, warning }: Props) {
               model={model}
               board={board}
               selected={cursor}
-              autoShade={settings.autoShade}
+              autoCross={crossed}
+              unavailable={unavailable}
               wrong={wrong}
+              warnPeople={warnPeople}
               conflicts={conflicts}
               highlight={highlight}
               legendary={legendary}
@@ -667,6 +758,7 @@ export function Play({ puzzle, puzzleKey, isCustom, extra, warning }: Props) {
             lifted={lifted}
             legendary={legendary}
             focusPeople={new Set(focus?.people ?? [])}
+            warnPeople={warnPeople}
             handlers={gestures.trayHandlers}
           />
         <CluePanel
@@ -675,6 +767,8 @@ export function Play({ puzzle, puzzleKey, isCustom, extra, warning }: Props) {
           showFormal={settings.showFormal}
           expanded={cluesExpanded}
           focusKey={focusKey}
+          armed={armed}
+          broken={brokenKeys}
           onToggleExpanded={() => setCluesExpanded(!cluesExpanded)}
           onToggleStruck={(i) => {
             update((b) => toggleStruck(b, i));
@@ -755,6 +849,11 @@ export function Play({ puzzle, puzzleKey, isCustom, extra, warning }: Props) {
           model={model}
           board={board}
           onClose={() => setOverlay(null)}
+          crossNote={(() => {
+            if (!crossed?.has(overlay.cell)) return null;
+            const by = crossedBy(model, board, overlay.cell);
+            return by ? t(by.line === 'row' ? 'picker.crossRow' : 'picker.crossCol', { name: `${emoji(by.person)} ${name(by.person)}` }) : null;
+          })()}
           onPlace={(id) => {
             placePerson(id, overlay.cell);
             setOverlay(null);
@@ -780,6 +879,7 @@ export function Play({ puzzle, puzzleKey, isCustom, extra, warning }: Props) {
         <AccuseSheet
           puzzle={puzzle}
           model={model}
+          board={board}
           message={overlay.message}
           boardWrong={overlay.boardWrong}
           onAccuse={accuse}
@@ -830,6 +930,24 @@ export function Play({ puzzle, puzzleKey, isCustom, extra, warning }: Props) {
         <MenuSheet
           checkMistakes={settings.checkMistakes}
           onCheckMistakes={(v) => setSettings({ ...settings, checkMistakes: v })}
+          checkClues={settings.checkClues}
+          onCheckClues={(v) => setSettings({ ...settings, checkClues: v })}
+          marks={Object.keys(board.marks).length}
+          notes={Object.keys(board.notes).length}
+          onClearMarks={() => {
+            const n = Object.keys(gameRef.current.board.marks).length;
+            update(clearMarks);
+            setOverlay(null);
+            haptic('light');
+            say(t('play.status.clearedMarks', { n }));
+          }}
+          onClearNotes={() => {
+            const n = Object.keys(gameRef.current.board.notes).length;
+            update(clearNotes);
+            setOverlay(null);
+            haptic('light');
+            say(t('play.status.clearedNotes', { n }));
+          }}
           onIntro={() => setOverlay({ kind: 'intro' })}
           onRules={() => navigate('como-jugar')}
           onFichas={() => navigate('fichas')}

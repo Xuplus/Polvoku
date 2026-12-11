@@ -9,11 +9,13 @@ interface Props {
   lifted: string | null;
   legendary: Set<string>;
   focusPeople: Set<string>;
+  /** People whose position breaks a clue or a rule. */
+  warnPeople?: Set<string>;
   handlers: (person: string) => Record<string, unknown>;
 }
 
 /** The people of the case. Tap to pick someone up, drag onto the board, long-press for their ficha. */
-export function Tray({ model: m, board, armed, lifted, legendary, focusPeople, handlers }: Props) {
+export function Tray({ model: m, board, armed, lifted, legendary, focusPeople, warnPeople, handlers }: Props) {
   const theme = m.theme;
   return (
     <div class={`tray ${m.people.length > 6 ? 'tray-many' : ''}`} role="toolbar" aria-label={t('play.people')}>
@@ -30,6 +32,7 @@ export function Tray({ model: m, board, armed, lifted, legendary, focusPeople, h
           victim && 'is-victim',
           legendary.has(id) && 'is-shiny',
           focusPeople.has(id) && 'is-focus',
+          placed && warnPeople?.has(id) && 'is-warn',
         ]
           .filter(Boolean)
           .join(' ');

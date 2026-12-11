@@ -22,10 +22,12 @@ UI y contenido en español; capa i18n preparada para inglés.
   - `constraints.ts` compila reglas personales + pistas + regla del culpable a restricciones unarias/binarias/de conteo.
   - `solver.ts` cuenta soluciones (backtracking + propagación). `logic.ts` resuelve paso a paso por niveles (pistas del Chivato y dificultad).
   - `text.ts` genera todas las frases desde estructuras + plantillas de `src/i18n/`.
+  - `check.ts` dice qué pistas/fichas contradice ya un tablero a medias (aviso «no cuadra»; no mira la solución).
   - `author.ts` sugiere pistas y elige pistas greedy + poda (lo usan el editor y el generador). `random.ts`: PRNG sembrado.
   - `genlib.ts` = generador «solución primero» (lo usan `scripts/generate.ts` y la app). `extra.ts` planifica casos generados en el dispositivo (caso del día, sin fin); `daily.ts` = fechas/ids (ligero, para pantallas).
 - `src/app/` — app de jugador (Preact).
   - `play/` = pantalla de juego: `Play.tsx` (estado, historial, flujo), `gestures.ts` (tocar/arrastrar/mantener en plano y bandeja), `Tray.tsx`, `CluePanel.tsx`, `sheets.tsx` (hojas y diálogos), `focus.ts` (qué resalta cada pista).
+  - `board.ts` = operaciones puras sobre el tablero. Las ✕ automáticas (`autoCrossed`) se derivan de las colocaciones y nunca se guardan; tachar una casilla borra sus notas.
   - `ui/` = capa «app»: `shell.ts` (sin zoom/selección/rebote, toque rápido, atrás de Android vía `window.__polvokuBack`), `backstack.ts` (Escape/atrás cierran lo último abierto), `haptics.ts`, `icons.tsx`, `Onboarding.tsx`.
   - `components/Screen.tsx` = barra de navegación con título grande + tab bar; `Modal.tsx` = hojas/diálogos/alertas (`useAlerts`, nunca `confirm()` del navegador).
   - `extra/` = caso del día y sin fin (`gen.worker.ts` genera, `routes.tsx` pantallas `#/hoy` y `#/sinfin/<dificultad>`).
