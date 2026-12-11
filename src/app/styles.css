@@ -662,6 +662,9 @@ button.list-row:active, label.list-row:active { background: var(--fill); }
   user-select: none;
 }
 .grid { display: block; width: 100%; height: auto; overflow: visible; }
+.toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; font-size: 15px; }
+/* editor: painting zones with a finger must not scroll the page */
+.grid-paint { touch-action: none; }
 
 .status-line {
   display: flex;

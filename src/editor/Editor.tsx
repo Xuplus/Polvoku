@@ -795,9 +795,9 @@ function StatusPanel(props: {
       {a.difficulty === 'unsolvable' && <div class="warn-text">{t('editor.unsolvable')}</div>}
       {intendedText && <div class={intended?.valid ? 'ok-text' : 'warn-text'}>{intendedText}</div>}
       {a.count > 1 && (
-        <label class="toggle small">
-          <input type="checkbox" checked={showAmbiguous} onChange={(e) => setShowAmbiguous((e.target as HTMLInputElement).checked)} />
-          {t('editor.showAmbiguous')}
+        <label class="toggle-row">
+          <span>{t('editor.showAmbiguous')}</span>
+          <input type="checkbox" class="switch" checked={showAmbiguous} onChange={(e) => setShowAmbiguous((e.target as HTMLInputElement).checked)} />
         </label>
       )}
       {!!a.issues.length && (
